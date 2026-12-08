@@ -19,7 +19,7 @@ func main() {
 	app := NewApp()
 
 	err := wails.Run(&options.App{
-		Title:     "OmniVideoRip v1.6.5",
+		Title:     "OmniVideoRip v1.6.6",
 		Width:     1280,
 		Height:    820,
 		MinWidth:  960,

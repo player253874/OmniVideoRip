@@ -1,0 +1,92 @@
+name: Build and Release Windows
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.6.6)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run Go unit tests
+        run: go test ./...
+
+      - name: Run frontend unit tests
+        run: node --test frontend/task-snapshots.test.cjs
+
+      - name: Build OmniVideoRip desktop binary and sidecars
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: powershell -ExecutionPolicy Bypass -File .\build.ps1
+
+      - name: Package full bundle and checksums
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event.inputs.tag }}" -ne "") { "${{ github.event.inputs.tag }}" } else { "${{ github.ref_name }}" }
+          if (-not $tag.StartsWith("v")) {
+            $tag = "v" + ((Get-Content wails.json -Raw | ConvertFrom-Json).info.productVersion)
+          }
+          $zipName = "OmniVideoRip-$tag-full.zip"
+          if (Test-Path $zipName) { Remove-Item $zipName -Force }
+          Compress-Archive -Path .\OmniVideoRip.exe, .\bin -DestinationPath $zipName -Force
+
+          $exeHash = (Get-FileHash -Algorithm SHA256 -LiteralPath .\OmniVideoRip.exe).Hash.ToLowerInvariant()
+          $zipHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zipName).Hash.ToLowerInvariant()
+          @(
+            "$exeHash  OmniVideoRip.exe"
+            "$zipHash  $zipName"
+          ) | Set-Content -Path SHA256SUMS.txt -Encoding ASCII
+
+          "RELEASE_TAG=$tag" >> $env:GITHUB_ENV
+          "RELEASE_ZIP=$zipName" >> $env:GITHUB_ENV
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = $env:RELEASE_TAG
+          $zipName = $env:RELEASE_ZIP
+          $notes = @(
+            "## OmniVideoRip $tag"
+            ""
+            "### Downloads"
+            "- **Full Bundle (\`$zipName\`)**: Includes \`OmniVideoRip.exe\` plus bundled \`bin/yt-dlp.exe\` and \`bin/ffmpeg.exe\`. Extract and run."
+            "- **Portable Binary (\`OmniVideoRip.exe\`)**: Standalone executable (downloads components on first launch via in-app updater)."
+            "- **Checksums (\`SHA256SUMS.txt\`)**: SHA-256 verification digests for all release assets."
+          ) -join "`n"
+
+          $exists = $false
+          try {
+            gh release view $tag | Out-Null
+            if ($LASTEXITCODE -eq 0) { $exists = $true }
+          } catch {}
+
+          if ($exists) {
+            gh release upload $tag OmniVideoRip.exe $zipName SHA256SUMS.txt --clobber
+          } else {
+            gh release create $tag OmniVideoRip.exe $zipName SHA256SUMS.txt --title "OmniVideoRip $tag" --notes $notes
+          }

@@ -3,3 +3,13 @@
   X-XSS-Protection: 1; mode=block
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+/ad-728.html
+  ! X-Frame-Options
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+
+/ad-320.html
+  ! X-Frame-Options
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache

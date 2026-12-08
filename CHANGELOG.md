@@ -4,6 +4,15 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v1.6.6 (2026-12-08)
+
+### Improved
+- **Desktop Ad Delivery via Public Web Frames (`frontend/src/index.html`)**: Switched desktop top (`728x90`) and bottom (`320x50`) banner frames to load via dedicated public endpoints (`ad-728.html` / `ad-320.html` on `video.25387400.xyz`) so ad requests always carry a valid HTTPS origin and can be updated server-side without rebuilding binaries.
+- **Website Migration, SEO & Auto-Collapse Banners (`website/`)**: Migrated the official site to Cloudflare Pages (`https://video.25387400.xyz/`), enhanced structured data (`WebSite`, `SoftwareApplication`, `FAQPage`), Open Graph, Twitter cards, and multi-language `sitemap.xml`, and added automatic collapsing for blocked/empty ad containers.
+- **Automated Windows Release Workflow (`.github/workflows/release.yml`)**: Added tag-triggered CI builds producing `OmniVideoRip.exe`, `OmniVideoRip-<tag>-full.zip`, and `SHA256SUMS.txt`.
+
+---
+
 ## v1.6.5 (2026-11-14)
 
 ### Improved

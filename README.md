@@ -6,13 +6,13 @@
 
 **Universal Desktop Video Extractor & High-Speed HLS Downloader for Windows**
 
-[![Version](https://img.shields.io/badge/version-v1.6.5-ff3e32?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.6.6-ff3e32?style=flat-square)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20(x64)-0078d4?style=flat-square)](https://github.com/player253874/OmniVideoRip/releases/latest)
 [![Stack](https://img.shields.io/badge/stack-Go%201.22%20%2B%20Wails-00add8?style=flat-square)](go.mod)
 [![License](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
-[![Website](https://img.shields.io/badge/website-omnivideorip.netlify.app-0c0e17?style=flat-square)](https://omnivideorip.netlify.app/)
+[![Website](https://img.shields.io/badge/website-video.25387400.xyz-0c0e17?style=flat-square)](https://video.25387400.xyz/)
 
-[Official Website](https://omnivideorip.netlify.app/) · [Latest Releases](https://github.com/player253874/OmniVideoRip/releases/latest) · [Changelog](CHANGELOG.md) · [Report a Bug](.github/ISSUE_TEMPLATE/bug_report.md)
+[Official Website](https://video.25387400.xyz/) · [Latest Releases](https://github.com/player253874/OmniVideoRip/releases/latest) · [Changelog](CHANGELOG.md) · [Report a Bug](.github/ISSUE_TEMPLATE/bug_report.md)
 
 </div>
 
@@ -36,7 +36,7 @@
 
 ## Download & Installation
 
-Grab the latest Windows x64 build from **[GitHub Releases](https://github.com/player253874/OmniVideoRip/releases/latest)** or the **[Official Website](https://omnivideorip.netlify.app/)**:
+Grab the latest Windows x64 build from **[GitHub Releases](https://github.com/player253874/OmniVideoRip/releases/latest)** or the **[Official Website](https://video.25387400.xyz/)**:
 
 | Package | Description |
 | :--- | :--- |

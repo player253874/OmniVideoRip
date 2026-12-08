@@ -68,8 +68,8 @@
             "description": "开源免费 Windows 桌面视频下载器，支持 1,200+ 视频与音频站点解析、16 线程 Go HLS 并发下载、FFmpeg 自动合并、代理自动继承与断点续传。",
             "operatingSystem": "Windows 10, Windows 11",
             "applicationCategory": "MultimediaApplication",
-            "softwareVersion": "1.6.5",
-            "datePublished": "2026-11-14",
+            "softwareVersion": "1.6.6",
+            "datePublished": "2026-12-08",
             "license": "https://opensource.org/licenses/MIT",
             "inLanguage": ["zh-CN", "zh-TW", "en", "ja"],
             "author": {
@@ -1251,7 +1251,7 @@
             <div class="cta-group">
               <a
                 id="btn-download-zip"
-                href="https://github.com/player253874/OmniVideoRip/releases/download/v1.6.5/OmniVideoRip-v1.6.5-full.zip"
+                href="https://github.com/player253874/OmniVideoRip/releases/download/v1.6.6/OmniVideoRip-v1.6.6-full.zip"
                 class="btn btn-primary"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -1267,7 +1267,7 @@
 
               <a
                 id="btn-download-exe"
-                href="https://github.com/player253874/OmniVideoRip/releases/download/v1.6.5/OmniVideoRip.exe"
+                href="https://github.com/player253874/OmniVideoRip/releases/download/v1.6.6/OmniVideoRip.exe"
                 class="btn btn-secondary"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -1288,11 +1288,11 @@
             </div>
 
             <div class="release-meta-line">
-              <span><span data-i18n="hero.meta.ver">最新版本:</span> <strong id="rel-ver-tag">v1.6.5</strong></span>
+              <span><span data-i18n="hero.meta.ver">最新版本:</span> <strong id="rel-ver-tag">v1.6.6</strong></span>
               <span>•</span>
               <span><span data-i18n="hero.meta.os">支持系统:</span> <strong>Windows 10/11 (x64)</strong></span>
               <span>•</span>
-              <span><span data-i18n="hero.meta.date">发布日期:</span> <strong id="rel-date-tag">2026-11-14</strong></span>
+              <span><span data-i18n="hero.meta.date">发布日期:</span> <strong id="rel-date-tag">2026-12-08</strong></span>
               <span>•</span>
               <a href="https://github.com/player253874/OmniVideoRip/releases" target="_blank" rel="noopener noreferrer" data-i18n="hero.meta.releases">查看全部发行版本 →</a>
               <span>•</span>
@@ -1638,7 +1638,7 @@
             <div class="bottom-cta-actions">
               <a
                 id="btn-download-zip-bottom"
-                href="https://github.com/player253874/OmniVideoRip/releases/download/v1.6.5/OmniVideoRip-v1.6.5-full.zip"
+                href="https://github.com/player253874/OmniVideoRip/releases/download/v1.6.6/OmniVideoRip-v1.6.6-full.zip"
                 class="btn btn-primary"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -1648,7 +1648,7 @@
               </a>
               <a
                 id="btn-download-exe-bottom"
-                href="https://github.com/player253874/OmniVideoRip/releases/download/v1.6.5/OmniVideoRip.exe"
+                href="https://github.com/player253874/OmniVideoRip/releases/download/v1.6.6/OmniVideoRip.exe"
                 class="btn btn-secondary"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -1700,11 +1700,11 @@
     <script>
       (function () {
         const SITE_CONFIG = {
-          version: "1.6.5",
-          releaseDate: "2026-11-14",
+          version: "1.6.6",
+          releaseDate: "2026-12-08",
           repo: "player253874/OmniVideoRip",
-          exeDownloadUrl: "https://github.com/player253874/OmniVideoRip/releases/download/v1.6.5/OmniVideoRip.exe",
-          zipDownloadUrl: "https://github.com/player253874/OmniVideoRip/releases/download/v1.6.5/OmniVideoRip-v1.6.5-full.zip",
+          exeDownloadUrl: "https://github.com/player253874/OmniVideoRip/releases/download/v1.6.6/OmniVideoRip.exe",
+          zipDownloadUrl: "https://github.com/player253874/OmniVideoRip/releases/download/v1.6.6/OmniVideoRip-v1.6.6-full.zip",
         };
 
         const STORAGE_LANG_KEY = "omnivideorip_site_lang";
@@ -1987,6 +1987,31 @@
         applyTranslations();
         updateDownloadLinks();
         syncLatestRelease();
+
+        // Collapse empty ad containers when blocked by adblockers or network filtering
+        function initAdSlotAutoCollapse() {
+          const banners = document.querySelectorAll(".site-ad-banner");
+          banners.forEach((banner) => {
+            const card = banner.querySelector(".ad-banner-card");
+            if (!card) return;
+            const toggle = () => {
+              const hasRenderedIframe = Boolean(card.querySelector("iframe"));
+              banner.style.display = hasRenderedIframe ? "" : "none";
+            };
+            const observer = new MutationObserver(() => {
+              if (card.querySelector("iframe")) {
+                banner.style.display = "";
+              }
+            });
+            observer.observe(card, { childList: true, subtree: true });
+            setTimeout(toggle, 3500);
+          });
+        }
+        if (document.readyState === "complete") {
+          initAdSlotAutoCollapse();
+        } else {
+          window.addEventListener("load", initAdSlotAutoCollapse, { once: true });
+        }
       })();
     </script>
   </body>
