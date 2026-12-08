@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://omnivideorip.netlify.app/sitemap.xml
+Sitemap: https://video.25387400.xyz/sitemap.xml
