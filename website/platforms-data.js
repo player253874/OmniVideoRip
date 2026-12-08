@@ -149,9 +149,9 @@ const SUPPORTED_PLATFORMS = [
     "name": "MissAV",
     "domain": "missav.ws, missav.live, missav.ai",
     "icon": "🌸",
-    "category": "adult",
+    "category": "custom",
     "tags": [
-      "独家 16 线程解密",
+      "16 线程 HLS 并发",
       "全长原画正片",
       "秒级直下"
     ]
@@ -161,7 +161,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SupJav",
     "domain": "supjav.com",
     "icon": "⚡",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "分流多源解析",
       "FastStream / TVLogy / ST",
@@ -173,7 +173,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GGJav",
     "domain": "ggjav.com, ggjav.tv",
     "icon": "🟣",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "16 线程切片并发",
       "容灾回退防盗链",
@@ -182,10 +182,10 @@ const SUPPORTED_PLATFORMS = [
   },
   {
     "id": "rouvideo",
-    "name": "RouVideo (肉视频)",
+    "name": "RouVideo",
     "domain": "rou.video",
     "icon": "🥩",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "16 线程高速并发",
       "1080P 高清正片"
@@ -196,7 +196,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Pornhub",
     "domain": "pornhub.com",
     "icon": "🟧",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "4K / 1080P",
       "会员/免费正片"
@@ -207,7 +207,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Xvideos",
     "domain": "xvideos.com",
     "icon": "🟥",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "1080P 高清",
       "极速直下"
@@ -218,7 +218,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "XNXX",
     "domain": "xnxx.com",
     "icon": "🟦",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "720P / 1080P",
       "全速解析"
@@ -229,7 +229,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SpankBang",
     "domain": "spankbang.com",
     "icon": "💥",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "4K UHD 原画",
       "高清直下"
@@ -240,7 +240,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "JableTV",
     "domain": "jable.tv",
     "icon": "🍑",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "HLS 原生提取",
       "全长正片"
@@ -251,7 +251,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Hanime1",
     "domain": "hanime1.me",
     "icon": "🔞",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "1080P 动漫",
       "原画直下"
@@ -262,7 +262,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "StreamTape",
     "domain": "streamtape.com",
     "icon": "📦",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "通用网盘分流",
       "原生抓取"
@@ -273,7 +273,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "FastStream / FstStream",
     "domain": "faststream.in, fststream.top",
     "icon": "⚡",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "HLS 播放清单",
       "分流直下"
@@ -284,7 +284,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "StreamWish",
     "domain": "streamwish.to, streamwish.com",
     "icon": "📦",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "网盘分流提取",
       "多码率"
@@ -295,7 +295,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TVLogy",
     "domain": "tvlogy.to",
     "icon": "📺",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "嵌入式播放器",
       "Master HLS"
@@ -306,7 +306,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "VOE",
     "domain": "voe.sx",
     "icon": "📦",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "德国网盘源",
       "高清直下"
@@ -594,7 +594,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "10play",
     "domain": "10play.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -605,7 +605,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "17live",
     "domain": "17live.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -638,7 +638,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "23video",
     "domain": "23video.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -660,7 +660,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "3qsdn",
     "domain": "3qsdn.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -671,7 +671,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "3sat",
     "domain": "3sat.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -682,7 +682,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "4tube",
     "domain": "4tube.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -693,7 +693,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "56.com",
     "domain": "56com.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -704,7 +704,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "7plus",
     "domain": "7plus.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -726,7 +726,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "9gag",
     "domain": "9gag.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -748,7 +748,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "9now.com.au",
     "domain": "9nowcomau.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -759,7 +759,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "abc.net.au",
     "domain": "abcnetau.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -814,7 +814,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AcFunBangumi",
     "domain": "acfunbangumi.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -825,7 +825,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AcFunVideo",
     "domain": "acfunvideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -836,7 +836,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ADN",
     "domain": "adn.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -847,7 +847,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ADNSeason",
     "domain": "adnseason.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -869,7 +869,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AdultSwim",
     "domain": "adultswim.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -880,7 +880,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "aenetworks",
     "domain": "aenetworks.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -891,7 +891,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AeonCo",
     "domain": "aeonco.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -902,7 +902,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AitubeKZVideo",
     "domain": "aitubekzvideo.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "streaming",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -913,7 +913,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Alibaba",
     "domain": "alibaba.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -924,7 +924,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AliExpressLive",
     "domain": "aliexpresslive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -935,7 +935,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AlJazeera",
     "domain": "aljazeera.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -946,7 +946,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Allocine",
     "domain": "allocine.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -957,7 +957,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Allstar",
     "domain": "allstar.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -968,7 +968,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AllstarProfile",
     "domain": "allstarprofile.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -979,7 +979,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AlphaPorno",
     "domain": "alphaporno.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -990,7 +990,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "altcensored",
     "domain": "altcensored.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1001,7 +1001,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Alura",
     "domain": "alura.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1012,7 +1012,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AluraCourse",
     "domain": "aluracourse.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1034,7 +1034,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Amara",
     "domain": "amara.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1056,7 +1056,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AmazonReviews",
     "domain": "amazonreviews.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1067,7 +1067,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AmazonStore",
     "domain": "amazonstore.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1078,7 +1078,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AMCNetworks",
     "domain": "amcnetworks.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1111,7 +1111,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AmHistoryChannel",
     "domain": "amhistorychannel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1122,7 +1122,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "anderetijden",
     "domain": "anderetijden.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1133,7 +1133,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Angel",
     "domain": "angel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1144,7 +1144,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AnimalPlanet",
     "domain": "animalplanet.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1155,7 +1155,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Anvato",
     "domain": "anvato.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1166,7 +1166,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "APA",
     "domain": "apa.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1177,7 +1177,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Aparat",
     "domain": "aparat.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1199,7 +1199,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ArcPublishing",
     "domain": "arcpublishing.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1254,7 +1254,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Art19",
     "domain": "art19.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1265,7 +1265,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Art19Show",
     "domain": "art19show.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1276,7 +1276,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "arte.sky.it",
     "domain": "arteskyit.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1331,7 +1331,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "asobichannel",
     "domain": "asobichannel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1342,7 +1342,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AsobiStage",
     "domain": "asobistage.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1353,7 +1353,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AtresPlayer",
     "domain": "atresplayer.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1364,7 +1364,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AtScaleConfEvent",
     "domain": "atscaleconfevent.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1397,7 +1397,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Audius",
     "domain": "audius.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1408,7 +1408,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "AZMedien",
     "domain": "azmedien.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1419,7 +1419,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BaiduVideo",
     "domain": "baiduvideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1430,7 +1430,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BanBye",
     "domain": "banbye.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1441,7 +1441,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BanByeChannel",
     "domain": "banbyechannel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1452,7 +1452,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Bandlab",
     "domain": "bandlab.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1463,7 +1463,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BandlabPlaylist",
     "domain": "bandlabplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1474,7 +1474,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BannedVideo",
     "domain": "bannedvideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1485,7 +1485,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "bbc.co.uk",
     "domain": "bbccouk.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1540,7 +1540,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Beatport",
     "domain": "beatport.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1551,7 +1551,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Beeg",
     "domain": "beeg.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1573,7 +1573,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Bet",
     "domain": "bet.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1595,7 +1595,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Bigo",
     "domain": "bigo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1606,7 +1606,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Bild",
     "domain": "bild.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1617,7 +1617,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Bilibili category extractor",
     "domain": "bilibilicategoryextractor.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1650,7 +1650,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BiliBiliBangumi",
     "domain": "bilibilibangumi.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1672,7 +1672,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BiliBiliBangumiSeason",
     "domain": "bilibilibangumiseason.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1683,7 +1683,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BilibiliCheese",
     "domain": "bilibilicheese.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1694,7 +1694,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BilibiliCheeseSeason",
     "domain": "bilibilicheeseseason.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1705,7 +1705,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BilibiliCollectionList",
     "domain": "bilibilicollectionlist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1716,7 +1716,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BiliBiliDynamic",
     "domain": "bilibilidynamic.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1727,7 +1727,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BilibiliFavoritesList",
     "domain": "bilibilifavoriteslist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1738,7 +1738,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BiliBiliPlayer",
     "domain": "bilibiliplayer.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1749,7 +1749,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BilibiliPlaylist",
     "domain": "bilibiliplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1760,7 +1760,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BiliBiliSearch",
     "domain": "bilibilisearch.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1771,7 +1771,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BilibiliSeriesList",
     "domain": "bilibiliserieslist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1793,7 +1793,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BilibiliSpaceVideo",
     "domain": "bilibilispacevideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1804,7 +1804,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BilibiliWatchlater",
     "domain": "bilibiliwatchlater.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1815,7 +1815,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BiliIntl",
     "domain": "biliintl.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1826,7 +1826,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BiliLive",
     "domain": "bililive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1848,7 +1848,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Biography",
     "domain": "biography.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1859,7 +1859,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BitChute",
     "domain": "bitchute.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1870,7 +1870,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BitChuteChannel",
     "domain": "bitchutechannel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1881,7 +1881,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Bitmovin",
     "domain": "bitmovin.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1892,7 +1892,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BlackboardCollaborate",
     "domain": "blackboardcollaborate.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1903,7 +1903,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BlackboardCollaborateLaunch",
     "domain": "blackboardcollaboratelaunch.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1914,7 +1914,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "blerp",
     "domain": "blerp.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1925,7 +1925,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Blob",
     "domain": "blob.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1936,7 +1936,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "blogger.com",
     "domain": "bloggercom.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1947,7 +1947,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Bloomberg",
     "domain": "bloomberg.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1958,7 +1958,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Bluesky",
     "domain": "bluesky.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1969,7 +1969,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BongaCams",
     "domain": "bongacams.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1980,7 +1980,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Boosty",
     "domain": "boosty.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -1991,7 +1991,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BostonGlobe",
     "domain": "bostonglobe.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2002,7 +2002,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Box",
     "domain": "box.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2024,7 +2024,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Bpb",
     "domain": "bpb.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2035,7 +2035,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BrainPOP",
     "domain": "brainpop.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2046,7 +2046,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BrainPOPELL",
     "domain": "brainpopell.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2057,7 +2057,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BrainPOPEsp",
     "domain": "brainpopesp.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2068,7 +2068,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BrainPOPFr",
     "domain": "brainpopfr.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2079,7 +2079,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BrainPOPIl",
     "domain": "brainpopil.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2090,7 +2090,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BrainPOPJr",
     "domain": "brainpopjr.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2112,7 +2112,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BreitBart",
     "domain": "breitbart.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2134,7 +2134,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Bundesliga",
     "domain": "bundesliga.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2145,7 +2145,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Bundestag",
     "domain": "bundestag.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2156,7 +2156,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BunnyCdn",
     "domain": "bunnycdn.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2167,7 +2167,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BusinessInsider",
     "domain": "businessinsider.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2178,7 +2178,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "BuzzFeed",
     "domain": "buzzfeed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2189,7 +2189,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Caltrans",
     "domain": "caltrans.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2200,7 +2200,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CAM4",
     "domain": "cam4.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2211,7 +2211,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CamFMEpisode",
     "domain": "camfmepisode.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "audio",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2222,7 +2222,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CamFMShow",
     "domain": "camfmshow.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "audio",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2233,7 +2233,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CamModels",
     "domain": "cammodels.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2244,7 +2244,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Camsoda",
     "domain": "camsoda.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2255,7 +2255,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CamtasiaEmbed",
     "domain": "camtasiaembed.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "streaming",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2266,7 +2266,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Canal1",
     "domain": "canal1.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2277,7 +2277,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CanalAlpha",
     "domain": "canalalpha.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2299,7 +2299,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Canalplus",
     "domain": "canalplus.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2310,7 +2310,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Canalsurmas",
     "domain": "canalsurmas.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2332,7 +2332,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "cbc.ca",
     "domain": "cbcca.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2343,7 +2343,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CBSLocal",
     "domain": "cbslocal.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2354,7 +2354,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CBSLocalArticle",
     "domain": "cbslocalarticle.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2365,7 +2365,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CBSLocalLive",
     "domain": "cbslocallive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2387,7 +2387,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CCMA",
     "domain": "ccma.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2409,7 +2409,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CDA",
     "domain": "cda.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2420,7 +2420,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CDAFolder",
     "domain": "cdafolder.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2431,7 +2431,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Cellebrite",
     "domain": "cellebrite.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2442,7 +2442,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CeskaTelevize",
     "domain": "ceskatelevize.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2453,7 +2453,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CGTN",
     "domain": "cgtn.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2464,7 +2464,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CharlieRose",
     "domain": "charlierose.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2475,7 +2475,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Chaturbate",
     "domain": "chaturbate.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2486,7 +2486,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Chilloutzone",
     "domain": "chilloutzone.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2508,7 +2508,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CinetecaMilano",
     "domain": "cinetecamilano.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "streaming",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2519,7 +2519,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Cineverse",
     "domain": "cineverse.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2530,7 +2530,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CineverseDetails",
     "domain": "cineversedetails.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2541,7 +2541,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CiscoLiveSearch",
     "domain": "ciscolivesearch.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2552,7 +2552,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CiscoLiveSession",
     "domain": "ciscolivesession.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2563,7 +2563,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ciscowebex",
     "domain": "ciscowebex.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2574,7 +2574,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CJSW",
     "domain": "cjsw.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2585,7 +2585,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Clipchamp",
     "domain": "clipchamp.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2596,7 +2596,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CloudflareStream",
     "domain": "cloudflarestream.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2607,7 +2607,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CloudyCDN",
     "domain": "cloudycdn.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2618,7 +2618,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Clyp",
     "domain": "clyp.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2629,7 +2629,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CNBCVideo",
     "domain": "cnbcvideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2640,7 +2640,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CNN",
     "domain": "cnn.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2651,7 +2651,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CNNIndonesia",
     "domain": "cnnindonesia.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2662,7 +2662,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ComedyCentral",
     "domain": "comedycentral.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2673,7 +2673,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CommonMistakes",
     "domain": "commonmistakes.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2684,7 +2684,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CondeNast",
     "domain": "condenast.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2695,7 +2695,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CookingChannel",
     "domain": "cookingchannel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2706,7 +2706,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Corus",
     "domain": "corus.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2717,7 +2717,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Coub",
     "domain": "coub.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2739,7 +2739,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "cp24",
     "domain": "cp24.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2750,7 +2750,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "cpac",
     "domain": "cpac.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2761,7 +2761,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Cracked",
     "domain": "cracked.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2772,7 +2772,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Craftsy",
     "domain": "craftsy.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2794,7 +2794,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CrooksAndLiars",
     "domain": "crooksandliars.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2805,7 +2805,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CrowdBunker",
     "domain": "crowdbunker.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2816,7 +2816,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CrowdBunkerChannel",
     "domain": "crowdbunkerchannel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2838,7 +2838,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CSpan",
     "domain": "cspan.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2849,7 +2849,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CSpanCongress",
     "domain": "cspancongress.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2893,7 +2893,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CultureUnplugged",
     "domain": "cultureunplugged.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2904,7 +2904,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "curiositystream",
     "domain": "curiositystream.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2915,7 +2915,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Cybrary",
     "domain": "cybrary.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2926,7 +2926,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "CybraryCourse",
     "domain": "cybrarycourse.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2959,7 +2959,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DagelijkseKost",
     "domain": "dagelijksekost.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2970,7 +2970,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DailyMail",
     "domain": "dailymail.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -2981,7 +2981,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DailyWire",
     "domain": "dailywire.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3003,7 +3003,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "dangalplay",
     "domain": "dangalplay.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3014,7 +3014,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "daum.net",
     "domain": "daumnet.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3047,7 +3047,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "democracynow",
     "domain": "democracynow.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3058,7 +3058,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DestinationAmerica",
     "domain": "destinationamerica.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3069,7 +3069,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DetikEmbed",
     "domain": "detikembed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3080,7 +3080,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DeuxM",
     "domain": "deuxm.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3102,7 +3102,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DigitalConcertHall",
     "domain": "digitalconcerthall.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3113,7 +3113,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Digiteka",
     "domain": "digiteka.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3124,7 +3124,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Digiview",
     "domain": "digiview.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3135,7 +3135,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DiscogsReleasePlaylist",
     "domain": "discogsreleaseplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3146,7 +3146,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DiscoveryLife",
     "domain": "discoverylife.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3157,7 +3157,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DiscoveryNetworksDe",
     "domain": "discoverynetworksde.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3168,7 +3168,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DiscoveryPlus",
     "domain": "discoveryplus.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3179,7 +3179,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DiscoveryPlusIndia",
     "domain": "discoveryplusindia.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3190,7 +3190,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DiscoveryPlusIndiaShow",
     "domain": "discoveryplusindiashow.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3201,7 +3201,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DiscoveryPlusItaly",
     "domain": "discoveryplusitaly.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3212,7 +3212,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DiscoveryPlusItalyShow",
     "domain": "discoveryplusitalyshow.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3223,7 +3223,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Disney",
     "domain": "disney.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3234,7 +3234,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "dlf",
     "domain": "dlf.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3245,7 +3245,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Douyin",
     "domain": "douyin.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3256,7 +3256,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DouyuShow",
     "domain": "douyushow.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3278,7 +3278,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DPlay",
     "domain": "dplay.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3289,7 +3289,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DRBonanza",
     "domain": "drbonanza.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3300,7 +3300,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DRM",
     "domain": "drm.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3322,7 +3322,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Dropout",
     "domain": "dropout.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3333,7 +3333,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DropoutSeason",
     "domain": "dropoutseason.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3344,7 +3344,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DrTalks",
     "domain": "drtalks.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3355,7 +3355,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "DrTuber",
     "domain": "drtuber.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3377,7 +3377,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Dumpert",
     "domain": "dumpert.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3388,7 +3388,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Duoplay",
     "domain": "duoplay.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3410,7 +3410,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "dzen.ru",
     "domain": "dzenru.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3421,7 +3421,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "EbaumsWorld",
     "domain": "ebaumsworld.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3432,7 +3432,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Ebay",
     "domain": "ebay.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3476,7 +3476,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ElementorEmbed",
     "domain": "elementorembed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3487,7 +3487,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Elonet",
     "domain": "elonet.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3498,7 +3498,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ElPais",
     "domain": "elpais.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3520,7 +3520,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Embedly",
     "domain": "embedly.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3531,7 +3531,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "EMPFlix",
     "domain": "empflix.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3542,7 +3542,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Epicon",
     "domain": "epicon.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3553,7 +3553,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "EpiconSeries",
     "domain": "epiconseries.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3575,7 +3575,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "eplus",
     "domain": "eplus.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3586,7 +3586,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Epoch",
     "domain": "epoch.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3597,7 +3597,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Eporner",
     "domain": "eporner.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3619,7 +3619,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "EroProfile",
     "domain": "eroprofile.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3630,7 +3630,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ERRArhiiv",
     "domain": "errarhiiv.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3641,7 +3641,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ERRJupiter",
     "domain": "errjupiter.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3652,7 +3652,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ertflix",
     "domain": "ertflix.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3663,7 +3663,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ESPN",
     "domain": "espn.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3674,7 +3674,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ESPNArticle",
     "domain": "espnarticle.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3685,7 +3685,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ESPNCricInfo",
     "domain": "espncricinfo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3707,7 +3707,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "EuroParlWebstream",
     "domain": "europarlwebstream.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3718,7 +3718,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "EuropeanTour",
     "domain": "europeantour.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3729,7 +3729,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Eurosport",
     "domain": "eurosport.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3740,7 +3740,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "EUScreen",
     "domain": "euscreen.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3784,7 +3784,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Expressen",
     "domain": "expressen.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3795,7 +3795,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "FacebookPluginsVideo",
     "domain": "facebookpluginsvideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3806,7 +3806,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "FacebookRedirectURL",
     "domain": "facebookredirecturl.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3817,7 +3817,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Fathom",
     "domain": "fathom.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3828,7 +3828,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Faulio",
     "domain": "faulio.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3839,7 +3839,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "FaulioLive",
     "domain": "fauliolive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3850,7 +3850,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "faz.net",
     "domain": "faznet.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3861,7 +3861,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "fc2",
     "domain": "fc2.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3872,7 +3872,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Fczenit",
     "domain": "fczenit.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3883,7 +3883,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Fifa",
     "domain": "fifa.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3927,7 +3927,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "FiveThirtyEight",
     "domain": "fivethirtyeight.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3949,7 +3949,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Flickr",
     "domain": "flickr.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3960,7 +3960,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Floatplane",
     "domain": "floatplane.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3971,7 +3971,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "FloatplaneChannel",
     "domain": "floatplanechannel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3982,7 +3982,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "FoodNetwork",
     "domain": "foodnetwork.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -3993,7 +3993,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "FootyRoom",
     "domain": "footyroom.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4004,7 +4004,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Formula1",
     "domain": "formula1.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4015,7 +4015,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "FOX",
     "domain": "fox.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4026,7 +4026,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "FOX9",
     "domain": "fox9.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4070,7 +4070,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "FoxSports",
     "domain": "foxsports.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4081,7 +4081,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "fptplay",
     "domain": "fptplay.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4092,7 +4092,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "FrancaisFacile",
     "domain": "francaisfacile.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4103,7 +4103,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "FranceCulture",
     "domain": "franceculture.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4114,7 +4114,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "franceinfo",
     "domain": "franceinfo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4136,7 +4136,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "freespeech.org",
     "domain": "freespeechorg.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4158,7 +4158,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "FrontendMasters",
     "domain": "frontendmasters.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4169,7 +4169,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "FrontendMastersCourse",
     "domain": "frontendmasterscourse.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4180,7 +4180,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "FrontendMastersLesson",
     "domain": "frontendmasterslesson.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4191,7 +4191,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Funk",
     "domain": "funk.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4202,7 +4202,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Funker530",
     "domain": "funker530.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4213,7 +4213,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Fux",
     "domain": "fux.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4235,7 +4235,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Gab",
     "domain": "gab.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4246,7 +4246,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Gaia",
     "domain": "gaia.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4268,7 +4268,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GameJolt",
     "domain": "gamejolt.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4279,7 +4279,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GameJoltCommunity",
     "domain": "gamejoltcommunity.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4290,7 +4290,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GameJoltGame",
     "domain": "gamejoltgame.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4312,7 +4312,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GameJoltSearch",
     "domain": "gamejoltsearch.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4323,7 +4323,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GameJoltUser",
     "domain": "gamejoltuser.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4334,7 +4334,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GameSpot",
     "domain": "gamespot.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4345,7 +4345,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GameStar",
     "domain": "gamestar.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4356,7 +4356,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Gaskrank",
     "domain": "gaskrank.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4378,7 +4378,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GediDigital",
     "domain": "gedidigital.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4389,7 +4389,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "gem.cbc.ca",
     "domain": "gemcbcca.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4400,7 +4400,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "generic",
     "domain": "generic.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4411,7 +4411,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Genius",
     "domain": "genius.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4422,7 +4422,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GeniusLyrics",
     "domain": "geniuslyrics.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4433,7 +4433,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Germanupa",
     "domain": "germanupa.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4444,7 +4444,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GetCourseRu",
     "domain": "getcourseru.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4455,7 +4455,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GetCourseRuPlayer",
     "domain": "getcourseruplayer.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4466,7 +4466,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Gettr",
     "domain": "gettr.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4477,7 +4477,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GettrStreaming",
     "domain": "gettrstreaming.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4488,7 +4488,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GiantBomb",
     "domain": "giantbomb.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4532,7 +4532,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Glide",
     "domain": "glide.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4565,7 +4565,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GlobalPlayerLive",
     "domain": "globalplayerlive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4576,7 +4576,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GlobalPlayerLivePlaylist",
     "domain": "globalplayerliveplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4587,7 +4587,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GlobalPlayerVideo",
     "domain": "globalplayervideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4598,7 +4598,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Globo",
     "domain": "globo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4609,7 +4609,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GloboArticle",
     "domain": "globoarticle.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4620,7 +4620,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "glomex",
     "domain": "glomex.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4631,7 +4631,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GMANetworkVideo",
     "domain": "gmanetworkvideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4642,7 +4642,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Go",
     "domain": "go.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4653,7 +4653,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GoDiscovery",
     "domain": "godiscovery.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4664,7 +4664,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GodResource",
     "domain": "godresource.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4675,7 +4675,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Golem",
     "domain": "golem.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4697,7 +4697,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GoPro",
     "domain": "gopro.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4708,7 +4708,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "GoToStage",
     "domain": "gotostage.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4719,7 +4719,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Graspop",
     "domain": "graspop.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4730,7 +4730,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Gronkh",
     "domain": "gronkh.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4741,7 +4741,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Groupon",
     "domain": "groupon.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4752,7 +4752,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Harpodeon",
     "domain": "harpodeon.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4763,7 +4763,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "hbo",
     "domain": "hbo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4774,7 +4774,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "HearThisAt",
     "domain": "hearthisat.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4785,7 +4785,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Heise",
     "domain": "heise.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4796,7 +4796,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "HellPorno",
     "domain": "hellporno.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4807,7 +4807,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "hetklokhuis",
     "domain": "hetklokhuis.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4840,7 +4840,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "HiDive",
     "domain": "hidive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4862,7 +4862,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "HitRecord",
     "domain": "hitrecord.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4873,7 +4873,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "HollywoodReporter",
     "domain": "hollywoodreporter.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4884,7 +4884,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "HollywoodReporterPlaylist",
     "domain": "hollywoodreporterplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4895,7 +4895,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Holodex",
     "domain": "holodex.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4906,7 +4906,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "hotstar",
     "domain": "hotstar.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4917,7 +4917,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "HotStarPrefix",
     "domain": "hotstarprefix.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4928,7 +4928,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "href.li",
     "domain": "hrefli.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4939,7 +4939,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "hrfernsehen",
     "domain": "hrfernsehen.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4950,7 +4950,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "HRTi",
     "domain": "hrti.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4961,7 +4961,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "HRTiPlaylist",
     "domain": "hrtiplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4972,7 +4972,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "HSEProduct",
     "domain": "hseproduct.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4983,7 +4983,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "HSEShow",
     "domain": "hseshow.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -4994,7 +4994,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "html5",
     "domain": "html5.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5005,7 +5005,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Huajiao",
     "domain": "huajiao.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5016,7 +5016,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "HuffPost",
     "domain": "huffpost.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5027,7 +5027,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Hungama",
     "domain": "hungama.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5038,7 +5038,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "HungamaAlbumPlaylist",
     "domain": "hungamaalbumplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5049,7 +5049,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "HungamaSong",
     "domain": "hungamasong.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5060,7 +5060,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Hypem",
     "domain": "hypem.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5071,7 +5071,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Hytale",
     "domain": "hytale.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5082,7 +5082,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Icareus",
     "domain": "icareus.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5093,7 +5093,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "IdagioAlbum",
     "domain": "idagioalbum.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5104,7 +5104,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "IdagioPersonalPlaylist",
     "domain": "idagiopersonalplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5115,7 +5115,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "IdagioPlaylist",
     "domain": "idagioplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5126,7 +5126,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "IdagioRecording",
     "domain": "idagiorecording.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5137,7 +5137,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "IdagioTrack",
     "domain": "idagiotrack.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5148,7 +5148,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "IflixSeries",
     "domain": "iflixseries.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5159,7 +5159,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ign.com",
     "domain": "igncom.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5170,7 +5170,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "IGNArticle",
     "domain": "ignarticle.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5181,7 +5181,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "IGNVideo",
     "domain": "ignvideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5203,7 +5203,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "IlPost",
     "domain": "ilpost.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5214,7 +5214,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Iltalehti",
     "domain": "iltalehti.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5225,7 +5225,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "imdb",
     "domain": "imdb.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5236,7 +5236,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Imgur",
     "domain": "imgur.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5247,7 +5247,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Ina",
     "domain": "ina.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5258,7 +5258,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Inc",
     "domain": "inc.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5269,7 +5269,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "IndavideoEmbed",
     "domain": "indavideoembed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5280,7 +5280,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "InfoQ",
     "domain": "infoq.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5291,7 +5291,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "InstagramIOS",
     "domain": "instagramios.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5302,7 +5302,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Internazionale",
     "domain": "internazionale.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5313,7 +5313,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "InvestigationDiscovery",
     "domain": "investigationdiscovery.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5324,7 +5324,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "IPrima",
     "domain": "iprima.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5335,7 +5335,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "IPrimaCNN",
     "domain": "iprimacnn.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5346,7 +5346,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "iq.com",
     "domain": "iqcom.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5357,7 +5357,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "IslamChannel",
     "domain": "islamchannel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5368,7 +5368,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "IslamChannelSeries",
     "domain": "islamchannelseries.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5434,7 +5434,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ivi",
     "domain": "ivi.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5445,7 +5445,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ivideon",
     "domain": "ivideon.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5456,7 +5456,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Ivoox",
     "domain": "ivoox.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5467,7 +5467,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "iwara",
     "domain": "iwara.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5478,7 +5478,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Ixigua",
     "domain": "ixigua.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5489,7 +5489,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Jamendo",
     "domain": "jamendo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5500,7 +5500,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "JamendoAlbum",
     "domain": "jamendoalbum.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5511,7 +5511,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Joj",
     "domain": "joj.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5522,7 +5522,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Jove",
     "domain": "jove.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5533,7 +5533,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "JStream",
     "domain": "jstream.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5544,7 +5544,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "JTBC",
     "domain": "jtbc.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5555,7 +5555,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "JWPlatform",
     "domain": "jwplatform.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5566,7 +5566,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Kakao",
     "domain": "kakao.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5577,7 +5577,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Kaltura",
     "domain": "kaltura.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5588,7 +5588,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Kenh14Playlist",
     "domain": "kenh14playlist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5599,7 +5599,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Kenh14Video",
     "domain": "kenh14video.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5610,7 +5610,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "khanacademy",
     "domain": "khanacademy.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5621,7 +5621,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Kicker",
     "domain": "kicker.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5632,7 +5632,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "KickStarter",
     "domain": "kickstarter.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5643,7 +5643,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Kika",
     "domain": "kika.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5654,7 +5654,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "KikaPlaylist",
     "domain": "kikaplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5665,7 +5665,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "KinoPoisk",
     "domain": "kinopoisk.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5687,7 +5687,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "KompasVideo",
     "domain": "kompasvideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5698,7 +5698,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "KTH",
     "domain": "kth.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5709,7 +5709,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Ku6",
     "domain": "ku6.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5720,7 +5720,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "KukuluLive",
     "domain": "kukululive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5731,7 +5731,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "la7.it",
     "domain": "la7it.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5753,7 +5753,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "LastFM",
     "domain": "lastfm.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5764,7 +5764,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "LastFMPlaylist",
     "domain": "lastfmplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5775,7 +5775,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "LastFMUser",
     "domain": "lastfmuser.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5786,7 +5786,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "LaXarxaMes",
     "domain": "laxarxames.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5797,7 +5797,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "lbry",
     "domain": "lbry.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5808,7 +5808,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "LCI",
     "domain": "lci.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5819,7 +5819,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Le",
     "domain": "le.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5830,7 +5830,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "LearningOnScreen",
     "domain": "learningonscreen.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5841,7 +5841,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Lecturio",
     "domain": "lecturio.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5852,7 +5852,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "LecturioCourse",
     "domain": "lecturiocourse.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5863,7 +5863,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "LecturioDeCourse",
     "domain": "lecturiodecourse.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5874,7 +5874,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "LeFigaroVideoEmbed",
     "domain": "lefigarovideoembed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5885,7 +5885,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "LeFigaroVideoSection",
     "domain": "lefigarovideosection.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5896,7 +5896,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "LEGO",
     "domain": "lego.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5907,7 +5907,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Lemonde",
     "domain": "lemonde.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5918,7 +5918,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "LePlaylist",
     "domain": "leplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5929,7 +5929,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Liability",
     "domain": "liability.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5940,7 +5940,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Libsyn",
     "domain": "libsyn.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5951,7 +5951,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "life",
     "domain": "life.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5962,7 +5962,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "likee",
     "domain": "likee.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5984,7 +5984,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Liputan6",
     "domain": "liputan6.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -5995,7 +5995,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ListenNotes",
     "domain": "listennotes.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6017,7 +6017,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Livestreamfails",
     "domain": "livestreamfails.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6028,7 +6028,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Lnk",
     "domain": "lnk.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6039,7 +6039,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "loc",
     "domain": "loc.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6050,7 +6050,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Locipo",
     "domain": "locipo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6061,7 +6061,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "LocipoPlaylist",
     "domain": "locipoplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6072,7 +6072,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Loco",
     "domain": "loco.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6083,7 +6083,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "loom",
     "domain": "loom.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6094,7 +6094,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "LoveHomePorn",
     "domain": "lovehomeporn.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6116,7 +6116,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "LRTStream",
     "domain": "lrtstream.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6138,7 +6138,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "LSMLREmbed",
     "domain": "lsmlrembed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6160,7 +6160,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "LSMReplay",
     "domain": "lsmreplay.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6171,7 +6171,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Lumni",
     "domain": "lumni.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6182,7 +6182,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "maariv.co.il",
     "domain": "maarivcoil.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6204,7 +6204,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MagentaMusik",
     "domain": "magentamusik.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6215,7 +6215,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "mailru",
     "domain": "mailru.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6226,7 +6226,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MainStreaming",
     "domain": "mainstreaming.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6248,7 +6248,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ManyVids",
     "domain": "manyvids.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6281,7 +6281,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Masters",
     "domain": "masters.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6314,7 +6314,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "mave",
     "domain": "mave.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6325,7 +6325,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MBN",
     "domain": "mbn.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6336,7 +6336,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MDR",
     "domain": "mdr.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6479,7 +6479,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Medici",
     "domain": "medici.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6490,7 +6490,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "megaphone.fm",
     "domain": "megaphonefm.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6512,7 +6512,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Meipai",
     "domain": "meipai.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6523,7 +6523,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "mellowfan",
     "domain": "mellowfan.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6534,7 +6534,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MelonVOD",
     "domain": "melonvod.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6545,7 +6545,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Metacritic",
     "domain": "metacritic.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6556,7 +6556,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "mewatch",
     "domain": "mewatch.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6567,7 +6567,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MicrosoftBuild",
     "domain": "microsoftbuild.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6578,7 +6578,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MicrosoftEmbed",
     "domain": "microsoftembed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6589,7 +6589,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MicrosoftLearnEpisode",
     "domain": "microsoftlearnepisode.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6600,7 +6600,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MicrosoftLearnPlaylist",
     "domain": "microsoftlearnplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6611,7 +6611,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MicrosoftLearnSession",
     "domain": "microsoftlearnsession.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6622,7 +6622,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MicrosoftMedius",
     "domain": "microsoftmedius.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6633,7 +6633,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "minds",
     "domain": "minds.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6655,7 +6655,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "mirrativ",
     "domain": "mirrativ.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6666,7 +6666,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MirrorCoUK",
     "domain": "mirrorcouk.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6677,7 +6677,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "mixch",
     "domain": "mixch.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6688,7 +6688,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Mixlr",
     "domain": "mixlr.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6699,7 +6699,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MixlrRecoring",
     "domain": "mixlrrecoring.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6710,7 +6710,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MLB",
     "domain": "mlb.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6721,7 +6721,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MLBArticle",
     "domain": "mlbarticle.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6743,7 +6743,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MLBVideo",
     "domain": "mlbvideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6754,7 +6754,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MLSSoccer",
     "domain": "mlssoccer.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6798,7 +6798,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MochaVideo",
     "domain": "mochavideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6809,7 +6809,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Mojevideo",
     "domain": "mojevideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6820,7 +6820,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Monstercat",
     "domain": "monstercat.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6831,7 +6831,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "monstersiren",
     "domain": "monstersiren.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6842,7 +6842,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MovieFap",
     "domain": "moviefap.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6853,7 +6853,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "moviepilot",
     "domain": "moviepilot.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6864,7 +6864,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MovingImage",
     "domain": "movingimage.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6875,7 +6875,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MSN",
     "domain": "msn.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6886,7 +6886,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "mtg",
     "domain": "mtg.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6908,7 +6908,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MujRozhlas",
     "domain": "mujrozhlas.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6919,7 +6919,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Murrtube",
     "domain": "murrtube.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6930,7 +6930,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MuseAI",
     "domain": "museai.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6941,7 +6941,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MuseScore",
     "domain": "musescore.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6952,7 +6952,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Mux",
     "domain": "mux.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6963,7 +6963,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Mx3",
     "domain": "mx3.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6974,7 +6974,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Mx3Neo",
     "domain": "mx3neo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6985,7 +6985,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Mx3Volksmusik",
     "domain": "mx3volksmusik.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -6996,7 +6996,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "mxplayer",
     "domain": "mxplayer.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7007,7 +7007,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MySpace",
     "domain": "myspace.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7018,7 +7018,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MySpass",
     "domain": "myspass.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7029,7 +7029,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MyVideoGe",
     "domain": "myvideoge.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7040,7 +7040,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "MyVidster",
     "domain": "myvidster.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7051,7 +7051,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Mzaalo",
     "domain": "mzaalo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7073,7 +7073,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "N1InfoAsset",
     "domain": "n1infoasset.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7084,7 +7084,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NascarClassics",
     "domain": "nascarclassics.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7095,7 +7095,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Nate",
     "domain": "nate.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7106,7 +7106,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NateProgram",
     "domain": "nateprogram.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7128,7 +7128,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Naver",
     "domain": "naver.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7139,7 +7139,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NBC",
     "domain": "nbc.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7161,7 +7161,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "nbcolympics",
     "domain": "nbcolympics.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7172,7 +7172,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NBCStations",
     "domain": "nbcstations.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7183,7 +7183,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ndr",
     "domain": "ndr.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7194,7 +7194,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NekoHacker",
     "domain": "nekohacker.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7205,7 +7205,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Nest",
     "domain": "nest.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7216,7 +7216,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NestClip",
     "domain": "nestclip.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7227,7 +7227,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NetAppCollection",
     "domain": "netappcollection.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7238,7 +7238,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NetAppVideo",
     "domain": "netappvideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7282,7 +7282,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Netzkino",
     "domain": "netzkino.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7293,7 +7293,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Newgrounds",
     "domain": "newgrounds.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7326,7 +7326,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Nexx",
     "domain": "nexx.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7337,7 +7337,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NexxEmbed",
     "domain": "nexxembed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7348,7 +7348,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "nfb",
     "domain": "nfb.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7359,7 +7359,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NFHSNetwork",
     "domain": "nfhsnetwork.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7370,7 +7370,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "nfl.com",
     "domain": "nflcom.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7381,7 +7381,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NhkForSchoolBangumi",
     "domain": "nhkforschoolbangumi.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7392,7 +7392,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NhkForSchoolProgramList",
     "domain": "nhkforschoolprogramlist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7403,7 +7403,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NhkForSchoolSubject",
     "domain": "nhkforschoolsubject.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7425,7 +7425,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NhkRadiru",
     "domain": "nhkradiru.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7436,7 +7436,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NhkRadiruLive",
     "domain": "nhkradirulive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7447,7 +7447,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NhkVod",
     "domain": "nhkvod.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7458,7 +7458,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NhkVodProgram",
     "domain": "nhkvodprogram.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7469,7 +7469,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "nhl.com",
     "domain": "nhlcom.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7480,7 +7480,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "nick.com",
     "domain": "nickcom.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7491,7 +7491,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NiconicoChannelPlus",
     "domain": "niconicochannelplus.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7502,7 +7502,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NiconicoUser",
     "domain": "niconicouser.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7513,7 +7513,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NinaProtocol",
     "domain": "ninaprotocol.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7524,7 +7524,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Nintendo",
     "domain": "nintendo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7535,7 +7535,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Nitter",
     "domain": "nitter.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7546,7 +7546,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "njoy",
     "domain": "njoy.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7557,7 +7557,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NobelPrize",
     "domain": "nobelprize.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7579,7 +7579,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NonkTube",
     "domain": "nonktube.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7590,7 +7590,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NoodleMagazine",
     "domain": "noodlemagazine.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7601,7 +7601,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NOSNLArticle",
     "domain": "nosnlarticle.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7612,7 +7612,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Nova",
     "domain": "nova.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7623,7 +7623,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NovaEmbed",
     "domain": "novaembed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7634,7 +7634,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NovaPlay",
     "domain": "novaplay.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7645,7 +7645,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NowCanal",
     "domain": "nowcanal.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7656,7 +7656,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "nowness",
     "domain": "nowness.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7667,7 +7667,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "npo",
     "domain": "npo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7678,7 +7678,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Npr",
     "domain": "npr.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7689,7 +7689,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NRK",
     "domain": "nrk.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7700,7 +7700,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NRKPlaylist",
     "domain": "nrkplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7722,7 +7722,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NRKSkole",
     "domain": "nrkskole.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7799,7 +7799,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "nts.live",
     "domain": "ntslive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7821,7 +7821,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NubilesPorn",
     "domain": "nubilesporn.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7832,7 +7832,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Nuvid",
     "domain": "nuvid.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7843,7 +7843,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NYTimes",
     "domain": "nytimes.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7854,7 +7854,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NYTimesArticle",
     "domain": "nytimesarticle.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7865,7 +7865,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NYTimesCookingGuide",
     "domain": "nytimescookingguide.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7876,7 +7876,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NYTimesCookingRecipe",
     "domain": "nytimescookingrecipe.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7887,7 +7887,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "nzherald",
     "domain": "nzherald.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7898,7 +7898,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NZOnScreen",
     "domain": "nzonscreen.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7909,7 +7909,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "NZZ",
     "domain": "nzz.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7920,7 +7920,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ocw.mit.edu",
     "domain": "ocwmitedu.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7964,7 +7964,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "OlympicsReplay",
     "domain": "olympicsreplay.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7975,7 +7975,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Omnyfm",
     "domain": "omnyfm.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7986,7 +7986,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "OmnyfmPlaylist",
     "domain": "omnyfmplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -7997,7 +7997,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "OmnyfmShow",
     "domain": "omnyfmshow.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8008,7 +8008,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "on24",
     "domain": "on24.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8019,7 +8019,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "OnDemandChinaEpisode",
     "domain": "ondemandchinaepisode.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8030,7 +8030,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "OnDemandKorea",
     "domain": "ondemandkorea.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8041,7 +8041,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "OnDemandKoreaProgram",
     "domain": "ondemandkoreaprogram.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8052,7 +8052,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "OneFootball",
     "domain": "onefootball.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8074,7 +8074,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "onet.pl",
     "domain": "onetpl.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8096,7 +8096,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "OnetMVP",
     "domain": "onetmvp.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8107,7 +8107,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "onsen",
     "domain": "onsen.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8184,7 +8184,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "OwnCloud",
     "domain": "owncloud.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8195,7 +8195,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PacktPub",
     "domain": "packtpub.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8206,7 +8206,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PacktPubCourse",
     "domain": "packtpubcourse.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8228,7 +8228,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Panopto",
     "domain": "panopto.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8239,7 +8239,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PanoptoList",
     "domain": "panoptolist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8250,7 +8250,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PanoptoPlaylist",
     "domain": "panoptoplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8261,7 +8261,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ParamountPressExpress",
     "domain": "paramountpressexpress.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "streaming",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8272,7 +8272,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Parler",
     "domain": "parler.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8294,7 +8294,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Parlview",
     "domain": "parlview.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8305,7 +8305,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "patreon",
     "domain": "patreon.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8316,7 +8316,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "pbs",
     "domain": "pbs.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8327,7 +8327,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PBSKids",
     "domain": "pbskids.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8338,7 +8338,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PearVideo",
     "domain": "pearvideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8349,7 +8349,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PeekVids",
     "domain": "peekvids.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8371,7 +8371,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PeerTube",
     "domain": "peertube.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "streaming",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8382,7 +8382,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "peloton",
     "domain": "peloton.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8393,7 +8393,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PerformGroup",
     "domain": "performgroup.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8404,7 +8404,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "periscope",
     "domain": "periscope.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8415,7 +8415,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PGATour",
     "domain": "pgatour.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8426,7 +8426,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PhilharmonieDeParis",
     "domain": "philharmoniedeparis.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8437,7 +8437,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "phoenix.de",
     "domain": "phoenixde.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8448,7 +8448,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Photobucket",
     "domain": "photobucket.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8459,7 +8459,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PiaLive",
     "domain": "pialive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8470,7 +8470,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Piapro",
     "domain": "piapro.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8481,7 +8481,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "picarto",
     "domain": "picarto.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8492,7 +8492,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Piksel",
     "domain": "piksel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8503,7 +8503,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Pinkbike",
     "domain": "pinkbike.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8514,7 +8514,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PinterestCollection",
     "domain": "pinterestcollection.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8525,7 +8525,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Piracy",
     "domain": "piracy.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8536,7 +8536,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Platzi",
     "domain": "platzi.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8547,7 +8547,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PlatziCourse",
     "domain": "platzicourse.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8569,7 +8569,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "player.sky.it",
     "domain": "playerskyit.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8580,7 +8580,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PlayerFm",
     "domain": "playerfm.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8591,7 +8591,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PlaySuisse",
     "domain": "playsuisse.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8602,7 +8602,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PlayVids",
     "domain": "playvids.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8613,7 +8613,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "pluralsight",
     "domain": "pluralsight.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8624,7 +8624,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PlyrEmbed",
     "domain": "plyrembed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8635,7 +8635,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PodbayFM",
     "domain": "podbayfm.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8646,7 +8646,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PodbayFMChannel",
     "domain": "podbayfmchannel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8657,7 +8657,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Podchaser",
     "domain": "podchaser.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8668,7 +8668,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PokerGo",
     "domain": "pokergo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8679,7 +8679,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PokerGoCollection",
     "domain": "pokergocollection.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8690,7 +8690,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PolsatGo",
     "domain": "polsatgo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8712,7 +8712,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Popcorntimes",
     "domain": "popcorntimes.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8734,7 +8734,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Pornbox",
     "domain": "pornbox.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8745,7 +8745,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PornerBros",
     "domain": "pornerbros.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8756,51 +8756,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PornFlip",
     "domain": "pornflip.com",
     "icon": "🌐",
-    "category": "adult",
-    "tags": [
-      "智能解析内核",
-      "原画直下"
-    ]
-  },
-  {
-    "id": "pornhubpagedvideolist",
-    "name": "PornHubPagedVideoList",
-    "domain": "pornhubpagedvideolist.com",
-    "icon": "🌐",
-    "category": "adult",
-    "tags": [
-      "智能解析内核",
-      "原画直下"
-    ]
-  },
-  {
-    "id": "pornhubplaylist",
-    "name": "PornHubPlaylist",
-    "domain": "pornhubplaylist.com",
-    "icon": "🌐",
-    "category": "adult",
-    "tags": [
-      "智能解析内核",
-      "原画直下"
-    ]
-  },
-  {
-    "id": "pornhubuser",
-    "name": "PornHubUser",
-    "domain": "pornhubuser.com",
-    "icon": "🌐",
-    "category": "adult",
-    "tags": [
-      "智能解析内核",
-      "原画直下"
-    ]
-  },
-  {
-    "id": "pornhubuservideosupload",
-    "name": "PornHubUserVideosUpload",
-    "domain": "pornhubuservideosupload.com",
-    "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8811,7 +8767,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Pornotube",
     "domain": "pornotube.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8822,7 +8778,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PornTop",
     "domain": "porntop.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8833,7 +8789,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PornTube",
     "domain": "porntube.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8844,7 +8800,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Pr0gramm",
     "domain": "pr0gramm.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8877,7 +8833,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PremiershipRugby",
     "domain": "premiershiprugby.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8899,7 +8855,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PRXAccount",
     "domain": "prxaccount.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8910,7 +8866,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PRXSeries",
     "domain": "prxseries.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8921,7 +8877,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "PRXStory",
     "domain": "prxstory.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8943,7 +8899,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Pyvideo",
     "domain": "pyvideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8954,7 +8910,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "QDance",
     "domain": "qdance.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -8965,7 +8921,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "QingTing",
     "domain": "qingting.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9020,7 +8976,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Radiko",
     "domain": "radiko.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9152,7 +9108,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "radlive",
     "domain": "radlive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9163,7 +9119,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Rai",
     "domain": "rai.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9174,7 +9130,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RaiCultura",
     "domain": "raicultura.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9196,7 +9152,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RaiPlay",
     "domain": "raiplay.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9207,7 +9163,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RaiPlayLive",
     "domain": "raiplaylive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9218,7 +9174,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RaiPlayPlaylist",
     "domain": "raiplayplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9262,7 +9218,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RaiSudtirol",
     "domain": "raisudtirol.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9273,7 +9229,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RayWenderlich",
     "domain": "raywenderlich.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9284,7 +9240,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RayWenderlichCourse",
     "domain": "raywenderlichcourse.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9295,7 +9251,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RbgTum",
     "domain": "rbgtum.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9306,7 +9262,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RbgTumCourse",
     "domain": "rbgtumcourse.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9317,7 +9273,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RbgTumNewCourse",
     "domain": "rbgtumnewcourse.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9328,7 +9284,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RCS",
     "domain": "rcs.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9339,7 +9295,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RCSEmbeds",
     "domain": "rcsembeds.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9350,7 +9306,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RCSVarious",
     "domain": "rcsvarious.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9361,7 +9317,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RCTIPlus",
     "domain": "rctiplus.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9372,7 +9328,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RCTIPlusSeries",
     "domain": "rctiplusseries.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9394,7 +9350,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RedBull",
     "domain": "redbull.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9405,7 +9361,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RedBullEmbed",
     "domain": "redbullembed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9438,7 +9394,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RedGifs",
     "domain": "redgifs.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9449,7 +9405,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RedGifsSearch",
     "domain": "redgifssearch.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9460,7 +9416,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RedGifsUser",
     "domain": "redgifsuser.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9471,7 +9427,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RedTube",
     "domain": "redtube.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9482,7 +9438,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ReverbNation",
     "domain": "reverbnation.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9493,7 +9449,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RideHome",
     "domain": "ridehome.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9504,7 +9460,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RinseFM",
     "domain": "rinsefm.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9515,7 +9471,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RinseFMArtistPlaylist",
     "domain": "rinsefmartistplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9526,7 +9482,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Rokfin",
     "domain": "rokfin.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9537,7 +9493,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RoosterTeeth",
     "domain": "roosterteeth.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9548,7 +9504,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RoosterTeethSeries",
     "domain": "roosterteethseries.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9559,7 +9515,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RottenTomatoes",
     "domain": "rottentomatoes.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9570,7 +9526,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RoyaLive",
     "domain": "royalive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9581,7 +9537,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Rozhlas",
     "domain": "rozhlas.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9592,7 +9548,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RozhlasVltava",
     "domain": "rozhlasvltava.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9603,7 +9559,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RTDocumentry",
     "domain": "rtdocumentry.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9614,7 +9570,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RTDocumentryPlaylist",
     "domain": "rtdocumentryplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9625,7 +9581,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "rte",
     "domain": "rte.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9636,7 +9592,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "rtl.nl",
     "domain": "rtlnl.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9647,7 +9603,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RTLLuLive",
     "domain": "rtllulive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9669,7 +9625,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Rtmp",
     "domain": "rtmp.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9691,7 +9647,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RTP",
     "domain": "rtp.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9702,7 +9658,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RTRFM",
     "domain": "rtrfm.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9757,7 +9713,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RudoVideo",
     "domain": "rudovideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9768,7 +9724,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Rule34Video",
     "domain": "rule34video.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9790,7 +9746,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RumbleChannel",
     "domain": "rumblechannel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9801,7 +9757,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "RumbleEmbed",
     "domain": "rumbleembed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9812,7 +9768,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Ruptly",
     "domain": "ruptly.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9823,7 +9779,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "rutube",
     "domain": "rutube.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "streaming",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9834,7 +9790,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Ruv",
     "domain": "ruv.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9845,7 +9801,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "S4C",
     "domain": "s4c.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9856,7 +9812,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "S4CSeries",
     "domain": "s4cseries.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9867,7 +9823,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "safari",
     "domain": "safari.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9944,7 +9900,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SampleFocus",
     "domain": "samplefocus.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9955,7 +9911,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Sangiin",
     "domain": "sangiin.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9966,7 +9922,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SangiinInstruction",
     "domain": "sangiininstruction.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9977,7 +9933,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Sapo",
     "domain": "sapo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9988,7 +9944,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SaucePlus",
     "domain": "sauceplus.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -9999,7 +9955,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SaucePlusChannel",
     "domain": "saucepluschannel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10010,7 +9966,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SBS",
     "domain": "sbs.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10021,7 +9977,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "sbs.co.kr",
     "domain": "sbscokr.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10043,7 +9999,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ScienceChannel",
     "domain": "sciencechannel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10054,7 +10010,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Screen9",
     "domain": "screen9.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10098,7 +10054,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ScreenRec",
     "domain": "screenrec.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10109,7 +10065,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ScrippsNetworks",
     "domain": "scrippsnetworks.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10120,7 +10076,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Scrolller",
     "domain": "scrolller.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10131,7 +10087,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Sen",
     "domain": "sen.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10142,7 +10098,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "senate.gov",
     "domain": "senategov.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10153,7 +10109,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Servus",
     "domain": "servus.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10164,7 +10120,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SeznamZpravy",
     "domain": "seznamzpravy.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10175,7 +10131,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SeznamZpravyArticle",
     "domain": "seznamzpravyarticle.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10186,7 +10142,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Shahid",
     "domain": "shahid.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10197,7 +10153,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ShahidShow",
     "domain": "shahidshow.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10208,7 +10164,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SharePoint",
     "domain": "sharepoint.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10219,7 +10175,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ShemarooMe",
     "domain": "shemaroome.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10230,7 +10186,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Shiey",
     "domain": "shiey.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10274,7 +10230,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SibnetEmbed",
     "domain": "sibnetembed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10296,7 +10252,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Sina",
     "domain": "sina.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10307,7 +10263,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Skeb",
     "domain": "skeb.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10318,7 +10274,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "sky.it",
     "domain": "skyit.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10340,7 +10296,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Slideshare",
     "domain": "slideshare.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10351,7 +10307,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SlidesLive",
     "domain": "slideslive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10362,7 +10318,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Slutload",
     "domain": "slutload.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10373,7 +10329,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "smotrim",
     "domain": "smotrim.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10384,7 +10340,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SnapchatSpotlight",
     "domain": "snapchatspotlight.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10395,7 +10351,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SoftWhiteUnderbelly",
     "domain": "softwhiteunderbelly.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10406,7 +10362,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Sohu",
     "domain": "sohu.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10417,7 +10373,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SohuV",
     "domain": "sohuv.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10428,7 +10384,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SonyLIV",
     "domain": "sonyliv.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10439,7 +10395,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SonyLIVSeries",
     "domain": "sonylivseries.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10450,7 +10406,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "soop",
     "domain": "soop.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10483,7 +10439,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "southpark.cc.com",
     "domain": "southparkcccom.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10494,7 +10450,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "southpark.de",
     "domain": "southparkde.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10505,7 +10461,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "southpark.lat",
     "domain": "southparklat.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10516,7 +10472,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "southparkstudios.co.uk",
     "domain": "southparkstudioscouk.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10527,7 +10483,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "southparkstudios.com.br",
     "domain": "southparkstudioscombr.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10538,7 +10494,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "southparkstudios.nu",
     "domain": "southparkstudiosnu.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10549,7 +10505,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SovietsCloset",
     "domain": "sovietscloset.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10560,7 +10516,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SovietsClosetPlaylist",
     "domain": "sovietsclosetplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10571,7 +10527,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SpankBangPlaylist",
     "domain": "spankbangplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10582,7 +10538,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Spiegel",
     "domain": "spiegel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10593,7 +10549,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Sport5",
     "domain": "sport5.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10604,7 +10560,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "sporteurope",
     "domain": "sporteurope.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10615,7 +10571,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Spreaker",
     "domain": "spreaker.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10626,7 +10582,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SpreakerShow",
     "domain": "spreakershow.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10648,7 +10604,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SRGSSR",
     "domain": "srgssr.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10659,7 +10615,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SRGSSRPlay",
     "domain": "srgssrplay.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10670,7 +10626,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "StacommuLive",
     "domain": "stacommulive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10681,7 +10637,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "StacommuVOD",
     "domain": "stacommuvod.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10692,7 +10648,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "StagePlusVODConcert",
     "domain": "stageplusvodconcert.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10703,7 +10659,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "startrek",
     "domain": "startrek.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10725,7 +10681,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Steam",
     "domain": "steam.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10736,7 +10692,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SteamCommunity",
     "domain": "steamcommunity.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10758,7 +10714,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "StoryFire",
     "domain": "storyfire.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10769,7 +10725,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "StoryFireSeries",
     "domain": "storyfireseries.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10780,7 +10736,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "StoryFireUser",
     "domain": "storyfireuser.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10791,7 +10747,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Streaks",
     "domain": "streaks.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10802,7 +10758,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Streamable",
     "domain": "streamable.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10813,7 +10769,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "StreamCZ",
     "domain": "streamcz.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10835,7 +10791,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Stripchat",
     "domain": "stripchat.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10857,7 +10813,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Subsplash",
     "domain": "subsplash.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10868,7 +10824,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Substack",
     "domain": "substack.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10879,7 +10835,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "SunPorno",
     "domain": "sunporno.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10890,7 +10846,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Syfy",
     "domain": "syfy.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10912,7 +10868,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TapTapApp",
     "domain": "taptapapp.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10923,7 +10879,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TapTapAppIntl",
     "domain": "taptapappintl.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10934,7 +10890,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TapTapMoment",
     "domain": "taptapmoment.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10945,7 +10901,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TapTapPostIntl",
     "domain": "taptappostintl.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -10956,7 +10912,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TBS",
     "domain": "tbs.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11000,7 +10956,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TeachableCourse",
     "domain": "teachablecourse.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11011,7 +10967,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Teamcoco",
     "domain": "teamcoco.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11022,7 +10978,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TeamTreeHouse",
     "domain": "teamtreehouse.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11044,7 +11000,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TedEmbed",
     "domain": "tedembed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11055,7 +11011,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TedPlaylist",
     "domain": "tedplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11066,7 +11022,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TedSeries",
     "domain": "tedseries.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11077,7 +11033,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TedTalk",
     "domain": "tedtalk.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11088,7 +11044,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Tele13",
     "domain": "tele13.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11099,7 +11055,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Tele5",
     "domain": "tele5.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11110,7 +11066,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TeleBruxelles",
     "domain": "telebruxelles.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11121,7 +11077,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TelecaribePlay",
     "domain": "telecaribeplay.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11132,7 +11088,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Telecinco",
     "domain": "telecinco.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11143,7 +11099,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Telegraaf",
     "domain": "telegraaf.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11154,7 +11110,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TeleQuebec",
     "domain": "telequebec.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11165,7 +11121,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TeleQuebecEmission",
     "domain": "telequebecemission.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11176,7 +11132,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TeleQuebecLive",
     "domain": "telequebeclive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11187,7 +11143,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TeleQuebecSquat",
     "domain": "telequebecsquat.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11198,7 +11154,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TeleQuebecVideo",
     "domain": "telequebecvideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11209,7 +11165,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Telewebion",
     "domain": "telewebion.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11231,7 +11187,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TestURL",
     "domain": "testurl.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11242,7 +11198,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TF1",
     "domain": "tf1.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11253,7 +11209,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TheChosen",
     "domain": "thechosen.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11286,7 +11242,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TheHighWire",
     "domain": "thehighwire.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11297,7 +11253,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TheIntercept",
     "domain": "theintercept.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11308,7 +11264,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ThePlatform",
     "domain": "theplatform.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11319,7 +11275,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ThePlatformFeed",
     "domain": "theplatformfeed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11330,7 +11286,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TheStar",
     "domain": "thestar.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11341,7 +11297,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TheSun",
     "domain": "thesun.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11352,7 +11308,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TheWeatherChannel",
     "domain": "theweatherchannel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11363,7 +11319,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ThisAmericanLife",
     "domain": "thisamericanlife.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11374,7 +11330,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ThisOldHouse",
     "domain": "thisoldhouse.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11385,7 +11341,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ThisVid",
     "domain": "thisvid.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11396,7 +11352,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ThisVidMember",
     "domain": "thisvidmember.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11407,7 +11363,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ThisVidPlaylist",
     "domain": "thisvidplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11418,7 +11374,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ThreeSpeak",
     "domain": "threespeak.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11429,7 +11385,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ThreeSpeakUser",
     "domain": "threespeakuser.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11440,7 +11396,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TLC",
     "domain": "tlc.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11451,7 +11407,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TMZ",
     "domain": "tmz.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11462,7 +11418,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TNAFlix",
     "domain": "tnaflix.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11473,7 +11429,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TNAFlixNetworkEmbed",
     "domain": "tnaflixnetworkembed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11484,7 +11440,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "toggle",
     "domain": "toggle.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11495,7 +11451,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "toggo",
     "domain": "toggo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11506,7 +11462,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ToonGoggles",
     "domain": "toongoggles.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11528,7 +11484,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "toutiao",
     "domain": "toutiao.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11539,7 +11495,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TravelChannel",
     "domain": "travelchannel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11550,7 +11506,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TrtCocukVideo",
     "domain": "trtcocukvideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11561,7 +11517,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TrtWorld",
     "domain": "trtworld.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11572,7 +11528,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TrueID",
     "domain": "trueid.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11594,7 +11550,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Truth",
     "domain": "truth.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11605,7 +11561,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ttinglive",
     "domain": "ttinglive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11616,18 +11572,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "TubeTuGraz",
     "domain": "tubetugraz.com",
     "icon": "🌐",
-    "category": "adult",
-    "tags": [
-      "智能解析内核",
-      "原画直下"
-    ]
-  },
-  {
-    "id": "tubetugrazseries",
-    "name": "TubeTuGrazSeries",
-    "domain": "tubetugrazseries.com",
-    "icon": "🌐",
-    "category": "adult",
+    "category": "streaming",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11913,7 +11858,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Tweakers",
     "domain": "tweakers.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11957,7 +11902,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "twitter",
     "domain": "twitter.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11968,7 +11913,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Txxx",
     "domain": "txxx.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11979,7 +11924,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "udemy",
     "domain": "udemy.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -11990,7 +11935,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "UDNEmbed",
     "domain": "udnembed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12012,7 +11957,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "UlizaPlayer",
     "domain": "ulizaplayer.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12023,7 +11968,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "UlizaPortal",
     "domain": "ulizaportal.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12034,7 +11979,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "UnicodeBOM",
     "domain": "unicodebom.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12045,7 +11990,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Unistra",
     "domain": "unistra.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12067,7 +12012,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "uol.com.br",
     "domain": "uolcombr.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12078,7 +12023,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "uplynk",
     "domain": "uplynk.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12089,7 +12034,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "URPlay",
     "domain": "urplay.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12100,7 +12045,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "USANetwork",
     "domain": "usanetwork.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12111,7 +12056,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "USAToday",
     "domain": "usatoday.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12122,7 +12067,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ustream",
     "domain": "ustream.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12133,7 +12078,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ustudio",
     "domain": "ustudio.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12144,7 +12089,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Vbox7",
     "domain": "vbox7.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12155,7 +12100,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Veo",
     "domain": "veo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12166,7 +12111,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Vevo",
     "domain": "vevo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12177,7 +12122,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "VevoPlaylist",
     "domain": "vevoplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12188,7 +12133,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "vh1.com",
     "domain": "vh1com.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12199,7 +12144,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Videa",
     "domain": "videa.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12210,7 +12155,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "video.arnes.si",
     "domain": "videoarnessi.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12221,7 +12166,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "video.sky.it",
     "domain": "videoskyit.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12232,7 +12177,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "VideoKenPlayer",
     "domain": "videokenplayer.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12243,7 +12188,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "VideoPress",
     "domain": "videopress.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12254,7 +12199,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Vidflex",
     "domain": "vidflex.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12265,7 +12210,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Vidio",
     "domain": "vidio.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12276,7 +12221,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "VidioLive",
     "domain": "vidiolive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12287,7 +12232,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "VidioPremier",
     "domain": "vidiopremier.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12298,7 +12243,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "VidLii",
     "domain": "vidlii.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12309,7 +12254,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Vidly",
     "domain": "vidly.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12320,7 +12265,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "vids.io",
     "domain": "vidsio.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12331,7 +12276,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Vidyard",
     "domain": "vidyard.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12342,7 +12287,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "viewlift",
     "domain": "viewlift.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12353,7 +12298,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ViewSource",
     "domain": "viewsource.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12364,7 +12309,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Viidea",
     "domain": "viidea.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12375,7 +12320,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ViMP",
     "domain": "vimp.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12386,7 +12331,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Viously",
     "domain": "viously.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12397,7 +12342,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Visir",
     "domain": "visir.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12408,7 +12353,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Viu",
     "domain": "viu.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12419,7 +12364,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ViuOTTIndonesia",
     "domain": "viuottindonesia.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12430,7 +12375,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "VKPlay",
     "domain": "vkplay.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12441,7 +12386,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "VKPlayLive",
     "domain": "vkplaylive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12452,7 +12397,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "vm.tiktok",
     "domain": "vmtiktok.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12463,7 +12408,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Vocaroo",
     "domain": "vocaroo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12474,7 +12419,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "VODPlatform",
     "domain": "vodplatform.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12507,7 +12452,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "vpro",
     "domain": "vpro.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12518,7 +12463,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "vrsquare",
     "domain": "vrsquare.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12529,7 +12474,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "VRT",
     "domain": "vrt.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12540,7 +12485,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "vrtmax",
     "domain": "vrtmax.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12551,7 +12496,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "VTM",
     "domain": "vtm.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12650,7 +12595,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "washingtonpost",
     "domain": "washingtonpost.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12672,7 +12617,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WatchESPN",
     "domain": "watchespn.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12683,7 +12628,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WDR",
     "domain": "wdr.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12694,7 +12639,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WDRElefant",
     "domain": "wdrelefant.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12705,7 +12650,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WDRPage",
     "domain": "wdrpage.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12716,7 +12661,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Webcamerapl",
     "domain": "webcamerapl.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12749,7 +12694,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WebOfStories",
     "domain": "webofstories.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12760,7 +12705,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WebOfStoriesPlaylist",
     "domain": "webofstoriesplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12771,7 +12716,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WeiboUser",
     "domain": "weibouser.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12782,7 +12727,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WeiboVideo",
     "domain": "weibovideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12804,7 +12749,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Weverse",
     "domain": "weverse.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12815,7 +12760,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WeverseLive",
     "domain": "weverselive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12826,7 +12771,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WeverseLiveTab",
     "domain": "weverselivetab.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12859,7 +12804,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WeverseMoment",
     "domain": "weversemoment.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12870,7 +12815,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WeVidi",
     "domain": "wevidi.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12881,7 +12826,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Whyp",
     "domain": "whyp.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12903,7 +12848,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Wimbledon",
     "domain": "wimbledon.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12925,7 +12870,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WinSportsVideo",
     "domain": "winsportsvideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12936,7 +12881,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Wistia",
     "domain": "wistia.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12947,7 +12892,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WistiaChannel",
     "domain": "wistiachannel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12958,7 +12903,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WistiaPlaylist",
     "domain": "wistiaplaylist.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12969,7 +12914,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "wnl",
     "domain": "wnl.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12980,7 +12925,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WorldStarHipHop",
     "domain": "worldstarhiphop.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -12991,7 +12936,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "wppilot",
     "domain": "wppilot.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13002,7 +12947,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WSJ",
     "domain": "wsj.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13013,7 +12958,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WSJArticle",
     "domain": "wsjarticle.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13024,7 +12969,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "WWE",
     "domain": "wwe.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13046,7 +12991,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "XboxClips",
     "domain": "xboxclips.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13057,7 +13002,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "XHamster",
     "domain": "xhamster.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13068,7 +13013,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "XHamsterEmbed",
     "domain": "xhamsterembed.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13079,7 +13024,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "XHamsterUser",
     "domain": "xhamsteruser.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13090,7 +13035,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "XiaoHongShu",
     "domain": "xiaohongshu.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13101,7 +13046,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ximalaya",
     "domain": "ximalaya.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13112,7 +13057,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Xinpianchang",
     "domain": "xinpianchang.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13123,7 +13068,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "XXXYMovies",
     "domain": "xxxymovies.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13134,7 +13079,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "yahoo",
     "domain": "yahoo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13145,7 +13090,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "YandexDisk",
     "domain": "yandexdisk.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13156,7 +13101,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "YandexVideo",
     "domain": "yandexvideo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13167,7 +13112,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "YandexVideoPreview",
     "domain": "yandexvideopreview.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13178,7 +13123,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "YappyProfile",
     "domain": "yappyprofile.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13189,7 +13134,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "yfanefa",
     "domain": "yfanefa.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13200,7 +13145,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "YleAreena",
     "domain": "yleareena.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13211,7 +13156,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "YouJizz",
     "domain": "youjizz.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13222,7 +13167,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "youku",
     "domain": "youku.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13233,7 +13178,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "YouNowChannel",
     "domain": "younowchannel.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13244,7 +13189,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "YouNowLive",
     "domain": "younowlive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13255,7 +13200,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "YouNowMoment",
     "domain": "younowmoment.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13266,95 +13211,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "YouPorn",
     "domain": "youporn.com",
     "icon": "🌐",
-    "category": "adult",
-    "tags": [
-      "智能解析内核",
-      "原画直下"
-    ]
-  },
-  {
-    "id": "youporncategory",
-    "name": "YouPornCategory",
-    "domain": "youporncategory.com",
-    "icon": "🌐",
-    "category": "adult",
-    "tags": [
-      "智能解析内核",
-      "原画直下"
-    ]
-  },
-  {
-    "id": "youpornchannel",
-    "name": "YouPornChannel",
-    "domain": "youpornchannel.com",
-    "icon": "🌐",
-    "category": "adult",
-    "tags": [
-      "智能解析内核",
-      "原画直下"
-    ]
-  },
-  {
-    "id": "youporncollection",
-    "name": "YouPornCollection",
-    "domain": "youporncollection.com",
-    "icon": "🌐",
-    "category": "adult",
-    "tags": [
-      "智能解析内核",
-      "原画直下"
-    ]
-  },
-  {
-    "id": "youpornstar",
-    "name": "YouPornStar",
-    "domain": "youpornstar.com",
-    "icon": "🌐",
-    "category": "adult",
-    "tags": [
-      "智能解析内核",
-      "原画直下"
-    ]
-  },
-  {
-    "id": "youporntag",
-    "name": "YouPornTag",
-    "domain": "youporntag.com",
-    "icon": "🌐",
-    "category": "adult",
-    "tags": [
-      "智能解析内核",
-      "原画直下"
-    ]
-  },
-  {
-    "id": "youpornvideos",
-    "name": "YouPornVideos",
-    "domain": "youpornvideos.com",
-    "icon": "🌐",
-    "category": "adult",
-    "tags": [
-      "智能解析内核",
-      "原画直下"
-    ]
-  },
-  {
-    "id": "youtubelivestreamembed",
-    "name": "YoutubeLivestreamEmbed",
-    "domain": "youtubelivestreamembed.com",
-    "icon": "🌐",
-    "category": "adult",
-    "tags": [
-      "智能解析内核",
-      "原画直下"
-    ]
-  },
-  {
-    "id": "youtubeytbe",
-    "name": "YoutubeYtBe",
-    "domain": "youtubeytbe.com",
-    "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13365,7 +13222,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Zaiko",
     "domain": "zaiko.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13376,7 +13233,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ZaikoETicket",
     "domain": "zaikoeticket.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13387,7 +13244,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "zan",
     "domain": "zan.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13398,7 +13255,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Zapiks",
     "domain": "zapiks.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13409,7 +13266,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Zattoo",
     "domain": "zattoo.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13420,7 +13277,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ZattooLive",
     "domain": "zattoolive.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13431,7 +13288,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ZattooMovies",
     "domain": "zattoomovies.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13442,7 +13299,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ZattooRecordings",
     "domain": "zattoorecordings.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13453,7 +13310,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ZenPorn",
     "domain": "zenporn.com",
     "icon": "🌐",
-    "category": "adult",
+    "category": "custom",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13464,7 +13321,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "ZetlandDKArticle",
     "domain": "zetlanddkarticle.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13475,7 +13332,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "zingmp3",
     "domain": "zingmp3.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13486,7 +13343,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "zoom",
     "domain": "zoom.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13497,7 +13354,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "Zype",
     "domain": "zype.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"
@@ -13508,7 +13365,7 @@ const SUPPORTED_PLATFORMS = [
     "name": "generic",
     "domain": "generic.com",
     "icon": "🌐",
-    "category": "popular",
+    "category": "other",
     "tags": [
       "智能解析内核",
       "原画直下"

@@ -6,7 +6,7 @@
     <title>OmniVideoRip — 开源免费全网视频下载器 | 1,200+ 站点 &amp; 16 线程 HLS 并发引擎</title>
     <meta
       name="description"
-      content="OmniVideoRip 是一款轻量开源的 Windows 全网视频下载客户端。内置覆盖 1,200+ 站点的通用智能解析内核与自研 Go 16 线程并发 HLS 引擎，支持 4K/8K HDR、无水印短视频、320kbps 音频提取及 F12 .m3u8 直链抓取。"
+      content="OmniVideoRip 是一款轻量开源的 Windows 全网视频下载客户端。内置覆盖 1,200+ 站点的通用智能解析内核与自研 Go 16 线程并发 HLS 引擎，支持 4K/8K HDR、无水印短视频、320kbps 音频提取及 .m3u8 流媒体抓取。100% 免费，无软件订阅限制，无下载配额。"
     />
     <meta
       name="keywords"
@@ -28,7 +28,9 @@
     <meta property="og:url" content="https://omnivideorip.netlify.app/" />
     <meta property="og:title" content="OmniVideoRip — 开源免费全网视频下载器" />
     <meta property="og:description" content="1,200+ 站点通用智能解析内核 + 自研 16 线程 HLS 并发引擎，4K/8K 原画与无损音频自由提取。" />
-    <meta property="og:image" content="https://omnivideorip.netlify.app/assets/logo.png" />
+    <meta property="og:image" content="https://omnivideorip.netlify.app/assets/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Structured Data -->
@@ -57,10 +59,6 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
       rel="stylesheet"
     />
-
-    <script src="./platforms-data.js"></script>
-    <script src="./platform-i18n.js"></script>
-    <script src="./site-i18n.js"></script>
 
     <style>
       :root {
@@ -1012,6 +1010,15 @@
         color: var(--text-primary);
       }
 
+      .footer-disclaimer {
+        max-width: 780px;
+        margin: 14px auto 0;
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--text-dim);
+        opacity: 0.9;
+      }
+
       @media (max-width: 980px) {
         .bento-card,
         .bento-card.bento-wide {
@@ -1118,26 +1125,17 @@
     </header>
 
     <main>
-      <!-- Top In-Flow Ad Slot -->
-      <div class="site-ad-banner" style="padding-bottom: 0;">
-        <div class="container">
-          <div class="ad-banner-card">
-            <iframe data-aa="2453867" src="https://acceptable.a-ads.com/2453867/?size=Adaptive" title="Advertisement" loading="lazy"></iframe>
-          </div>
-        </div>
-      </div>
-
       <!-- Hero Section -->
       <section class="hero" id="downloads">
         <div class="container">
           <div class="hero-center">
             <h1 class="hero-title">
               <span data-i18n="hero.h1.top">全网视频极速提取，</span>
-              <span class="hero-title-accent" data-i18n="hero.h1.accent">开源免费，再无付费墙。</span>
+              <span class="hero-title-accent" data-i18n="hero.h1.accent">开源免费，随心下载。</span>
             </h1>
 
             <p class="hero-subtitle" data-i18n="hero.sub">
-              搭载覆盖 1,200+ 站点的通用智能解析内核，叠加自研 Go 16 线程 HLS 并发切片引擎。无论是 4K/8K 原画、无水印短视频、Hi-Res 纯音频，还是动态混淆流与 .m3u8 直链，一键解析极速落地。
+              搭载覆盖 1,200+ 站点的通用智能解析内核，叠加自研 Go 16 线程 HLS 并发切片引擎。无论是 4K/8K 原画、无水印短视频、Hi-Res 纯音频，还是标准 HLS (.m3u8) 播放列表与流媒体归档，一键解析极速落地。
             </p>
 
             <div class="cta-group">
@@ -1187,6 +1185,8 @@
               <span><span data-i18n="hero.meta.date">发布日期:</span> <strong id="rel-date-tag">2026-11-14</strong></span>
               <span>•</span>
               <a href="https://github.com/player253874/OmniVideoRip/releases" target="_blank" rel="noopener noreferrer" data-i18n="hero.meta.releases">查看全部发行版本 →</a>
+              <span>•</span>
+              <a href="https://github.com/player253874/OmniVideoRip/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="hero.checksum">SHA-256 校验信息</a>
             </div>
 
             <ul class="trust-list">
@@ -1237,7 +1237,7 @@
           <div class="section-header">
             <p class="section-eyebrow" data-i18n="features.eyebrow">CORE ARCHITECTURE</p>
             <h2 class="section-title" data-i18n="features.title">专为速度、稳定性与复杂网络环境打造</h2>
-            <p class="section-sub" data-i18n="features.sub">摆脱臃肿的商业付费订阅、浏览器低效单线程嗅探与繁琐的命令行参数。</p>
+            <p class="section-sub" data-i18n="features.sub">摆脱臃肿的商业软件订阅限制、浏览器低效单线程嗅探与繁琐的命令行参数。</p>
           </div>
 
           <div class="bento-grid">
@@ -1278,8 +1278,8 @@
                   </svg>
                 </div>
               </div>
-              <h3 data-i18n="feat.3.title">F12 .m3u8 直连 &amp; 独立验证指引</h3>
-              <p data-i18n="feat.3.desc">面对 Cloudflare 5 秒盾拦截或 JS 混淆线路站点，内置独立验证窗口与 F12 抓流直连通道。粘贴 .m3u8 链接或 cURL 命令即可自动提取 Referer 与标题并 16 线程直下。</p>
+              <h3 data-i18n="feat.3.title">F12 .m3u8 直连 &amp; 请求头助手</h3>
+              <p data-i18n="feat.3.desc">面对需要浏览器会话验证或动态加载的播放页，内置辅助指引与 F12 抓流直连通道。粘贴 .m3u8 链接或 cURL 命令即可自动携带 Referer 与标题并 16 线程高速拉取。</p>
             </article>
 
             <article class="bento-card">
@@ -1347,11 +1347,11 @@
                   id="site-dir-search"
                   class="search-input"
                   data-i18n-placeholder="platforms.search.ph"
-                  placeholder="输入平台名称、域名或标签检索（如 YouTube, B站, TVer, TikTok, MissAV, SupJav...）"
+                  placeholder="输入平台名称、域名或标签检索（如 YouTube, B站, TVer, TikTok, Twitch, Vimeo...）"
                   autocomplete="off"
                 />
               </div>
-              <div id="site-dir-count" class="count-pill">已收录 1,227 站点</div>
+              <div id="site-dir-count" class="count-pill">已收录 1,200+ 站点</div>
             </div>
 
             <div class="category-chips" id="site-dir-cats">
@@ -1361,7 +1361,7 @@
               <button type="button" class="cat-chip" data-cat="streaming" data-i18n="platforms.cat.streaming">流媒体 / 电视</button>
               <button type="button" class="cat-chip" data-cat="japan" data-i18n="platforms.cat.japan">日韩专区</button>
               <button type="button" class="cat-chip" data-cat="audio" data-i18n="platforms.cat.audio">音乐 / 播客</button>
-              <button type="button" class="cat-chip" data-cat="adult" data-i18n="platforms.cat.adult">特定解密 / 成人</button>
+              <button type="button" class="cat-chip" data-cat="custom" data-i18n="platforms.cat.custom">专项适配</button>
             </div>
 
             <div class="sites-grid" id="site-dir-grid"></div>
@@ -1417,14 +1417,14 @@
                 <tr>
                   <td data-i18n="compare.r3.k">HLS 分片流 (.m3u8) 性能</td>
                   <td class="col-highlight"><span class="cell-status"><svg class="cell-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="compare.r3.omni">16 线程 Go 并发拉取 + 自动 FFmpeg 合并</span></span></td>
-                  <td class="cell-muted" data-i18n="compare.r3.4k">多数不支持自定义加密/混淆 HLS 源</td>
+                  <td class="cell-muted" data-i18n="compare.r3.4k">多数不支持自定义请求头与标准 HLS 源</td>
                   <td class="cell-muted" data-i18n="compare.r3.ext">浏览器内存受限，大视频易卡死断流</td>
                 </tr>
                 <tr>
                   <td data-i18n="compare.r4.k">网络代理与反爬适应性</td>
                   <td class="col-highlight"><span class="cell-status"><svg class="cell-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="compare.r4.omni">自动继承系统代理 + 软件内热更新规则</span></span></td>
                   <td class="cell-muted" data-i18n="compare.r4.4k">需手动配置 Proxy，等待厂商发新版</td>
-                  <td class="cell-muted" data-i18n="compare.r4.ext">无法绕过严格 Referer 或跨域限制</td>
+                  <td class="cell-muted" data-i18n="compare.r4.ext">常受限于严格 Referer 或跨域策略</td>
                 </tr>
                 <tr>
                   <td data-i18n="compare.r5.k">断点续传与多任务隔离</td>
@@ -1453,7 +1453,7 @@
                 <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
               </summary>
               <div class="faq-answer" data-i18n="faq.a1">
-                OmniVideoRip 基于开源的 Go + Wails 跨平台架构与内置多媒体编解码组件构建，所有核心功能对所有人永久免费开放，不设任何 License 付费墙。页面中仅保留少量非侵入式匿名展示位用于覆盖基础发布成本。
+                OmniVideoRip 基于开源的 Go + Wails 跨平台架构与内置多媒体编解码组件构建，所有核心功能对所有人永久免费开放，不设任何 License 订阅限制与画质次数上限。页面中仅保留少量非侵入式匿名展示位用于覆盖基础发布成本。
               </div>
             </details>
 
@@ -1489,11 +1489,21 @@
 
             <details class="faq-item">
               <summary>
-                <span data-i18n="faq.q5">遇到 Cloudflare 验证拦截或复杂网页播放页怎么提取下载？</span>
+                <span data-i18n="faq.q5">遇到浏览器验证拦截或动态加载网页播放页怎么提取下载？</span>
                 <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
               </summary>
               <div class="faq-answer" data-i18n="faq.a5">
-                当粘贴受保护页面（如 SupJav）时，软件会弹出 F12 抓流指引弹窗：在浏览器完成验证后按 F12 → 打开 Network（网络）面板 → 过滤 m3u8 → 播放视频并右键复制 .m3u8 地址（或 Copy as cURL），回到软件点【读取剪贴板 .m3u8 并下载】即可自动带 Referer 满速拉取。
+                当粘贴需要浏览器验证或动态加载的播放页时，软件会弹出 F12 抓流指引弹窗：在浏览器完成验证后按 F12 → 打开 Network（网络）面板 → 过滤 m3u8 → 播放视频并右键复制 .m3u8 地址（或 Copy as cURL），回到软件点【读取剪贴板 .m3u8 并下载】即可自动带 Referer 满速拉取。
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span data-i18n="faq.q6">Windows 首次运行弹出 SmartScreen「Windows 已保护你的电脑」提示怎么办？</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+              </summary>
+              <div class="faq-answer" data-i18n="faq.a6">
+                由于开源免费项目未购买商业代码签名证书，Windows Defender SmartScreen 在新版本发布初期可能会弹出未知发布者提示。所有代码均可在 GitHub 公开审计，建议先核对 Releases 页面提供的官方 SHA-256 校验值，确认无误后点击弹窗中的【更多信息】→【仍要运行】即可。
               </div>
             </details>
           </div>
@@ -1553,9 +1563,12 @@
           <a href="https://github.com/player253874/OmniVideoRip/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer.issues">问题反馈</a>
         </div>
         <p data-i18n="footer.copy">OmniVideoRip &copy; 2026 · MIT Open Source Desktop Client for Windows</p>
+        <p class="footer-disclaimer" data-i18n="footer.disclaimer">免责声明：本工具仅用于个人合法备份、创作者自有素材归档及公共领域或已获授权内容，严禁用于下载非法上传的受版权保护内容或规避 DRM/技术保护措施。权利人如需反馈侵权或下架支持，请通过 GitHub Issues 联系。</p>
       </div>
     </footer>
 
+    <script src="./platform-i18n.js"></script>
+    <script src="./site-i18n.js"></script>
     <script>
       (function () {
         const SITE_CONFIG = {
@@ -1619,7 +1632,13 @@
           const moreBtn = document.getElementById("site-dir-more-btn");
           if (!grid) return;
 
-          const dataset = window.SUPPORTED_PLATFORMS || [];
+          const dataset = window.SUPPORTED_PLATFORMS;
+          if (!Array.isArray(dataset)) {
+            if (countEl) countEl.textContent = "1,200+";
+            grid.innerHTML = `<div class="directory-empty">${escapeHtml(t("platforms.loading"))}</div>`;
+            if (moreWrap) moreWrap.style.display = "none";
+            return;
+          }
           const q = dirState.query.trim().toLowerCase();
           const locName = (name) => (window.localizePlatformName ? window.localizePlatformName(name, currentLocale) : name);
           const locTag = (tag) => (window.localizePlatformTag ? window.localizePlatformTag(tag, currentLocale) : tag);
@@ -1726,11 +1745,31 @@
           });
         }
 
+        let platformsLoadingPromise = null;
+        function ensurePlatformsLoaded() {
+          if (Array.isArray(window.SUPPORTED_PLATFORMS)) return Promise.resolve(window.SUPPORTED_PLATFORMS);
+          if (platformsLoadingPromise) return platformsLoadingPromise;
+          platformsLoadingPromise = new Promise((resolve) => {
+            const s = document.createElement("script");
+            s.src = "./platforms-data.js";
+            s.async = true;
+            s.onload = () => {
+              renderPlatformDirectory();
+              resolve(window.SUPPORTED_PLATFORMS || []);
+            };
+            s.onerror = () => resolve([]);
+            document.body.appendChild(s);
+          });
+          return platformsLoadingPromise;
+        }
+
         // Supported platforms search & category filter
         const searchInput = document.getElementById("site-dir-search");
         if (searchInput) {
           let timer;
+          searchInput.addEventListener("focus", () => { ensurePlatformsLoaded(); });
           searchInput.addEventListener("input", (e) => {
+            ensurePlatformsLoaded();
             clearTimeout(timer);
             timer = setTimeout(() => {
               dirState.query = e.target.value || "";
@@ -1745,12 +1784,32 @@
           catContainer.addEventListener("click", (e) => {
             const btn = e.target.closest(".cat-chip");
             if (!btn) return;
+            ensurePlatformsLoaded();
             dirState.category = btn.getAttribute("data-cat") || "all";
             dirState.limit = 24;
             catContainer.querySelectorAll(".cat-chip").forEach((c) => c.classList.remove("active"));
             btn.classList.add("active");
             renderPlatformDirectory();
           });
+        }
+
+        const platformsSection = document.getElementById("platforms");
+        if (platformsSection && "IntersectionObserver" in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) {
+                io.disconnect();
+                ensurePlatformsLoaded();
+              }
+            },
+            { rootMargin: "400px" }
+          );
+          io.observe(platformsSection);
+        }
+        if ("requestIdleCallback" in window) {
+          window.requestIdleCallback(() => { ensurePlatformsLoaded(); }, { timeout: 1500 });
+        } else {
+          setTimeout(() => { ensurePlatformsLoaded(); }, 1500);
         }
 
         const moreBtn = document.getElementById("site-dir-more-btn");
