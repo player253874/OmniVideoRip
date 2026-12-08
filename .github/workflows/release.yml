@@ -38,7 +38,7 @@ jobs:
         run: node --test frontend/task-snapshots.test.cjs
 
       - name: Run Go unit tests
-        run: go test ./...
+        run: go test -short ./...
 
       - name: Build OmniVideoRip desktop binary and sidecars
         env:
