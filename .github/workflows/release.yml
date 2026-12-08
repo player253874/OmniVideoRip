@@ -31,11 +31,14 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Run Go unit tests
-        run: go test ./...
+      - name: Build frontend assets
+        run: npm --prefix frontend run build
 
       - name: Run frontend unit tests
         run: node --test frontend/task-snapshots.test.cjs
+
+      - name: Run Go unit tests
+        run: go test ./...
 
       - name: Build OmniVideoRip desktop binary and sidecars
         env:
