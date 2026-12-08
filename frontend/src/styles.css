@@ -1711,11 +1711,18 @@ body {
 }
 
 .ad-banner-card iframe {
-  width: 100%;
-  height: 90px;
   border: none;
   overflow: hidden;
   display: block;
+  max-width: 100%;
+}
+
+.top-banner .ad-banner-card {
+  min-height: 98px;
+}
+
+.bottom-banner .ad-banner-card {
+  min-height: 58px;
 }
 
 /* Utilities */

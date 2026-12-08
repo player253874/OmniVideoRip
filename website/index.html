@@ -13,7 +13,9 @@
       content="OmniVideoRip, 视频下载器, 全网视频解析客户端, 4K视频下载, HLS m3u8下载器, YouTube 4K下载, Bilibili下载, TikTok无水印, 开源免费下载器"
     />
     <meta name="author" content="OmniVideoRip" />
-    <meta name="robots" content="index, follow" />
+    <meta name="application-name" content="OmniVideoRip" />
+    <meta name="theme-color" content="#050811" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://video.25387400.xyz/" />
 
     <!-- Multilingual Hreflang SEO -->
@@ -25,30 +27,125 @@
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OmniVideoRip" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="zh_TW" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
     <meta property="og:url" content="https://video.25387400.xyz/" />
-    <meta property="og:title" content="OmniVideoRip — 开源免费全网视频下载器" />
-    <meta property="og:description" content="1,200+ 站点通用智能解析内核 + 自研 16 线程 HLS 并发引擎，4K/8K 原画与无损音频自由提取。" />
+    <meta property="og:title" content="OmniVideoRip — 开源免费全网视频下载器 | 1,200+ 站点 &amp; 16 线程 HLS 并发引擎" />
+    <meta property="og:description" content="1,200+ 站点通用智能解析内核 + 自研 16 线程 HLS 并发引擎，4K/8K 原画、无水印短视频与无损音频自由提取。" />
     <meta property="og:image" content="https://video.25387400.xyz/assets/og-cover.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="OmniVideoRip — Open-Source Free Video Downloader" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OmniVideoRip — 开源免费全网视频下载器" />
+    <meta name="twitter:description" content="1,200+ 站点通用智能解析内核 + 自研 16 线程 HLS 并发引擎，4K/8K 原画与无损音频自由提取。" />
+    <meta name="twitter:image" content="https://video.25387400.xyz/assets/og-cover.png" />
+    <meta name="twitter:image:alt" content="OmniVideoRip — Open-Source Free Video Downloader" />
 
     <!-- Structured Data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "OmniVideoRip",
-        "operatingSystem": "Windows 10, Windows 11",
-        "applicationCategory": "MultimediaApplication",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "softwareVersion": "1.6.5",
-        "datePublished": "2026-11-14",
-        "downloadUrl": "https://github.com/player253874/OmniVideoRip/releases/latest"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://video.25387400.xyz/#website",
+            "name": "OmniVideoRip",
+            "url": "https://video.25387400.xyz/",
+            "inLanguage": ["zh-CN", "zh-TW", "en", "ja"],
+            "description": "OmniVideoRip 是一款轻量开源的 Windows 全网视频下载客户端，内置覆盖 1,200+ 站点的通用智能解析内核与自研 Go 16 线程并发 HLS 引擎。"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://video.25387400.xyz/#app",
+            "name": "OmniVideoRip",
+            "url": "https://video.25387400.xyz/",
+            "image": "https://video.25387400.xyz/assets/og-cover.png",
+            "description": "开源免费 Windows 桌面视频下载器，支持 1,200+ 视频与音频站点解析、16 线程 Go HLS 并发下载、FFmpeg 自动合并、代理自动继承与断点续传。",
+            "operatingSystem": "Windows 10, Windows 11",
+            "applicationCategory": "MultimediaApplication",
+            "softwareVersion": "1.6.5",
+            "datePublished": "2026-11-14",
+            "license": "https://opensource.org/licenses/MIT",
+            "inLanguage": ["zh-CN", "zh-TW", "en", "ja"],
+            "author": {
+              "@type": "Organization",
+              "name": "OmniVideoRip",
+              "url": "https://github.com/player253874/OmniVideoRip"
+            },
+            "featureList": [
+              "1,200+ supported video and audio websites",
+              "16-thread native Go HLS (.m3u8) concurrent downloader",
+              "4K/8K HDR video and 320kbps MP3 audio extraction",
+              "Automatic Windows system proxy, Clash, and v2ray support",
+              "Resumable download queue and SHA-256 verified hot-updates"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "downloadUrl": "https://github.com/player253874/OmniVideoRip/releases/latest"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://video.25387400.xyz/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "为什么能做到完全免费且无画质、次数限制？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "OmniVideoRip 基于开源的 Go + Wails 跨平台架构与内置多媒体编解码组件构建，所有核心功能对所有人永久免费开放，不设任何 License 订阅限制与画质次数上限。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "「完整离线包 (.zip)」和「单文件绿色版 (.exe)」有什么区别？推荐下载哪个？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "绝大多数用户推荐直接下载完整离线包 (.zip)，压缩包内已预置通过官方 SHA-256 校验的通用解析内核与 FFmpeg 混流组件；如果希望极简体积（约 13MB），可选择轻量单文件 (.exe)。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "如果某个主流视频网站改版导致解析失败怎么办？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "点击客户端底部的更新解析内核按钮，软件会直接从官方校验镜像拉取最新站点提取规则，无需重装客户端即可快速恢复。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "下载海外平台需要配置代理吗？软件如何识别代理？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "无需在软件内重复输入端口，只要电脑开启了 Windows 系统代理或 Clash / v2ray 等环境变量代理，OmniVideoRip 会自动继承。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "遇到浏览器验证拦截或动态加载网页播放页怎么提取下载？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "粘贴需要浏览器验证或动态加载的播放页时，可按引导使用 F12 抓流直连通道复制 .m3u8 地址或 cURL 命令并 16 线程拉取。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Windows 首次运行弹出 SmartScreen「Windows 已保护你的电脑」提示怎么办？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "由于开源免费项目未购买商业代码签名证书，新版本发布初期可能出现未知发布者提示。核对 Releases 页面 SHA-256 校验值无误后，点击「更多信息」→「仍要运行」即可。"
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
 
@@ -535,13 +632,23 @@
         border-radius: var(--radius-md);
         padding: 6px;
         overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ad-banner-728 {
+        min-height: 90px;
+      }
+
+      .ad-banner-320 {
+        min-height: 50px;
       }
 
       .ad-banner-card iframe {
-        width: 100%;
-        height: 90px;
         border: 0;
         display: block;
+        max-width: 100%;
       }
 
       /* Section Header */
@@ -1055,6 +1162,9 @@
         .bento-card.bento-wide {
           grid-column: span 6;
         }
+        .ad-slot-desktop {
+          display: none;
+        }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -1075,7 +1185,7 @@
     <header class="navbar">
       <div class="container nav-inner">
         <a href="#" class="nav-brand">
-          <img src="./assets/logo.png" alt="OmniVideoRip" class="nav-logo" />
+          <img src="./assets/logo.png" alt="OmniVideoRip" class="nav-logo" width="34" height="34" />
           <span class="nav-title">OmniVideoRip</span>
         </a>
 
@@ -1374,10 +1484,19 @@
       </section>
 
       <!-- Middle In-Flow Ad Slot -->
-      <div class="site-ad-banner">
+      <div class="site-ad-banner ad-slot-desktop">
         <div class="container">
-          <div class="ad-banner-card">
-            <iframe data-aa="2453867" src="https://acceptable.a-ads.com/2453867/?size=Adaptive" title="Advertisement" loading="lazy"></iframe>
+          <div class="ad-banner-card ad-banner-728">
+            <script>
+              atOptions = {
+                'key' : '889b97d5946150c9ecb19c7edccbf17b',
+                'format' : 'iframe',
+                'height' : 90,
+                'width' : 728,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://bellnewyork.org/22/889b97d5946150c9ecb19c7edccbf17b"></script>
           </div>
         </div>
       </div>
@@ -1545,8 +1664,17 @@
       <!-- Bottom In-Flow Ad Slot -->
       <div class="site-ad-banner">
         <div class="container">
-          <div class="ad-banner-card">
-            <iframe data-aa="2453867" src="https://acceptable.a-ads.com/2453867/?size=Adaptive" title="Advertisement" loading="lazy"></iframe>
+          <div class="ad-banner-card ad-banner-320">
+            <script>
+              atOptions = {
+                'key' : 'f01fa781b796aaaf785c06fb14392c0e',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://bellnewyork.org/22/f01fa781b796aaaf785c06fb14392c0e"></script>
           </div>
         </div>
       </div>
@@ -1702,9 +1830,19 @@
 
         function applyTranslations() {
           document.documentElement.lang = currentLocale;
-          document.title = t("meta.title");
+          const localizedTitle = t("meta.title");
+          const localizedDesc = t("meta.desc");
+          document.title = localizedTitle;
           const metaDesc = document.querySelector('meta[name="description"]');
-          if (metaDesc) metaDesc.setAttribute("content", t("meta.desc"));
+          if (metaDesc) metaDesc.setAttribute("content", localizedDesc);
+          const ogTitle = document.querySelector('meta[property="og:title"]');
+          if (ogTitle) ogTitle.setAttribute("content", localizedTitle);
+          const ogDesc = document.querySelector('meta[property="og:description"]');
+          if (ogDesc) ogDesc.setAttribute("content", localizedDesc);
+          const twTitle = document.querySelector('meta[name="twitter:title"]');
+          if (twTitle) twTitle.setAttribute("content", localizedTitle);
+          const twDesc = document.querySelector('meta[name="twitter:description"]');
+          if (twDesc) twDesc.setAttribute("content", localizedDesc);
 
           document.querySelectorAll("[data-i18n]").forEach((el) => {
             const key = el.getAttribute("data-i18n");
