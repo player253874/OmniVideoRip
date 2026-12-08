@@ -4,6 +4,15 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v1.6.7 (2026-12-08)
+
+### Improved
+- **Desktop Bottom Banner Unified to `728x90` (`frontend/src/index.html`, `frontend/src/styles.css`)**: Updated the bottom desktop banner slot to match the top full-width `728x90` frame (`ad-728`) with unified `98px` card minimum height.
+- **Website Top / Middle / Bottom Responsive Banners (`website/index.html`)**: Upgraded the landing page to render 3 isolated responsive ad slots (`728x90` on desktop viewports, automatically switching to `320x50` on mobile viewports) with empty-slot auto-collapse.
+- **Faster CI Archive Downloads (`build.ps1`)**: Disabled PowerShell download progress UI (`$ProgressPreference = "SilentlyContinue"`) to avoid slow `Invoke-WebRequest` transfers during release builds.
+
+---
+
 ## v1.6.6 (2026-12-08)
 
 ### Improved

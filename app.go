@@ -23,7 +23,7 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
-const appVersion = "1.6.6"
+const appVersion = "1.6.7"
 
 type AppConfig struct {
 	DownloadDir   string `json:"downloadDir"`
