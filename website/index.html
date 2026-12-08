@@ -637,12 +637,8 @@
         justify-content: center;
       }
 
-      .ad-banner-728 {
+      .ad-responsive-slot {
         min-height: 90px;
-      }
-
-      .ad-banner-320 {
-        min-height: 50px;
       }
 
       .ad-banner-card iframe {
@@ -1162,8 +1158,8 @@
         .bento-card.bento-wide {
           grid-column: span 6;
         }
-        .ad-slot-desktop {
-          display: none;
+        .ad-responsive-slot {
+          min-height: 50px;
         }
       }
 
@@ -1235,6 +1231,13 @@
     </header>
 
     <main>
+      <!-- Top In-Flow Responsive Ad Slot -->
+      <div class="site-ad-banner" style="padding-bottom: 0;">
+        <div class="container">
+          <div class="ad-banner-card ad-responsive-slot" data-ad-slot="top"></div>
+        </div>
+      </div>
+
       <!-- Hero Section -->
       <section class="hero" id="downloads">
         <div class="container">
@@ -1483,21 +1486,10 @@
         </div>
       </section>
 
-      <!-- Middle In-Flow Ad Slot -->
-      <div class="site-ad-banner ad-slot-desktop">
+      <!-- Middle In-Flow Responsive Ad Slot -->
+      <div class="site-ad-banner">
         <div class="container">
-          <div class="ad-banner-card ad-banner-728">
-            <script>
-              atOptions = {
-                'key' : '889b97d5946150c9ecb19c7edccbf17b',
-                'format' : 'iframe',
-                'height' : 90,
-                'width' : 728,
-                'params' : {}
-              };
-            </script>
-            <script data-cfasync="false" src="https://bellnewyork.org/22/889b97d5946150c9ecb19c7edccbf17b"></script>
-          </div>
+          <div class="ad-banner-card ad-responsive-slot" data-ad-slot="middle"></div>
         </div>
       </div>
 
@@ -1661,21 +1653,10 @@
         </div>
       </section>
 
-      <!-- Bottom In-Flow Ad Slot -->
+      <!-- Bottom In-Flow Responsive Ad Slot -->
       <div class="site-ad-banner">
         <div class="container">
-          <div class="ad-banner-card ad-banner-320">
-            <script>
-              atOptions = {
-                'key' : 'f01fa781b796aaaf785c06fb14392c0e',
-                'format' : 'iframe',
-                'height' : 50,
-                'width' : 320,
-                'params' : {}
-              };
-            </script>
-            <script data-cfasync="false" src="https://bellnewyork.org/22/f01fa781b796aaaf785c06fb14392c0e"></script>
-          </div>
+          <div class="ad-banner-card ad-responsive-slot" data-ad-slot="bottom"></div>
         </div>
       </div>
     </main>
@@ -1988,29 +1969,88 @@
         updateDownloadLinks();
         syncLatestRelease();
 
-        // Collapse empty ad containers when blocked by adblockers or network filtering
-        function initAdSlotAutoCollapse() {
-          const banners = document.querySelectorAll(".site-ad-banner");
-          banners.forEach((banner) => {
-            const card = banner.querySelector(".ad-banner-card");
-            if (!card) return;
-            const toggle = () => {
-              const hasRenderedIframe = Boolean(card.querySelector("iframe"));
-              banner.style.display = hasRenderedIframe ? "" : "none";
-            };
-            const observer = new MutationObserver(() => {
-              if (card.querySelector("iframe")) {
-                banner.style.display = "";
-              }
+        // Mount responsive isolated ad iframes (728x90 desktop, 320x50 mobile) and collapse empty/blocked slots
+        function initResponsiveAds() {
+          const mq = window.matchMedia("(min-width: 768px)");
+          const cards = Array.from(document.querySelectorAll(".ad-responsive-slot"));
+          if (cards.length === 0) return;
+          let activeMode = null;
+
+          function renderSlots() {
+            const isDesktop = mq.matches;
+            const mode = isDesktop ? "desktop" : "mobile";
+            if (mode === activeMode) return;
+            activeMode = mode;
+
+            const src = isDesktop ? "./ad-728" : "./ad-320";
+            const width = isDesktop ? 728 : 320;
+            const height = isDesktop ? 90 : 50;
+
+            cards.forEach((card) => {
+              const banner = card.closest(".site-ad-banner");
+              const slotName = card.getAttribute("data-ad-slot") || "";
+              if (banner) banner.style.display = "";
+              card.innerHTML = "";
+
+              const frame = document.createElement("iframe");
+              frame.src = src;
+              frame.title = "Advertisement";
+              frame.loading = slotName === "top" ? "eager" : "lazy";
+              frame.scrolling = "no";
+              frame.setAttribute("frameborder", "0");
+              frame.style.width = `${width}px`;
+              frame.style.height = `${height}px`;
+              frame.style.border = "0";
+              frame.style.overflow = "hidden";
+              frame.style.display = "block";
+              frame.style.maxWidth = "100%";
+
+              let collapseTimer = null;
+              const checkInnerRendered = () => {
+                try {
+                  const doc = frame.contentDocument;
+                  if (!doc) return false;
+                  const rendered = Boolean(doc.querySelector("iframe"));
+                  if (rendered && banner) banner.style.display = "";
+                  return rendered;
+                } catch (e) {
+                  return true;
+                }
+              };
+
+              frame.addEventListener("load", () => {
+                try {
+                  const doc = frame.contentDocument;
+                  if (doc && doc.body) {
+                    const obs = new MutationObserver(() => {
+                      checkInnerRendered();
+                    });
+                    obs.observe(doc.body, { childList: true, subtree: true });
+                  }
+                } catch (e) {}
+                clearTimeout(collapseTimer);
+                collapseTimer = setTimeout(() => {
+                  if (!checkInnerRendered() && banner && activeMode === mode) {
+                    banner.style.display = "none";
+                  }
+                }, 6000);
+              });
+
+              card.appendChild(frame);
             });
-            observer.observe(card, { childList: true, subtree: true });
-            setTimeout(toggle, 3500);
-          });
+          }
+
+          renderSlots();
+          if (typeof mq.addEventListener === "function") {
+            mq.addEventListener("change", renderSlots);
+          } else if (typeof mq.addListener === "function") {
+            mq.addListener(renderSlots);
+          }
         }
-        if (document.readyState === "complete") {
-          initAdSlotAutoCollapse();
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", initResponsiveAds, { once: true });
         } else {
-          window.addEventListener("load", initAdSlotAutoCollapse, { once: true });
+          initResponsiveAds();
         }
       })();
     </script>
