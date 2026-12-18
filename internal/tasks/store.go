@@ -364,6 +364,8 @@ func detectPlatform(host string) (string, bool) {
 		return "missav", true
 	case matchesHost(normalizedHost, "rou.video"):
 		return "rouvideo", true
+	case matchesHost(normalizedHost, "huangguo.com"), matchesHost(normalizedHost, "huangguo.me"), matchesHost(normalizedHost, "huangguo25.com"), matchesHost(normalizedHost, "huangguo27.com"):
+		return "huangguo", true
 	case matchesHost(normalizedHost, "tiktok.com"), matchesHost(normalizedHost, "vt.tiktok.com"):
 		return "tiktok", true
 	case matchesHost(normalizedHost, "x.com"), matchesHost(normalizedHost, "twitter.com"):

@@ -4,6 +4,13 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v1.7.0 (2026-12-18)
+
+### Added
+- **HuangGuo (`huangguo.com`) Native Extractor (`internal/extractors/huangguo.go`)**: Added metadata analysis and multi-threaded HLS downloading (with standard RFC 8216 AES-128-CBC segment decryption, MP4 merge, MP3 audio extraction, dynamic API base discovery, and `?episode=N` selection) for `huangguo.com`, `huangguo.me`, `huangguo25.com`, and `huangguo27.com`.
+
+---
+
 ## v1.6.7 (2026-12-08)
 
 ### Improved

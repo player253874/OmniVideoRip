@@ -21,6 +21,8 @@ func TestDetectPlatform(t *testing.T) {
 		{"https://missav.ws/dm26/ja/jac-082", "missav"},
 		{"https://ggjav.tv/main/video?id=150804", "ggjav"},
 		{"https://rou.video/v/cmt6sx2gg0000s6zm7hpzvx3x", "rouvideo"},
+		{"https://huangguo.com/videos/xzdxxdyj", "huangguo"},
+		{"https://huangguo27.com/videos/xzdxxdyj", "huangguo"},
 		{"https://www.tiktok.com/@user/video/1234567890", "tiktok"},
 		{"https://x.com/username/status/1234567890", "x"},
 		{"https://www.instagram.com/reel/C321abc/", "instagram"},

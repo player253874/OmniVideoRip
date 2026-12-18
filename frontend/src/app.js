@@ -5,6 +5,7 @@ const PLATFORM_MAP = {
   ggjav: { name: "GGJav", icon: "🟣", color: "#a855f7" },
   supjav: { name: "SupJav", icon: "⚡", color: "#f59e0b" },
   rouvideo: { name: "RouVideo (肉视频)", icon: "🥩", color: "#f472b6" },
+  huangguo: { name: "HuangGuo (黄果短剧)", icon: "🥭", color: "#f59e0b" },
   tiktok: { name: "TikTok / 抖音", icon: "🎵", color: "#06b6d4" },
   x: { name: "X (Twitter)", icon: "🖤", color: "#94a3b8" },
   instagram: { name: "Instagram", icon: "📷", color: "#e1306c" },
@@ -991,6 +992,7 @@ function detectPlatformKey(rawUrl) {
     if (hostname.includes("supjav")) return "supjav";
     if (hostname.includes("missav")) return "missav";
     if (hostname.includes("rou.video")) return "rouvideo";
+    if (hostname === "huangguo.com" || hostname.endsWith(".huangguo.com") || hostname === "huangguo.me" || hostname.endsWith(".huangguo.me") || hostname === "huangguo25.com" || hostname === "huangguo27.com") return "huangguo";
     if (hostname.includes("tiktok")) return "tiktok";
     if (hostname.includes("tver.jp")) return "tver";
     if (hostname.includes("x.com") || hostname.includes("twitter")) return "x";

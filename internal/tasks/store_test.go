@@ -131,6 +131,7 @@ func TestStorePlatformDetectionAndQueueSegregation(t *testing.T) {
 		expectedPlatform string
 	}{
 		{"https://rou.video/v/cmt6sx2gg0000s6zm7hpzvx3x", "rouvideo"},
+		{"https://huangguo.com/videos/xzdxxdyj", "huangguo"},
 		{"https://www.youtube.com/watch?v=dQw4w9WgXcQ", "youtube"},
 		{"https://missav.ai/ja/abc-123", "missav"},
 		{"https://ggjav.com/main/video?id=123", "ggjav"},

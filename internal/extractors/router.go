@@ -150,6 +150,9 @@ func (r *ExtractorRouter) Analyze(ctx context.Context, pageURL string) (VideoMet
 	if platform == "supjav" {
 		return AnalyzeSupJav(ctx, pageURL)
 	}
+	if platform == "huangguo" {
+		return AnalyzeHuangGuo(ctx, pageURL)
+	}
 
 	if platform == "x" {
 		if meta, err := AnalyzeTwitter(ctx, pageURL); err == nil {
@@ -255,6 +258,9 @@ func (r *ExtractorRouter) DownloadWithFormat(ctx context.Context, pageURL, custo
 	case "supjav":
 		ffPath, _ := sidecars.ResolveFFmpegPath(r.ffmpegPath)
 		return DownloadSupJav(ctx, r, pageURL, outDir, ffPath, formatID, progressCb)
+	case "huangguo":
+		ffPath, _ := sidecars.ResolveFFmpegPath(r.ffmpegPath)
+		return DownloadHuangGuo(ctx, pageURL, outDir, ffPath, formatID, progressCb)
 
 	case "x":
 		outPath, err := DownloadTwitter(ctx, pageURL, outDir, formatID, progressCb)
@@ -545,6 +551,8 @@ func detectPlatform(rawURL string) string {
 		return "rouvideo"
 	case matchesDomain(host, "supjav.com"), matchesDomain(host, "faststream.to"), matchesDomain(host, "fststream.to"), matchesDomain(host, "tvlogy.to"):
 		return "supjav"
+	case matchesDomain(host, "huangguo.com"), matchesDomain(host, "huangguo.me"), matchesDomain(host, "huangguo25.com"), matchesDomain(host, "huangguo27.com"):
+		return "huangguo"
 
 	case matchesDomain(host, "youtube.com"), matchesDomain(host, "youtu.be"):
 		return "youtube"

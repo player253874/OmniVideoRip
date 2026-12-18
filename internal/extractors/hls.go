@@ -354,6 +354,8 @@ func taskResumeBaseKey(platform, rawURL string) string {
 		return codeNameFromURL(rawURL, "GGJAV")
 	case "rouvideo":
 		return codeNameFromURL(rawURL, "ROUVIDEO")
+	case "huangguo":
+		return codeNameFromURL(rawURL, "HUANGGUO")
 	default:
 		return codeNameFromURL(rawURL, "VIDEO")
 	}
