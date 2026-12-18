@@ -114,7 +114,14 @@ const elements = {
   historyList: document.getElementById("history-list"),
   clearHistoryBtn: document.getElementById("clear-history-btn"),
 
-  // Component Updater
+  // Component & App Updater
+  btnUpdateApp: document.getElementById("btn-update-app"),
+  autoUpdateCheckbox: document.getElementById("auto-update-checkbox"),
+  appUpdateBanner: document.getElementById("app-update-banner"),
+  appUpdateBannerText: document.getElementById("app-update-banner-text"),
+  btnAppUpdateNow: document.getElementById("btn-app-update-now"),
+  btnAppUpdateNotes: document.getElementById("btn-app-update-notes"),
+  btnAppUpdateDismiss: document.getElementById("btn-app-update-dismiss"),
   btnUpdateYtdlp: document.getElementById("btn-update-ytdlp"),
   btnUpdateFFmpeg: document.getElementById("btn-update-ffmpeg"),
   updateProgressCard: document.getElementById("update-progress-card"),
@@ -233,6 +240,11 @@ async function initWailsApp() {
         syncCookieUI(cookieCfg);
       }
 
+      if (window.go.main.App.GetAutoCheckUpdate && elements.autoUpdateCheckbox) {
+        const autoEnabled = await window.go.main.App.GetAutoCheckUpdate();
+        elements.autoUpdateCheckbox.checked = !!autoEnabled;
+      }
+
       await refreshTaskSnapshot();
     } catch (e) {
       console.warn("Wails binding error:", e);
@@ -271,6 +283,61 @@ async function initWailsApp() {
       taskSnapshots.clear();
       renderActiveDownloads();
       renderQueuePanel();
+    });
+
+    // App Self-Update Events
+    window.runtime.EventsOn("app:update:available", (info) => {
+      if (info && info.hasUpdate) {
+        showAppUpdateAvailable(info);
+      }
+    });
+
+    window.runtime.EventsOn("app:update:progress", (data) => {
+      if (!data) return;
+      if (elements.updateProgressCard) {
+        elements.updateProgressCard.classList.remove("hidden");
+      }
+      if (elements.updateTitle) elements.updateTitle.textContent = t("update.app.title");
+      if (elements.updatePct) elements.updatePct.textContent = `${data.percent}%`;
+      if (elements.updateBarFill) elements.updateBarFill.style.width = `${data.percent}%`;
+      if (elements.updateMsg) elements.updateMsg.textContent = data.message || t("update.downloading");
+    });
+
+    window.runtime.EventsOn("app:update:done", async (data) => {
+      if (elements.updatePct) elements.updatePct.textContent = "100%";
+      if (elements.updateBarFill) elements.updateBarFill.style.width = "100%";
+      if (data && data.updated) {
+        if (elements.updateMsg) {
+          elements.updateMsg.textContent = data.message || t("update.app.restarting", { ver: data.version || "" });
+        }
+        setTimeout(async () => {
+          try {
+            if (window.go && window.go.main && window.go.main.App && window.go.main.App.RestartApp) {
+              await window.go.main.App.RestartApp();
+            }
+          } catch (err) {
+            if (elements.updateMsg) {
+              elements.updateMsg.textContent = t("update.fail", { err });
+            }
+            resetAppUpdateButtons();
+          }
+        }, 900);
+      } else {
+        if (elements.updateMsg) {
+          elements.updateMsg.textContent = (data && data.message) || t("update.app.latest", { ver: (data && data.version) || "" });
+        }
+        resetAppUpdateButtons();
+        setTimeout(() => {
+          elements.updateProgressCard?.classList.add("hidden");
+        }, 3000);
+      }
+    });
+
+    window.runtime.EventsOn("app:update:error", (data) => {
+      if (elements.updateMsg) {
+        elements.updateMsg.textContent = t("update.fail", { err: (data && data.error) || t("update.fail.timeout") });
+      }
+      resetAppUpdateButtons(true);
     });
 
     // yt-dlp Update Events
@@ -357,6 +424,113 @@ function syncOutputDirUI() {
   }
 }
 
+let _pendingAppUpdateInfo = null;
+
+function showAppUpdateAvailable(info) {
+  _pendingAppUpdateInfo = info;
+  if (elements.appUpdateBanner && elements.appUpdateBannerText) {
+    elements.appUpdateBannerText.textContent = t("update.app.available", { ver: info.latestVersion });
+    elements.appUpdateBanner.classList.remove("hidden");
+  }
+  if (elements.btnAppUpdateNow) {
+    elements.btnAppUpdateNow.disabled = false;
+    elements.btnAppUpdateNow.textContent = t("update.app.install.now");
+  }
+  if (elements.btnUpdateApp) {
+    elements.btnUpdateApp.disabled = false;
+    elements.btnUpdateApp.classList.add("btn-app-update-primary");
+    elements.btnUpdateApp.textContent = t("update.app.install", { ver: info.latestVersion });
+  }
+}
+
+function resetAppUpdateButtons(isRetry = false) {
+  if (elements.btnAppUpdateNow) {
+    elements.btnAppUpdateNow.disabled = false;
+    elements.btnAppUpdateNow.textContent = t("update.app.install.now");
+  }
+  if (elements.btnUpdateApp) {
+    elements.btnUpdateApp.disabled = false;
+    if (_pendingAppUpdateInfo && _pendingAppUpdateInfo.hasUpdate) {
+      elements.btnUpdateApp.classList.add("btn-app-update-primary");
+      elements.btnUpdateApp.textContent = isRetry
+        ? t("update.app.retry")
+        : t("update.app.install", { ver: _pendingAppUpdateInfo.latestVersion });
+    } else {
+      elements.btnUpdateApp.classList.remove("btn-app-update-primary");
+      elements.btnUpdateApp.textContent = isRetry ? t("update.app.retry") : t("update.app.btn");
+    }
+  }
+}
+
+async function triggerAppSelfUpdate() {
+  if (elements.btnUpdateApp) {
+    elements.btnUpdateApp.disabled = true;
+    elements.btnUpdateApp.textContent = t("update.checking.btn");
+  }
+  if (elements.btnAppUpdateNow) {
+    elements.btnAppUpdateNow.disabled = true;
+  }
+  if (elements.updateProgressCard) {
+    elements.updateProgressCard.classList.remove("hidden");
+    elements.updateTitle.textContent = t("update.app.title");
+    elements.updatePct.textContent = "5%";
+    elements.updateBarFill.style.width = "5%";
+    elements.updateMsg.textContent = t("update.connecting");
+  }
+  try {
+    if (window.go && window.go.main && window.go.main.App && window.go.main.App.UpdateAppSelf) {
+      await window.go.main.App.UpdateAppSelf();
+    }
+  } catch (err) {
+    if (elements.updateMsg) {
+      elements.updateMsg.textContent = t("update.fail", { err });
+    }
+    resetAppUpdateButtons(true);
+  }
+}
+
+async function handleManualAppUpdateClick() {
+  if (_pendingAppUpdateInfo && _pendingAppUpdateInfo.hasUpdate) {
+    await triggerAppSelfUpdate();
+    return;
+  }
+  if (elements.btnUpdateApp) {
+    elements.btnUpdateApp.disabled = true;
+    elements.btnUpdateApp.textContent = t("update.checking.btn");
+  }
+  if (elements.updateProgressCard) {
+    elements.updateProgressCard.classList.remove("hidden");
+    elements.updateTitle.textContent = t("update.app.checking");
+    elements.updatePct.textContent = "20%";
+    elements.updateBarFill.style.width = "20%";
+    elements.updateMsg.textContent = t("update.connecting");
+  }
+  try {
+    if (window.go && window.go.main && window.go.main.App && window.go.main.App.CheckAppUpdate) {
+      const info = await window.go.main.App.CheckAppUpdate();
+      if (info && info.hasUpdate) {
+        showAppUpdateAvailable(info);
+        await triggerAppSelfUpdate();
+      } else {
+        if (elements.updatePct) elements.updatePct.textContent = "100%";
+        if (elements.updateBarFill) elements.updateBarFill.style.width = "100%";
+        if (elements.updateMsg) {
+          elements.updateMsg.textContent = t("update.app.latest", { ver: (info && info.currentVersion) || "" });
+        }
+        resetAppUpdateButtons(false);
+        setTimeout(() => {
+          elements.updateProgressCard?.classList.add("hidden");
+        }, 3000);
+      }
+    }
+  } catch (err) {
+    if (elements.updateMsg) {
+      elements.updateMsg.textContent = t("update.fail", { err });
+    }
+    resetAppUpdateButtons(true);
+  }
+}
+
 function bindEvents() {
   const langSelect = document.getElementById("lang-select");
   langSelect?.addEventListener("change", async (e) => {
@@ -372,6 +546,11 @@ function bindEvents() {
       } else {
         refreshVersionInfo();
       }
+      if (_pendingAppUpdateInfo && _pendingAppUpdateInfo.hasUpdate) {
+        showAppUpdateAvailable(_pendingAppUpdateInfo);
+      } else {
+        resetAppUpdateButtons(false);
+      }
       if (state.currentMetaData) {
         renderResolutionOptions(state.currentMetaData);
       }
@@ -385,6 +564,30 @@ function bindEvents() {
       if (elements.platformsModal && !elements.platformsModal.classList.contains("hidden")) {
         renderPlatformsModalList(elements.platformsSearchInput?.value || "", currentPlatformCategory);
       }
+    }
+  });
+
+  elements.btnUpdateApp?.addEventListener("click", handleManualAppUpdateClick);
+  elements.btnAppUpdateNow?.addEventListener("click", triggerAppSelfUpdate);
+  elements.btnAppUpdateDismiss?.addEventListener("click", () => {
+    elements.appUpdateBanner?.classList.add("hidden");
+  });
+  elements.btnAppUpdateNotes?.addEventListener("click", () => {
+    const url = (_pendingAppUpdateInfo && _pendingAppUpdateInfo.releaseUrl) || "https://github.com/player253874/OmniVideoRip/releases/latest";
+    if (window.runtime && window.runtime.BrowserOpenURL) {
+      window.runtime.BrowserOpenURL(url);
+    } else {
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  });
+  elements.autoUpdateCheckbox?.addEventListener("change", async (e) => {
+    const enabled = !!e.target.checked;
+    try {
+      if (window.go && window.go.main && window.go.main.App && window.go.main.App.SetAutoCheckUpdate) {
+        await window.go.main.App.SetAutoCheckUpdate(enabled);
+      }
+    } catch (err) {
+      console.warn("SetAutoCheckUpdate failed:", err);
     }
   });
 

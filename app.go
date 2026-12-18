@@ -23,13 +23,14 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
-const appVersion = "1.7.0"
+const appVersion = "1.8.0"
 
 type AppConfig struct {
-	DownloadDir   string `json:"downloadDir"`
-	CookieMode    string `json:"cookieMode,omitempty"`
-	CookieBrowser string `json:"cookieBrowser,omitempty"`
-	CookieFile    string `json:"cookieFile,omitempty"`
+	DownloadDir     string `json:"downloadDir"`
+	CookieMode      string `json:"cookieMode,omitempty"`
+	CookieBrowser   string `json:"cookieBrowser,omitempty"`
+	CookieFile      string `json:"cookieFile,omitempty"`
+	AutoCheckUpdate *bool  `json:"autoCheckUpdate,omitempty"`
 }
 
 type CookieConfig struct {
@@ -52,9 +53,10 @@ type App struct {
 	paths        config.Paths
 	taskStore    *tasks.Store
 	taskExecutor *executor.Executor
-	ytdlpPath    string
-	ffmpegPath   string
-	cookieCfg    CookieConfig
+	ytdlpPath       string
+	ffmpegPath      string
+	cookieCfg       CookieConfig
+	autoCheckUpdate bool
 
 	verMu      sync.RWMutex
 	cachedInfo *VersionInfo
@@ -62,7 +64,8 @@ type App struct {
 
 func NewApp() *App {
 	return &App{
-		cookieCfg: CookieConfig{Mode: "none"},
+		cookieCfg:       CookieConfig{Mode: "none"},
+		autoCheckUpdate: true,
 	}
 }
 
@@ -108,6 +111,9 @@ func (a *App) LoadConfig() {
 			} else {
 				a.cookieCfg = CookieConfig{Mode: "none", Browser: cfg.CookieBrowser, File: cfg.CookieFile}
 			}
+			if cfg.AutoCheckUpdate != nil {
+				a.autoCheckUpdate = *cfg.AutoCheckUpdate
+			}
 			a.cfgMu.Unlock()
 		}
 	}
@@ -123,12 +129,14 @@ func (a *App) SaveConfig() {
 	configPath := filepath.Join(appConfigDir, "config.json")
 	a.cfgMu.RLock()
 	cookieCfg := a.cookieCfg
+	autoCheck := a.autoCheckUpdate
 	a.cfgMu.RUnlock()
 	cfg := AppConfig{
-		DownloadDir:   a.paths.DownloadsDir,
-		CookieMode:    cookieCfg.Mode,
-		CookieBrowser: cookieCfg.Browser,
-		CookieFile:    cookieCfg.File,
+		DownloadDir:     a.paths.DownloadsDir,
+		CookieMode:      cookieCfg.Mode,
+		CookieBrowser:   cookieCfg.Browser,
+		CookieFile:      cookieCfg.File,
+		AutoCheckUpdate: &autoCheck,
 	}
 	data, _ := json.MarshalIndent(cfg, "", "  ")
 	_ = os.WriteFile(configPath, data, 0644)
@@ -167,6 +175,7 @@ func (a *App) OnStartup(ctx context.Context) {
 	a.taskExecutor.SetWailsContext(ctx)
 
 	go a.warmupVersionInfo()
+	go a.autoCheckAppUpdateOnStartup()
 	go func() {
 		if exePath, err := os.Executable(); err == nil {
 			cleanupOldExecutableBackupsForPath(exePath)

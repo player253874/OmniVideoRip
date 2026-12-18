@@ -32,7 +32,7 @@
           <div class="brand-text">
             <div class="brand-title-row">
               <h1 class="brand-title">OmniVideoRip</h1>
-              <span class="version-badge">v1.7.0</span>
+              <span class="version-badge">v1.8.0</span>
             </div>
             <p class="brand-tagline" data-i18n="brand.tagline">全网视频极速抓取平台</p>
           </div>
@@ -239,6 +239,19 @@
             </div>
           </div>
 
+          <!-- APP UPDATE AVAILABLE BANNER (Hidden by default) -->
+          <div id="app-update-banner" class="app-update-banner hidden">
+            <div class="app-update-banner-left">
+              <span class="app-update-pill" data-i18n="update.app.badge">NEW</span>
+              <span id="app-update-banner-text" class="app-update-banner-text">发现新版本</span>
+            </div>
+            <div class="app-update-banner-actions">
+              <button type="button" id="btn-app-update-now" class="version-update-btn btn-app-update-primary" data-i18n="update.app.install.now">⬆️ 立即更新并重启</button>
+              <button type="button" id="btn-app-update-notes" class="version-update-btn" data-i18n="update.app.notes">查看说明</button>
+              <button type="button" id="btn-app-update-dismiss" class="app-update-dismiss" title="稍后提醒" aria-label="稍后提醒">✕</button>
+            </div>
+          </div>
+
           <!-- COMPONENT UPDATE PROGRESS CARD (Hidden by default) -->
           <div id="update-progress-card" class="update-card hidden">
             <div class="update-header">
@@ -252,7 +265,16 @@
           </div>
 
           <div id="version-info-bar" class="version-bar">
-            <div class="version-item"><span data-i18n="ver.app.label">主程序</span> <span id="ver-app">v1.7.0</span></div>
+            <div class="version-item">
+              <span data-i18n="ver.app.label">主程序</span> <span id="ver-app">v1.8.0</span>
+              <button type="button" id="btn-update-app" class="version-update-btn" data-i18n-title="update.app.btn.title" title="检查并一键更新主程序（应用内更新不再触发 SmartScreen 警告）">
+                <span data-i18n="update.app.btn">🔄 检查更新</span>
+              </button>
+              <label class="auto-update-toggle" data-i18n-title="update.app.auto.title" title="启动时自动检查 GitHub 新版本">
+                <input type="checkbox" id="auto-update-checkbox" checked />
+                <span data-i18n="update.app.auto">自动检查</span>
+              </label>
+            </div>
             <div class="version-item">
               <span data-i18n="ver.ytdlp.label">yt-dlp</span> <span id="ver-ytdlp" class="ver-missing">未安装 (需点击更新)</span>
               <button type="button" id="btn-update-ytdlp" class="version-update-btn" data-i18n-title="update.ytdlp.btn.title" title="检查并更新 yt-dlp 解析引擎 (针对各视频网站反爬高频更新)">

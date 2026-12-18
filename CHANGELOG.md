@@ -4,6 +4,13 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v1.8.0 (2026-12-18)
+
+### Added
+- **In-App Manual & Auto Self-Updater (`app_updater.go`, `frontend/src/app.js`)**: Added startup automatic update checks (configurable via `AutoCheckUpdate` toggle persisted in `config.json`), a one-click manual update button in the version bar, and an update banner with live download progress, strict GitHub SHA-256 + PE header verification, Windows `.old` hot-swap replacement with automatic rollback on error, and automatic app restart (avoiding SmartScreen MOTW warnings on subsequent upgrades).
+
+---
+
 ## v1.7.0 (2026-12-18)
 
 ### Added
