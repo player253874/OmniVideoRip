@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1,227 個支援網站詳解：OmniVideoRip 名錄查詢與 YouTube、MissAV 用法 | OmniVideoRip 部落格</title>
+    <meta name="description" content="解析 OmniVideoRip 支援 1,200 多個網站（預設索引 1,227 個）的底層機制與查詢方法。教你用官網搜尋框和軟體內「1,200+ Sites」名錄，了解 YouTube、MissAV、SupJav 等平台的下載優勢，以及未收錄網站的 .m3u8 通用擷取。" />
+    <meta name="keywords" content="OmniVideoRip 支援網站, 支援網站多的下載器, YouTube 4K 免費下載, MissAV 電腦下載, SupJav m3u8, 1200 網站下載器" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#050811" />
+    <link rel="canonical" href="https://video.25387400.xyz/zh-TW/blog/supported-sites-1200-guide/" />
+    <link rel="alternate" hreflang="ja" href="https://video.25387400.xyz/blog/supported-sites-1200-guide/" />
+    <link rel="alternate" hreflang="en" href="https://video.25387400.xyz/en/blog/supported-sites-1200-guide/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://video.25387400.xyz/zh-CN/blog/supported-sites-1200-guide/" />
+    <link rel="alternate" hreflang="zh-TW" href="https://video.25387400.xyz/zh-TW/blog/supported-sites-1200-guide/" />
+    <link rel="alternate" hreflang="x-default" href="https://video.25387400.xyz/blog/supported-sites-1200-guide/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="OmniVideoRip" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:url" content="https://video.25387400.xyz/zh-TW/blog/supported-sites-1200-guide/" />
+    <meta property="og:title" content="支援 1,200 多個網站（收錄 1,227 個）的秘密｜OmniVideoRip 支援名錄與 YouTube、MissAV 等網站的使用方法" />
+    <meta property="og:description" content="解析 OmniVideoRip 支援 1,200 多個網站（預設索引 1,227 個）的底層機制與查詢方法。教你用官網搜尋框和軟體內「1,200+ Sites」名錄，了解 YouTube、MissAV、SupJav 等平台的下載優勢，以及未收錄網站的 .m3u8 通用擷取。" />
+    <meta property="og:image" content="https://video.25387400.xyz/assets/og-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="支援 1,200 多個網站（收錄 1,227 個）的秘密｜OmniVideoRip 支援名錄與 YouTube、MissAV 等網站的使用方法" />
+    <meta name="twitter:description" content="解析 OmniVideoRip 支援 1,200 多個網站（預設索引 1,227 個）的底層機制與查詢方法。教你用官網搜尋框和軟體內「1,200+ Sites」名錄，了解 YouTube、MissAV、SupJav 等平台的下載優勢，以及未收錄網站的 .m3u8 通用擷取。" />
+    <meta name="twitter:image" content="https://video.25387400.xyz/assets/og-cover.png" />
+    <link rel="icon" type="image/png" href="../../../assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../blog/blog.css" />
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://video.25387400.xyz/zh-TW/blog/supported-sites-1200-guide/#article",
+      "mainEntityOfPage": "https://video.25387400.xyz/zh-TW/blog/supported-sites-1200-guide/",
+      "url": "https://video.25387400.xyz/zh-TW/blog/supported-sites-1200-guide/",
+      "headline": "支援 1,200 多個網站（收錄 1,227 個）的秘密｜OmniVideoRip 支援名錄與 YouTube、MissAV 等網站的使用方法",
+      "description": "解析 OmniVideoRip 支援 1,200 多個網站（預設索引 1,227 個）的底層機制與查詢方法。教你用官網搜尋框和軟體內「1,200+ Sites」名錄，了解 YouTube、MissAV、SupJav 等平台的下載優勢，以及未收錄網站的 .m3u8 通用擷取。",
+      "inLanguage": "zh-TW",
+      "datePublished": "2026-12-25T19:50:00+09:00",
+      "dateModified": "2026-12-25T20:30:00+09:00",
+      "image": "https://video.25387400.xyz/assets/og-cover.png",
+      "author": {
+        "@type": "Organization",
+        "name": "OmniVideoRip",
+        "url": "https://video.25387400.xyz/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "OmniVideoRip",
+        "url": "https://video.25387400.xyz/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://video.25387400.xyz/assets/logo.png"
+        }
+      },
+      "about": {
+        "@id": "https://video.25387400.xyz/#app"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "../../../?lang=zh-TW"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "部落格與使用指南",
+          "item": "https://video.25387400.xyz/zh-TW/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "支援 1,200 多個網站（收錄 1,227 個）的秘密｜OmniVideoRip 支援名錄與 YouTube、MissAV 等網站的使用方法",
+          "item": "https://video.25387400.xyz/zh-TW/blog/supported-sites-1200-guide/"
+        }
+      ]
+    }
+  ]
+}</script>
+  </head>
+  <body>
+    
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="../../../?lang=zh-TW" class="nav-brand">
+      <img src="../../../assets/logo.png" alt="OmniVideoRip" width="34" height="34" />
+      <span>OmniVideoRip</span>
+    </a>
+    <nav class="nav-links" aria-label="指南部落格">
+      <a href="../../../?lang=zh-TW#features">核心能力</a>
+      <a href="../../../?lang=zh-TW#platforms">支援名錄</a>
+      <a href="../../../?lang=zh-TW#compare">方案比較</a>
+      <a href="../">指南部落格</a>
+    </nav>
+    <div class="lang-switch" role="navigation" aria-label="Language switcher"><a href="../../../blog/supported-sites-1200-guide/" data-lang="ja" lang="ja" hreflang="ja"><span class="ls-full">日本語</span><span class="ls-short">日</span></a><a href="../../../en/blog/supported-sites-1200-guide/" data-lang="en" lang="en" hreflang="en"><span class="ls-full">English</span><span class="ls-short">EN</span></a><a href="../../../zh-CN/blog/supported-sites-1200-guide/" data-lang="zh-CN" lang="zh-CN" hreflang="zh-CN"><span class="ls-full">简体中文</span><span class="ls-short">简中</span></a><a href="./" data-lang="zh-TW" lang="zh-TW" hreflang="zh-TW" class="active" aria-current="true"><span class="ls-full">繁體中文</span><span class="ls-short">繁中</span></a></div>
+  </div>
+</header>
+    <main class="container" style="flex:1; padding-bottom:64px;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../?lang=zh-TW">首頁</a><span>&rsaquo;</span><a href="../">部落格與使用指南</a><span>&rsaquo;</span><span>支援網站活用指南</span>
+      </nav>
+      <header class="article-header">
+        <span class="article-cat">支援網站活用指南</span>
+        <h1 class="article-title">支援 1,200 多個網站（收錄 1,227 個）的秘密｜OmniVideoRip 支援名錄與 YouTube、MissAV 等網站的使用方法</h1>
+        <div class="article-meta">
+          <span>發佈日期：2026年12月25日</span>
+          <span>作者：OmniVideoRip 開發團隊</span>
+        </div>
+      </header>
+      <article class="prose">
+        <p style="font-size:18px;color:#e2e8f0;"><strong>挑下載器時最重要的一條標準就是：「我常看的網站到底能不能下？」OmniVideoRip 光是預設支援名錄就收錄了 1,227 個網站，最新名單在官網和軟體內部都可以隨時查到。</strong></p>
+
+<h2>「支援 1,200+ 網站」在技術上是怎麼實現的？</h2>
+<p>OmniVideoRip 不是靠單一的一套規則硬撐所有網站的，而是把兩套互補的引擎組合在了一起：</p>
+<ul>
+  <li><strong>通用智慧解析核心</strong>：內建涵蓋全球串流平台、社群網站和影片網站規則的廣泛解析引擎（yt-dlp 生態體系）。遇到網站改介面，透過軟體內的「解析核心更新」按鈕即可跟進。</li>
+  <li><strong>自研專屬擷取器＋16 執行緒 HLS</strong>：GitHub 倉庫 <code>internal/extractors</code> 下專門編寫的獨立擷取器，配合自研的 Go 16 執行緒並行 HLS 引擎（支援 AES-128 解密與 MP4 合併），針對特定站點更有效率地直取原畫正片串流。</li>
+</ul>
+<p>軟體內與官網共用的預設支援資料（<code>platforms-data.js</code>）目前共登錄了 <strong>1,227 個網站</strong>，每個網站都附帶 ID、網域、分類和功能標籤。</p>
+
+<h2>查詢最新支援網站名單的兩種官方管道</h2>
+<p>網站網域遷移和新站適配一直在更新，與其看部落格裡的舊截圖，不如直接查最新的官方資料庫：</p>
+<h3>方法一：官網的「支援網站名錄（SUPPORTED DIRECTORY）」</h3>
+<p>開啟<a href="../../../?lang=zh-TW#platforms">官網的支援網站板塊</a>，可以按網站名、網域或標籤即時搜尋清單，也可以用分類標籤按鈕依類型篩選。把頁面右上角的語言切換成繁體中文後，各站點的功能標籤也會以繁體中文顯示。</p>
+<h3>方法二：桌面用戶端裡的「1,200+ Sites」按鈕</h3>
+<p>點擊軟體主介面頂部的 <strong>「1,200+ Sites」</strong> 按鈕，會開啟與軟體同步的資料庫。只要在搜尋框輸入網站名或網域的一部分，就能查看對應網域、功能標籤，以及針對該站的擷取小提示。</p>
+
+<h2>主要分類與代表平台舉例</h2>
+<p>名錄大致分為「熱門主流」「社群短影音」「串流 / 電視」「日本・亞洲專區」「音樂 / 音訊」以及「獨家支援（專項適配）」幾大類。</p>
+<table>
+  <tr><th>類型</th><th>代表支援網站（部分摘錄）</th><th>OmniVideoRip 的主要優勢</th></tr>
+  <tr>
+    <td>主流影片平台</td>
+    <td><strong>YouTube</strong>、Vimeo、Twitch、Dailymotion</td>
+    <td class="hl">YouTube 支援 8K / 4K HDR、多畫質選擇、320kbps MP3 音軌擷取及字幕下載</td>
+  </tr>
+  <tr>
+    <td>社群與短影音</td>
+    <td><strong>TikTok</strong>（抖音）、<strong>X (Twitter)</strong>、Instagram Reels、Bilibili</td>
+    <td class="hl">TikTok 無浮水印 1080P 原畫取得；X/Twitter 和 Bilibili 高畫質串流解析</td>
+  </tr>
+  <tr>
+    <td>日本及海外電視/串流</td>
+    <td><strong>TVer</strong>、niconico（N站）、Bilibili 等</td>
+    <td class="hl">識別動畫新番、回看節目的原始串流並儲存到本機（以網站可用規則與條款範圍為限）</td>
+  </tr>
+  <tr>
+    <td>專屬適配的成人與特色站點</td>
+    <td><strong>MissAV</strong>、<strong>SupJav</strong>、GGJav、Pornhub、Xvideos、Jable 等（名錄中的「獨家支援」分類）</td>
+    <td class="hl">MissAV 針對 16 執行緒 HLS 高速直下與原畫正片最佳化；SupJav 支援 FastStream / TVLogy / ST 分流解析及 F12/cURL 匯入</td>
+  </tr>
+</table>
+<p>此外，外語串流服務、音樂與 Podcast 類網站也有廣泛覆蓋。想知道現在具體哪些網域屬於「獨家支援」，最準確的辦法是在<a href="../../../?lang=zh-TW#platforms">官網名錄裡直接點選「獨家支援」篩選標籤</a>。</p>
+
+<h2>名錄裡搜不到想用的網站怎麼辦？</h2>
+<p>1,227 個網站的名錄已經很龐大了，但網際網路上的影片站遠不止這些。如果你搜的名字沒有命中，先別急著放棄，還有兩個辦法可以試：</p>
+<ul>
+  <li><strong>直接把網頁 URL 貼進去點「解析」試試</strong>：通用解析核心可能已經原生支援了。預設名錄是一份經過預先測試並打好標籤的導航清單，不在清單裡的 URL 依然有很大機率能被通用引擎成功解析。</li>
+  <li><strong>用 .m3u8 直讀或 cURL 方式抓取</strong>：只要影片能在瀏覽器裡正常播放，透過 F12 的 Network 面板複製 <code>.m3u8</code> 請求或 <code>Copy as cURL</code> 交給 OmniVideoRip，只要是 HLS 格式分發的影片，多數情況下都能用 16 執行緒高速拉下來（具體操作見 <a href="../m3u8-hls-windows-download/">m3u8 下載教學</a>）。</li>
+</ul>
+        <div class="cta-box">
+  <h3>立即體驗完全免費、MIT 開源的「OmniVideoRip」</h3>
+  <p>支援 1,200+ 網站 / 自研 16 執行緒並行 HLS 引擎 / 支援 4K・8K 畫質與 MP3 擷取 / 無畫質鎖、無次數限制、無訂閱。支援 Windows 10 / 11，內建簡繁中、英、日 4 種介面語言。</p>
+  <div class="cta-actions">
+    <a class="btn btn-primary" href="https://github.com/player253874/OmniVideoRip/releases/latest" target="_blank" rel="noopener noreferrer">下載最新版（GitHub Releases）</a>
+    <a class="btn btn-ghost" href="../../../?lang=zh-TW#platforms">查看 1,200+ 支援網站名錄</a>
+  </div>
+</div>
+        <section class="related"><h2>相關文章與延伸閱讀</h2><div class="related-grid"><a class="related-card" href="../4k-video-downloader-hikaku/"><span>軟體比較與實測</span>4K Video Downloader 與 OmniVideoRip 比較：官方列出 15 個網站 vs 1,227 個網站差在哪</a><a class="related-card" href="../m3u8-hls-windows-download/"><span>實用操作教學</span>Windows 下載 .m3u8（HLS）影片轉 MP4 方法｜16 執行緒高速下載與 AES-128 解密原理</a><a class="related-card" href="../av-download-pc-safety-guide/"><span>安心在家觀看指南</span>怎麼把 AV 下載到電腦上安心在家看｜免費不花錢、不走 P2P 的工具怎麼選</a></div></section>
+        <div class="disclaimer-box"><strong>使用須知與法律提示：</strong><br />本文僅用於說明 P2P 與 HTTP 直接下載在通訊結構上的技術差異，以及不同軟體的功能比較，不鼓勵或教唆任何侵害著作權的行為。根據日本著作權法及許多國家或地區的法律，明知是非法上傳的視聽著作仍進行下載，也可能承擔民事甚至刑事責任。請遵守各網站的使用條款及技術保護措施（如 DRM）規定，僅將本工具用於保存官方免費公開的內容或經權利人許可、在個人合理使用範圍內的素材。成人網站僅限年滿 18 歲（或所在地法定成年年齡）以上的成年人瀏覽。文中各軟體的規格與價格均依據撰寫時的官方公開資訊。</div>
+      </article>
+    </main>
+    
+<footer class="site-footer">
+  <div class="container-wide">
+    <div class="footer-links">
+      <a href="../../../?lang=zh-TW">官網首頁</a>
+      <a href="../">指南部落格</a>
+      <a href="../../../?lang=zh-TW#platforms">支援網站名錄（1,200+）</a>
+      <a href="https://github.com/player253874/OmniVideoRip" target="_blank" rel="noopener noreferrer">GitHub 原始碼</a>
+      <a href="https://github.com/player253874/OmniVideoRip/releases/latest" target="_blank" rel="noopener noreferrer">最新發行版</a>
+    </div>
+    <p>OmniVideoRip &copy; 2026 · MIT Open Source · Windows 10 / 11 (x64)</p>
+    <p class="footer-disclaimer">免責聲明：OmniVideoRip 是一款用於個人備份、保存創作者自有素材、以及下載公有領域或已獲授權內容的工具。請遵守各串流平台的服務條款和著作權法律。嚴禁下載未經授權散佈的受版權保護內容或規避 DRM 等技術保護措施。網站收錄建議及權利人反映請透過 GitHub Issues 與我們聯繫。</p>
+  </div>
+</footer>
+    <script>
+      document.querySelectorAll('.lang-switch a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          try { localStorage.setItem('omnivideorip_site_lang', a.getAttribute('data-lang')); } catch (e) {}
+        });
+      });
+    </script>
+  </body>
+</html>

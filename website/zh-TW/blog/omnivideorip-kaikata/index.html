@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OmniVideoRip 使用教學：安裝包選擇、繁體中文切換、SmartScreen 與下載方法 | OmniVideoRip 部落格</title>
+    <meta name="description" content="免費開源影片下載器 OmniVideoRip 的中文完整使用手冊。介紹完全離線版 (.zip) 和輕量版 (.exe) 的差別、簡繁中/日/英介面切換、Windows SmartScreen 安全驗證方法，以及解析核心熱更新與代理設定。" />
+    <meta name="keywords" content="OmniVideoRip 使用教學, OmniVideoRip 下載方法, Windows 影片下載器 中文 免費, SmartScreen 關閉 SHA-256 驗證, 影片下載新手教學" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#050811" />
+    <link rel="canonical" href="https://video.25387400.xyz/zh-TW/blog/omnivideorip-kaikata/" />
+    <link rel="alternate" hreflang="ja" href="https://video.25387400.xyz/blog/omnivideorip-kaikata/" />
+    <link rel="alternate" hreflang="en" href="https://video.25387400.xyz/en/blog/omnivideorip-kaikata/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://video.25387400.xyz/zh-CN/blog/omnivideorip-kaikata/" />
+    <link rel="alternate" hreflang="zh-TW" href="https://video.25387400.xyz/zh-TW/blog/omnivideorip-kaikata/" />
+    <link rel="alternate" hreflang="x-default" href="https://video.25387400.xyz/blog/omnivideorip-kaikata/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="OmniVideoRip" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:url" content="https://video.25387400.xyz/zh-TW/blog/omnivideorip-kaikata/" />
+    <meta property="og:title" content="OmniVideoRip 使用完全指南｜安裝下載、中文介面設定、SmartScreen 處理到下載全流程" />
+    <meta property="og:description" content="免費開源影片下載器 OmniVideoRip 的中文完整使用手冊。介紹完全離線版 (.zip) 和輕量版 (.exe) 的差別、簡繁中/日/英介面切換、Windows SmartScreen 安全驗證方法，以及解析核心熱更新與代理設定。" />
+    <meta property="og:image" content="https://video.25387400.xyz/assets/og-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OmniVideoRip 使用完全指南｜安裝下載、中文介面設定、SmartScreen 處理到下載全流程" />
+    <meta name="twitter:description" content="免費開源影片下載器 OmniVideoRip 的中文完整使用手冊。介紹完全離線版 (.zip) 和輕量版 (.exe) 的差別、簡繁中/日/英介面切換、Windows SmartScreen 安全驗證方法，以及解析核心熱更新與代理設定。" />
+    <meta name="twitter:image" content="https://video.25387400.xyz/assets/og-cover.png" />
+    <link rel="icon" type="image/png" href="../../../assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../blog/blog.css" />
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://video.25387400.xyz/zh-TW/blog/omnivideorip-kaikata/#article",
+      "mainEntityOfPage": "https://video.25387400.xyz/zh-TW/blog/omnivideorip-kaikata/",
+      "url": "https://video.25387400.xyz/zh-TW/blog/omnivideorip-kaikata/",
+      "headline": "OmniVideoRip 使用完全指南｜安裝下載、中文介面設定、SmartScreen 處理到下載全流程",
+      "description": "免費開源影片下載器 OmniVideoRip 的中文完整使用手冊。介紹完全離線版 (.zip) 和輕量版 (.exe) 的差別、簡繁中/日/英介面切換、Windows SmartScreen 安全驗證方法，以及解析核心熱更新與代理設定。",
+      "inLanguage": "zh-TW",
+      "datePublished": "2026-12-25T19:50:00+09:00",
+      "dateModified": "2026-12-25T20:30:00+09:00",
+      "image": "https://video.25387400.xyz/assets/og-cover.png",
+      "author": {
+        "@type": "Organization",
+        "name": "OmniVideoRip",
+        "url": "https://video.25387400.xyz/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "OmniVideoRip",
+        "url": "https://video.25387400.xyz/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://video.25387400.xyz/assets/logo.png"
+        }
+      },
+      "about": {
+        "@id": "https://video.25387400.xyz/#app"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "../../../?lang=zh-TW"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "部落格與使用指南",
+          "item": "https://video.25387400.xyz/zh-TW/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "OmniVideoRip 使用完全指南｜安裝下載、中文介面設定、SmartScreen 處理到下載全流程",
+          "item": "https://video.25387400.xyz/zh-TW/blog/omnivideorip-kaikata/"
+        }
+      ]
+    }
+  ]
+}</script>
+  </head>
+  <body>
+    
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="../../../?lang=zh-TW" class="nav-brand">
+      <img src="../../../assets/logo.png" alt="OmniVideoRip" width="34" height="34" />
+      <span>OmniVideoRip</span>
+    </a>
+    <nav class="nav-links" aria-label="指南部落格">
+      <a href="../../../?lang=zh-TW#features">核心能力</a>
+      <a href="../../../?lang=zh-TW#platforms">支援名錄</a>
+      <a href="../../../?lang=zh-TW#compare">方案比較</a>
+      <a href="../">指南部落格</a>
+    </nav>
+    <div class="lang-switch" role="navigation" aria-label="Language switcher"><a href="../../../blog/omnivideorip-kaikata/" data-lang="ja" lang="ja" hreflang="ja"><span class="ls-full">日本語</span><span class="ls-short">日</span></a><a href="../../../en/blog/omnivideorip-kaikata/" data-lang="en" lang="en" hreflang="en"><span class="ls-full">English</span><span class="ls-short">EN</span></a><a href="../../../zh-CN/blog/omnivideorip-kaikata/" data-lang="zh-CN" lang="zh-CN" hreflang="zh-CN"><span class="ls-full">简体中文</span><span class="ls-short">简中</span></a><a href="./" data-lang="zh-TW" lang="zh-TW" hreflang="zh-TW" class="active" aria-current="true"><span class="ls-full">繁體中文</span><span class="ls-short">繁中</span></a></div>
+  </div>
+</header>
+    <main class="container" style="flex:1; padding-bottom:64px;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../?lang=zh-TW">首頁</a><span>&rsaquo;</span><a href="../">部落格與使用指南</a><span>&rsaquo;</span><span>安裝與使用指南</span>
+      </nav>
+      <header class="article-header">
+        <span class="article-cat">安裝與使用指南</span>
+        <h1 class="article-title">OmniVideoRip 使用完全指南｜安裝下載、中文介面設定、SmartScreen 處理到下載全流程</h1>
+        <div class="article-meta">
+          <span>發佈日期：2026年12月25日</span>
+          <span>作者：OmniVideoRip 開發團隊</span>
+        </div>
+      </header>
+      <article class="prose">
+        <p style="font-size:18px;color:#e2e8f0;"><strong>OmniVideoRip 是一款不需要註冊帳號、幾乎免安裝的 Windows 影片下載工具。這篇教學面向第一次接觸的新用戶，依順序講清楚從挑安裝包到成功保存影片的全過程。</strong></p>
+
+<h2>第 1 步：從官網或 GitHub 取得最新版</h2>
+<p>下載軟體時一定要走官方管道，避免下到被二次封裝的版本。</p>
+<ul>
+  <li>官方網站：<a href="../../../?lang=zh-TW">https://video.25387400.xyz/</a>（右上角語言選單可切換 繁體中文 / 简体中文 / English / 日本語）</li>
+  <li>GitHub Releases：<a href="https://github.com/player253874/OmniVideoRip/releases/latest" target="_blank" rel="noopener noreferrer">https://github.com/player253874/OmniVideoRip/releases/latest</a></li>
+</ul>
+<p>官方提供兩種發行包，功能完全一樣，只是體積和攜帶方式不同：</p>
+<table>
+  <tr><th>發行包名稱</th><th>大小參考</th><th>適合對象與特色</th></tr>
+  <tr><td><strong>完全離線版 (.zip)</strong></td><td>約 49 MB</td><td class="hl">首次使用最推薦。已經打包了經過 SHA-256 驗證的通用解析核心（yt-dlp 生態）和 FFmpeg 合併元件，解壓縮即用，斷網環境也能完整執行。</td></tr>
+  <tr><td><strong>輕量可攜版 (.exe)</strong></td><td>約 13 MB</td><td>適合喜歡單一檔案隨身攜帶的用戶。首次啟動時軟體會在應用程式內自動下載並配齊所需元件。</td></tr>
+</table>
+<p><strong>系統需求</strong>：Windows 10 或 Windows 11（64 位元），以及 Microsoft Edge WebView2 執行階段（目前的 Windows 10/11 系統均已預設內建）。</p>
+
+<h2>第 2 步：遇到 Windows SmartScreen 藍色警告怎麼安全確認</h2>
+<p>由於本專案是沒有購買商業程式碼簽章憑證的開源軟體，剛推出新版本時，Windows Defender SmartScreen 可能會跳出藍色的「Windows 已保護您的電腦」提示頁。</p>
+<ol>
+  <li>先查看 GitHub Releases 頁面上公布的 SHA-256 驗證值。</li>
+  <li>在 PowerShell 中計算你下載檔案的雜湊值確認一致，或者對照官網頁面公布的驗證資訊（指令：<code>Get-FileHash .\OmniVideoRip.exe -Algorithm SHA256</code>）。</li>
+  <li>確認無誤後，在 SmartScreen 頁面點擊<strong>「繼續執行」（或「其他資訊」&rarr;「繼續執行」）</strong>。</li>
+</ol>
+<p>另外，v1.8.0 起軟體內建了自動/手動應用程式內更新程式。升級時會根據 GitHub 官方清單核對 PE 檔頭與 SHA-256 雜湊，並附帶回復（Rollback）保護，確保替換過程安全。</p>
+
+<h2>第 3 步：切換繁體中文 / 簡體中文介面</h2>
+<p>OmniVideoRip 桌面用戶端原生內建了簡體中文、繁體中文、英文和<strong>日文（ja）</strong>4 種語言，預設根據作業系統語言自動判斷。想手動切換的話，在設定畫面或語言下拉選單中選擇「繁體中文」或「简体中文」，介面文字會立刻切換。官網頁面右上角的語言下拉選單同樣可以切換網站顯示語言。</p>
+
+<h2>第 4 步：保存影片（基礎三步）</h2>
+<ol>
+  <li>複製支援網站上影片頁面的連結，貼到主畫面的網址輸入框中。</li>
+  <li>點擊<strong>解析（Parse）</strong>按鈕，軟體會列出擷取到的影片/音訊格式和可選畫質。</li>
+  <li>選擇你想要的畫質（如 4K、1080p）或音訊格式（如 320kbps MP3 擷取），指定儲存資料夾後點擊<strong>下載</strong>。</li>
+</ol>
+<p>對於需要過 Cloudflare 驗證頁或帶動態 token 的網頁，軟體會顯示專門的引導，提示你貼上透過 F12 取得的 <code>.m3u8</code> 或 <code>Copy as cURL</code> 字串。更細的分步圖解可以查看我們的 <a href="../m3u8-hls-windows-download/">.m3u8 下載教學</a>。</p>
+
+<h2>了解後會讓體驗更好的 3 個實用功能</h2>
+<h3>1. 不怕網站改版的「解析核心更新」按鈕</h3>
+<p>影片站點一旦調整 API 或頁面結構，解析功能有時會暫時失效。遇到這種情況不用重灌整個軟體，點擊視窗底部<strong>「🔄 解析核心更新」按鈕</strong>，就能直接從官方驗證鏡像拉取最新版解析核心和合併元件，附帶 SHA-256 驗證，點一下立刻恢復。</p>
+<h3>2. 免手動設定的代理繼承與 DNS 備援</h3>
+<p>下載海外平台的影片時，軟體會自動識別並套用 Windows 系統代理設定，或者 Clash、v2ray、SOCKS5 的環境變數，不需要在每個軟體裡單獨填通訊埠號。DNS 方面優先使用系統 DNS，同時並行備援到加密 DNS（DoH）以及 8.8.8.8 / 1.1.1.1，減少連線逾時。</p>
+<h3>3. 單一站點並行鎖與安全的快取清理</h3>
+<p>為了避免對同一個網站瞬間發起過多並行請求觸發風控，軟體按站點設定並行排程鎖。刪除任務的確認對話框裡，還可以選擇把硬碟上殘留的臨時片段快取一起安全清理掉，不占 SSD 空間。</p>
+        <div class="cta-box">
+  <h3>立即體驗完全免費、MIT 開源的「OmniVideoRip」</h3>
+  <p>支援 1,200+ 網站 / 自研 16 執行緒並行 HLS 引擎 / 支援 4K・8K 畫質與 MP3 擷取 / 無畫質鎖、無次數限制、無訂閱。支援 Windows 10 / 11，內建簡繁中、英、日 4 種介面語言。</p>
+  <div class="cta-actions">
+    <a class="btn btn-primary" href="https://github.com/player253874/OmniVideoRip/releases/latest" target="_blank" rel="noopener noreferrer">下載最新版（GitHub Releases）</a>
+    <a class="btn btn-ghost" href="../../../?lang=zh-TW#platforms">查看 1,200+ 支援網站名錄</a>
+  </div>
+</div>
+        <section class="related"><h2>相關文章與延伸閱讀</h2><div class="related-grid"><a class="related-card" href="../m3u8-hls-windows-download/"><span>實用操作教學</span>Windows 下載 .m3u8（HLS）影片轉 MP4 方法｜16 執行緒高速下載與 AES-128 解密原理</a><a class="related-card" href="../supported-sites-1200-guide/"><span>支援網站活用指南</span>支援 1,200 多個網站（收錄 1,227 個）的秘密｜OmniVideoRip 支援名錄與 YouTube、MissAV 等網站的使用方法</a><a class="related-card" href="../bittorrent-vs-http-download-risk/"><span>安全與通訊方式科普</span>用 BitTorrent 下載 AV 很危險？警告信與和解金的機制，以及 HTTP 直下新選擇</a></div></section>
+        <div class="disclaimer-box"><strong>使用須知與法律提示：</strong><br />本文僅用於說明 P2P 與 HTTP 直接下載在通訊結構上的技術差異，以及不同軟體的功能比較，不鼓勵或教唆任何侵害著作權的行為。根據日本著作權法及許多國家或地區的法律，明知是非法上傳的視聽著作仍進行下載，也可能承擔民事甚至刑事責任。請遵守各網站的使用條款及技術保護措施（如 DRM）規定，僅將本工具用於保存官方免費公開的內容或經權利人許可、在個人合理使用範圍內的素材。成人網站僅限年滿 18 歲（或所在地法定成年年齡）以上的成年人瀏覽。文中各軟體的規格與價格均依據撰寫時的官方公開資訊。</div>
+      </article>
+    </main>
+    
+<footer class="site-footer">
+  <div class="container-wide">
+    <div class="footer-links">
+      <a href="../../../?lang=zh-TW">官網首頁</a>
+      <a href="../">指南部落格</a>
+      <a href="../../../?lang=zh-TW#platforms">支援網站名錄（1,200+）</a>
+      <a href="https://github.com/player253874/OmniVideoRip" target="_blank" rel="noopener noreferrer">GitHub 原始碼</a>
+      <a href="https://github.com/player253874/OmniVideoRip/releases/latest" target="_blank" rel="noopener noreferrer">最新發行版</a>
+    </div>
+    <p>OmniVideoRip &copy; 2026 · MIT Open Source · Windows 10 / 11 (x64)</p>
+    <p class="footer-disclaimer">免責聲明：OmniVideoRip 是一款用於個人備份、保存創作者自有素材、以及下載公有領域或已獲授權內容的工具。請遵守各串流平台的服務條款和著作權法律。嚴禁下載未經授權散佈的受版權保護內容或規避 DRM 等技術保護措施。網站收錄建議及權利人反映請透過 GitHub Issues 與我們聯繫。</p>
+  </div>
+</footer>
+    <script>
+      document.querySelectorAll('.lang-switch a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          try { localStorage.setItem('omnivideorip_site_lang', a.getAttribute('data-lang')); } catch (e) {}
+        });
+      });
+    </script>
+  </body>
+</html>

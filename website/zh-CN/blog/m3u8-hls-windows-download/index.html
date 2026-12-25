@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Windows 下载 m3u8 视频保存 MP4 教程：16 线程与 AES-128 解密 | OmniVideoRip 博客</title>
+    <meta name="description" content="在 Windows 上把 .m3u8 格式 HLS 视频高清保存为 MP4 的实操教程。详细演示 Chrome/Edge 按 F12 获取 m3u8 链接与复制 cURL 命令的步骤，讲透 OmniVideoRip 的 16 线程并发、AES-128 解密与 FFmpeg 自动合并。" />
+    <meta name="keywords" content="m3u8 下载 Windows, HLS 视频保存软件 免费, m3u8 转 MP4, F12 获取 m3u8 链接方法, Copy as cURL 怎么用, OmniVideoRip" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#050811" />
+    <link rel="canonical" href="https://video.25387400.xyz/zh-CN/blog/m3u8-hls-windows-download/" />
+    <link rel="alternate" hreflang="ja" href="https://video.25387400.xyz/blog/m3u8-hls-windows-download/" />
+    <link rel="alternate" hreflang="en" href="https://video.25387400.xyz/en/blog/m3u8-hls-windows-download/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://video.25387400.xyz/zh-CN/blog/m3u8-hls-windows-download/" />
+    <link rel="alternate" hreflang="zh-TW" href="https://video.25387400.xyz/zh-TW/blog/m3u8-hls-windows-download/" />
+    <link rel="alternate" hreflang="x-default" href="https://video.25387400.xyz/blog/m3u8-hls-windows-download/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="OmniVideoRip" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:url" content="https://video.25387400.xyz/zh-CN/blog/m3u8-hls-windows-download/" />
+    <meta property="og:title" content="Windows 下载 .m3u8（HLS）视频转 MP4 方法｜16 线程高速下载与 AES-128 解密原理" />
+    <meta property="og:description" content="在 Windows 上把 .m3u8 格式 HLS 视频高清保存为 MP4 的实操教程。详细演示 Chrome/Edge 按 F12 获取 m3u8 链接与复制 cURL 命令的步骤，讲透 OmniVideoRip 的 16 线程并发、AES-128 解密与 FFmpeg 自动合并。" />
+    <meta property="og:image" content="https://video.25387400.xyz/assets/og-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Windows 下载 .m3u8（HLS）视频转 MP4 方法｜16 线程高速下载与 AES-128 解密原理" />
+    <meta name="twitter:description" content="在 Windows 上把 .m3u8 格式 HLS 视频高清保存为 MP4 的实操教程。详细演示 Chrome/Edge 按 F12 获取 m3u8 链接与复制 cURL 命令的步骤，讲透 OmniVideoRip 的 16 线程并发、AES-128 解密与 FFmpeg 自动合并。" />
+    <meta name="twitter:image" content="https://video.25387400.xyz/assets/og-cover.png" />
+    <link rel="icon" type="image/png" href="../../../assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../blog/blog.css" />
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://video.25387400.xyz/zh-CN/blog/m3u8-hls-windows-download/#article",
+      "mainEntityOfPage": "https://video.25387400.xyz/zh-CN/blog/m3u8-hls-windows-download/",
+      "url": "https://video.25387400.xyz/zh-CN/blog/m3u8-hls-windows-download/",
+      "headline": "Windows 下载 .m3u8（HLS）视频转 MP4 方法｜16 线程高速下载与 AES-128 解密原理",
+      "description": "在 Windows 上把 .m3u8 格式 HLS 视频高清保存为 MP4 的实操教程。详细演示 Chrome/Edge 按 F12 获取 m3u8 链接与复制 cURL 命令的步骤，讲透 OmniVideoRip 的 16 线程并发、AES-128 解密与 FFmpeg 自动合并。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-25T19:50:00+09:00",
+      "dateModified": "2026-12-25T20:30:00+09:00",
+      "image": "https://video.25387400.xyz/assets/og-cover.png",
+      "author": {
+        "@type": "Organization",
+        "name": "OmniVideoRip",
+        "url": "https://video.25387400.xyz/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "OmniVideoRip",
+        "url": "https://video.25387400.xyz/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://video.25387400.xyz/assets/logo.png"
+        }
+      },
+      "about": {
+        "@id": "https://video.25387400.xyz/#app"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "../../../?lang=zh-CN"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客与使用指南",
+          "item": "https://video.25387400.xyz/zh-CN/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Windows 下载 .m3u8（HLS）视频转 MP4 方法｜16 线程高速下载与 AES-128 解密原理",
+          "item": "https://video.25387400.xyz/zh-CN/blog/m3u8-hls-windows-download/"
+        }
+      ]
+    }
+  ]
+}</script>
+  </head>
+  <body>
+    
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="../../../?lang=zh-CN" class="nav-brand">
+      <img src="../../../assets/logo.png" alt="OmniVideoRip" width="34" height="34" />
+      <span>OmniVideoRip</span>
+    </a>
+    <nav class="nav-links" aria-label="指南博客">
+      <a href="../../../?lang=zh-CN#features">核心能力</a>
+      <a href="../../../?lang=zh-CN#platforms">支持名录</a>
+      <a href="../../../?lang=zh-CN#compare">方案对比</a>
+      <a href="../">指南博客</a>
+    </nav>
+    <div class="lang-switch" role="navigation" aria-label="Language switcher"><a href="../../../blog/m3u8-hls-windows-download/" data-lang="ja" lang="ja" hreflang="ja"><span class="ls-full">日本語</span><span class="ls-short">日</span></a><a href="../../../en/blog/m3u8-hls-windows-download/" data-lang="en" lang="en" hreflang="en"><span class="ls-full">English</span><span class="ls-short">EN</span></a><a href="./" data-lang="zh-CN" lang="zh-CN" hreflang="zh-CN" class="active" aria-current="true"><span class="ls-full">简体中文</span><span class="ls-short">简中</span></a><a href="../../../zh-TW/blog/m3u8-hls-windows-download/" data-lang="zh-TW" lang="zh-TW" hreflang="zh-TW"><span class="ls-full">繁體中文</span><span class="ls-short">繁中</span></a></div>
+  </div>
+</header>
+    <main class="container" style="flex:1; padding-bottom:64px;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../?lang=zh-CN">首页</a><span>&rsaquo;</span><a href="../">博客与使用指南</a><span>&rsaquo;</span><span>实用操作教程</span>
+      </nav>
+      <header class="article-header">
+        <span class="article-cat">实用操作教程</span>
+        <h1 class="article-title">Windows 下载 .m3u8（HLS）视频转 MP4 方法｜16 线程高速下载与 AES-128 解密原理</h1>
+        <div class="article-meta">
+          <span>发布日期：2026年12月25日</span>
+          <span>作者：OmniVideoRip 开发团队</span>
+        </div>
+      </header>
+      <article class="prose">
+        <p style="font-size:18px;color:#e2e8f0;"><strong>现在的视频站点很少再直接放出一个完整的 MP4 文件了，而是采用「HLS（.m3u8）」方式，把视频切成每隔几秒一段的小文件来播放。这篇教程教你如何在 Windows 上把它高速转成 MP4 保存下来。</strong></p>
+
+<h2>到底什么是 .m3u8（HLS）？</h2>
+<p>早期的视频网站主流做法是放一个「巨大的完整 MP4 文件」供你下载。但为了让不同网速下的播放更流畅，现在普遍采用 HLS（HTTP Live Streaming）协议：把影像切成几秒一段的小媒体文件（分片 Segment），再用一个记录播放顺序的 <code>.m3u8</code> 播放列表让浏览器按顺序加载。</p>
+<p>这种方式的好处是能根据网络状况灵活调整清晰度，坏处是对想保存的人来说，<strong>必须把几百个分片全部收集齐并拼接起来，才能得到完整的视频文件</strong>。浏览器自带的普通保存功能没法把这些零散碎片合并成一个 MP4。</p>
+
+<h2>为什么 OmniVideoRip 下 HLS 特别快？</h2>
+<p>市面上很多免费软件和浏览器扩展，抓取分片时是一个接一个排队下载的「单线程（串行）」模式。一部视频如果有几百个分片，每个请求都要等连接握手，累积起来就要耗费几十分钟。</p>
+<p>OmniVideoRip 内置了<strong>用 Go 语言自研的 16 线程并发 HLS 引擎</strong>，自动完成以下全流程处理：</p>
+<ul>
+  <li><strong>最多 16 个线程同时拉取分片</strong>：多个分片并行下载，相比串行抓取大幅压缩等待时间。</li>
+  <li><strong>原生支持 AES-128 分片解密</strong>：对于使用 AES-128-CBC 加密的 HLS 流（播放列表中带密钥 URI 和 IV），软件会自动获取密钥并解密还原视频流。</li>
+  <li><strong>失败自动重试与指数退避</strong>：网络偶尔抖动导致某个分片拉取失败时，引擎会按指数退避策略自动重试，不会让整个任务直接崩掉。</li>
+  <li><strong>调用 FFmpeg 自动合并为标准 MP4</strong>：下载完毕后自动调用 FFmpeg 把所有分片封装成单个 <code>.mp4</code> 文件，用 Windows 自带播放器、电视或手机都能直接播放。</li>
+</ul>
+
+<h2>基础用法：大多数情况直接粘贴网页 URL 即可</h2>
+<p>在大部分已支持的网站上，完全不需要复杂操作，3 步就能搞定：</p>
+<ol>
+  <li>在浏览器里打开要保存的视频播放页，从地址栏<strong>复制网址 URL</strong>。</li>
+  <li>粘贴到 OmniVideoRip 的输入框中，点击<strong>解析（Parse）</strong>。</li>
+  <li>选择想要的清晰度（1080p / 4K 等）和格式（MP4），点击<strong>下载</strong>。软件会以 16 线程拉取并自动合并为 MP4。</li>
+</ol>
+
+<h2>遇到网站鉴权或 Cloudflare 拦截、直接解析失败怎么办：用 F12 和 cURL</h2>
+<p>在带 Cloudflare 人机验证的站点，或者每次播放链接 token 都会变化的站点，只给网页地址可能找不到内部真正的 .m3u8。这时候的办法是：把浏览器实际播放视频时发出的网络请求复制出来，交给 OmniVideoRip。</p>
+
+<h3>方法 A：直接复制 .m3u8 链接</h3>
+<ol>
+  <li>用 Chrome 或 Edge 打开目标视频页面，按 <strong>F12 键</strong>打开开发者工具（DevTools）。</li>
+  <li>点击顶部<strong>「网络（Network）」</strong>标签页，在筛选输入框里输入 <code>m3u8</code>。</li>
+  <li>刷新网页并点击播放按钮，列表中就会出现带 <code>.m3u8</code> 的请求（如 <code>master.m3u8</code> 或 <code>playlist.m3u8</code>）。</li>
+  <li>右键点击该项，选择<strong>「复制」&rarr;「复制链接地址」</strong>。</li>
+  <li>粘贴到 OmniVideoRip 里解析，或按照界面提示使用「读取剪贴板中的 .m3u8 并下载」。</li>
+</ol>
+
+<h3>方法 B：用「Copy as cURL (bash)」把请求头一起复制（成功率更高）</h3>
+<p>如果网站严格检查 <code>Referer</code>（来源页）或要求登录会话的 <code>Cookie</code>，诀窍就是不光复制 URL，而是把整条请求配置原封不动复制下来。</p>
+<ol>
+  <li>在 Network 面板像方法 A 一样找到 <code>m3u8</code> 请求，右键点击。</li>
+  <li>选择<strong>「复制」&rarr;「以 cURL (bash) 格式复制（Copy as cURL (bash)）」</strong>。剪贴板里会得到类似 <code>curl 'https://...' -H 'referer: ...' -H 'cookie: ...'</code> 的一长串文本。</li>
+  <li>把这串文本<strong>原封不动粘贴</strong>到 OmniVideoRip 的输入框，点击解析并下载。软件会自动解析 cURL 字符串，提取 <code>Cookie</code>、<code>Referer</code>、<code>User-Agent</code> 并自动附加到下载请求里。</li>
+</ol>
+<blockquote>
+  <p>安全提醒：cURL 命令里包含你自己的登录 Cookie，千万不要发给别人或贴到公开场合。只是粘贴到自己电脑上的 OmniVideoRip 里是完全安全的——所有处理都在本地进行，不会发往外部服务器。</p>
+</blockquote>
+
+<h2>下载中途暂停或中断后怎么办？</h2>
+<p>OmniVideoRip 的任务队列会持久化保存在硬盘上，就算关掉软件再重新打开，之前的进度也不会丢。你可以随时暂停和继续，删除任务时也可以选择是否一并清理残留的临时分片文件。专为省心下载长视频而设计。</p>
+        <div class="cta-box">
+  <h3>立即体验完全免费、MIT 开源的「OmniVideoRip」</h3>
+  <p>支持 1,200+ 网站 / 自研 16 线程并发 HLS 引擎 / 支持 4K・8K 画质与 MP3 提取 / 无画质锁、无次数限制、无订阅。支持 Windows 10 / 11，内置简繁中、英、日 4 种界面语言。</p>
+  <div class="cta-actions">
+    <a class="btn btn-primary" href="https://github.com/player253874/OmniVideoRip/releases/latest" target="_blank" rel="noopener noreferrer">下载最新版（GitHub Releases）</a>
+    <a class="btn btn-ghost" href="../../../?lang=zh-CN#platforms">查看 1,200+ 支持网站名录</a>
+  </div>
+</div>
+        <section class="related"><h2>相关文章与延伸阅读</h2><div class="related-grid"><a class="related-card" href="../supported-sites-1200-guide/"><span>支持网站活用指南</span>支持 1,200 多个网站（收录 1,227 个）的秘密｜OmniVideoRip 支持名录与 YouTube、MissAV 等网站的使用方法</a><a class="related-card" href="../omnivideorip-kaikata/"><span>安装与使用指南</span>OmniVideoRip 使用完全指南｜安装下载、中文界面设置、SmartScreen 处理到保存全流程</a><a class="related-card" href="../online-video-downloader-risk/"><span>在线工具 vs 本地软件</span>在线视频下载网站为什么总是不稳定：弹窗广告、跳转与失败率，对比本地电脑软件差在哪</a></div></section>
+        <div class="disclaimer-box"><strong>使用须知与法律提示：</strong><br />本文仅用于说明 P2P 与 HTTP 直接下载在通信结构上的技术差异，以及不同软件的功能对比，不鼓励或教唆任何侵犯著作权的行为。根据日本著作权法及许多国家和地区的法律，明知是非法上传的视听作品仍进行下载，也可能承担民事甚至刑事责任。请遵守各网站的利用条款及技术保护措施（如 DRM）规定，仅将本工具用于保存官方免费公开的内容或经权利人许可、在个人合理使用（私的使用）范围内的素材。成人网站仅限年满 18 周岁（或所在地法定成年年龄）以上的成年人访问。文中各软件的规格与价格均基于撰写时的官方公开信息。</div>
+      </article>
+    </main>
+    
+<footer class="site-footer">
+  <div class="container-wide">
+    <div class="footer-links">
+      <a href="../../../?lang=zh-CN">官网首页</a>
+      <a href="../">指南博客</a>
+      <a href="../../../?lang=zh-CN#platforms">支持网站名录（1,200+）</a>
+      <a href="https://github.com/player253874/OmniVideoRip" target="_blank" rel="noopener noreferrer">GitHub 源代码</a>
+      <a href="https://github.com/player253874/OmniVideoRip/releases/latest" target="_blank" rel="noopener noreferrer">最新发行版</a>
+    </div>
+    <p>OmniVideoRip &copy; 2026 · MIT Open Source · Windows 10 / 11 (x64)</p>
+    <p class="footer-disclaimer">免责声明：OmniVideoRip 是一款用于个人备份、保存创作者自有素材、以及下载公有领域或已获授权内容的工具。请遵守各流媒体平台的用户协议和著作权法律。严禁下载未经授权传播的受版权保护内容或绕过 DRM 等技术保护手段。网站收录建议及权利人反馈请通过 GitHub Issues 联系我们。</p>
+  </div>
+</footer>
+    <script>
+      document.querySelectorAll('.lang-switch a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          try { localStorage.setItem('omnivideorip_site_lang', a.getAttribute('data-lang')); } catch (e) {}
+        });
+      });
+    </script>
+  </body>
+</html>

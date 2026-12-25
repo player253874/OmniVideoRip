@@ -10,6 +10,9 @@
     <meta name="theme-color" content="#050811" />
     <link rel="canonical" href="https://video.25387400.xyz/blog/supported-sites-1200-guide/" />
     <link rel="alternate" hreflang="ja" href="https://video.25387400.xyz/blog/supported-sites-1200-guide/" />
+    <link rel="alternate" hreflang="en" href="https://video.25387400.xyz/en/blog/supported-sites-1200-guide/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://video.25387400.xyz/zh-CN/blog/supported-sites-1200-guide/" />
+    <link rel="alternate" hreflang="zh-TW" href="https://video.25387400.xyz/zh-TW/blog/supported-sites-1200-guide/" />
     <link rel="alternate" hreflang="x-default" href="https://video.25387400.xyz/blog/supported-sites-1200-guide/" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="OmniVideoRip" />
@@ -34,11 +37,12 @@
       "@type": "BlogPosting",
       "@id": "https://video.25387400.xyz/blog/supported-sites-1200-guide/#article",
       "mainEntityOfPage": "https://video.25387400.xyz/blog/supported-sites-1200-guide/",
+      "url": "https://video.25387400.xyz/blog/supported-sites-1200-guide/",
       "headline": "1,200以上（1,227サイト）対応の秘密｜OmniVideoRipの対応サイト名簿とYouTube・MissAVなどの活用法",
       "description": "OmniVideoRipが対応する1,200以上（インデックス登録1,227サイト）の仕組みと探し方を解説。公式サイトの対応サイト検索とアプリ内「1,200+ Sites」一覧の見方、YouTube・MissAV・SupJavなどの強み、汎用.m3u8抽出も紹介。",
       "inLanguage": "ja",
       "datePublished": "2026-12-25T19:50:00+09:00",
-      "dateModified": "2026-12-25T19:50:00+09:00",
+      "dateModified": "2026-12-25T20:30:00+09:00",
       "image": "https://video.25387400.xyz/assets/og-cover.png",
       "author": {
         "@type": "Organization",
@@ -65,7 +69,7 @@
           "@type": "ListItem",
           "position": 1,
           "name": "ホーム",
-          "item": "https://video.25387400.xyz/?lang=ja"
+          "item": "../../?lang=ja"
         },
         {
           "@type": "ListItem",
@@ -92,18 +96,18 @@
       <img src="../../assets/logo.png" alt="OmniVideoRip" width="34" height="34" />
       <span>OmniVideoRip</span>
     </a>
-    <nav class="nav-links" aria-label="サイト内ナビゲーション">
+    <nav class="nav-links" aria-label="ブログ・活用ガイド">
       <a href="../../?lang=ja#features">主な機能</a>
       <a href="../../?lang=ja#platforms">対応サイト</a>
       <a href="../../?lang=ja#compare">製品比較</a>
-      <a href="../../blog/">ブログ・活用ガイド</a>
+      <a href="../">ブログ・活用ガイド</a>
     </nav>
+    <div class="lang-switch" role="navigation" aria-label="Language switcher"><a href="./" data-lang="ja" lang="ja" hreflang="ja" class="active" aria-current="true"><span class="ls-full">日本語</span><span class="ls-short">日</span></a><a href="../../en/blog/supported-sites-1200-guide/" data-lang="en" lang="en" hreflang="en"><span class="ls-full">English</span><span class="ls-short">EN</span></a><a href="../../zh-CN/blog/supported-sites-1200-guide/" data-lang="zh-CN" lang="zh-CN" hreflang="zh-CN"><span class="ls-full">简体中文</span><span class="ls-short">简中</span></a><a href="../../zh-TW/blog/supported-sites-1200-guide/" data-lang="zh-TW" lang="zh-TW" hreflang="zh-TW"><span class="ls-full">繁體中文</span><span class="ls-short">繁中</span></a></div>
   </div>
 </header>
-
     <main class="container" style="flex:1; padding-bottom:64px;">
-      <nav class="breadcrumb" aria-label="パンくずリスト">
-        <a href="../../?lang=ja">ホーム</a><span>&rsaquo;</span><a href="../../blog/">ブログ・活用ガイド</a><span>&rsaquo;</span><span>対応サイト活用術</span>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../?lang=ja">ホーム</a><span>&rsaquo;</span><a href="../">ブログ・活用ガイド</a><span>&rsaquo;</span><span>対応サイト活用術</span>
       </nav>
       <header class="article-header">
         <span class="article-cat">対応サイト活用術</span>
@@ -162,11 +166,9 @@
 <p>1,227サイトの名簿は膨大ですが、世の中の動画サイトはまだまだたくさんあります。もし自分の探しているサイトの名前が検索でヒットしなくても、諦める前に試せる方法があります。</p>
 <ul>
   <li><strong>そのままページURLを貼って「解析」してみる</strong>：汎用解析コアが対応している場合があります。名簿はあくまで事前検証・タグ付け済みのガイド付き一覧であり、ここにないURLも汎用エンジンで解析できることがあります。</li>
-  <li><strong>.m3u8 直読・cURL経由で取得する</strong>：ブラウザで再生できる動画なら、F12のNetworkパネルから <code>.m3u8</code> または <code>Copy as cURL</code> をコピーしてOmniVideoRipに渡すことで、HLS形式で配信されている限り多くのケースで16スレッド取得が可能です（詳細は<a href="../../blog/m3u8-hls-windows-download/">m3u8チュートリアル</a>を参照）。</li>
+  <li><strong>.m3u8 直読・cURL経由で取得する</strong>：ブラウザで再生できる動画なら、F12のNetworkパネルから <code>.m3u8</code> または <code>Copy as cURL</code> をコピーしてOmniVideoRipに渡すことで、HLS形式で配信されている限り多くのケースで16スレッド取得が可能です（詳細は<a href="../m3u8-hls-windows-download/">m3u8チュートリアル</a>を参照）。</li>
 </ul>
-
-        
-<div class="cta-box">
+        <div class="cta-box">
   <h3>完全無料・MITオープンソースの「OmniVideoRip」を試してみる</h3>
   <p>1,200以上のサイト対応 / 自研16スレッド並行HLSエンジン / 4K・8K画質・MP3抽出 / 画質制限・回数制限・サブスク課金ゼロ。Windows 10 / 11 対応、日本語UI標準搭載。</p>
   <div class="cta-actions">
@@ -174,8 +176,7 @@
     <a class="btn btn-ghost" href="../../?lang=ja#platforms">1,200+ 対応サイト名簿を見る</a>
   </div>
 </div>
-
-        <section class="related"><h2>関連記事・次に読みたいガイド</h2><div class="related-grid"><a class="related-card" href="../../blog/4k-video-downloader-hikaku/"><span>ソフト比較・検証</span>4K Video DownloaderとOmniVideoRipを比較：公式対応サイト15サイト vs 1,227サイトの差とは</a><a class="related-card" href="../../blog/m3u8-hls-windows-download/"><span>実用チュートリアル</span>Windowsで.m3u8（HLS）動画をMP4に保存する方法｜16スレッド高速ダウンロードとAES-128復号の仕組み</a><a class="related-card" href="../../blog/av-download-pc-safety-guide/"><span>安心な自宅視聴ガイド</span>AVをパソコンにダウンロードして安心して自宅で見る方法｜無料・課金なし・P2P以外の選び方</a></div></section>
+        <section class="related"><h2>関連記事・次に読みたいガイド</h2><div class="related-grid"><a class="related-card" href="../4k-video-downloader-hikaku/"><span>ソフト比較・検証</span>4K Video DownloaderとOmniVideoRipを比較：公式対応サイト15サイト vs 1,227サイトの差とは</a><a class="related-card" href="../m3u8-hls-windows-download/"><span>実用チュートリアル</span>Windowsで.m3u8（HLS）動画をMP4に保存する方法｜16スレッド高速ダウンロードとAES-128復号の仕組み</a><a class="related-card" href="../av-download-pc-safety-guide/"><span>安心な自宅視聴ガイド</span>AVをパソコンにダウンロードして安心して自宅で見る方法｜無料・課金なし・P2P以外の選び方</a></div></section>
         <div class="disclaimer-box"><strong>ご利用にあたっての注意事項：</strong><br />本記事はP2PとHTTP直接ダウンロードの技術的な通信構造の違い、およびソフトウェアの機能比較を解説するものであり、著作権侵害行為を助長・推奨するものではありません。日本の著作権法では、違法にアップロードされたものと知りながら映像著作物をダウンロードする行為も刑事罰の対象となり得ます。各サイトの利用規約や技術的保護手段（DRM等）に関する規制を遵守し、公式無料公開コンテンツや権利者の許諾を得たコンテンツの個人利用・保存（私的使用の範囲）のためにご利用ください。アダルトサイトへのアクセス・利用は18歳以上または成年に達している方に限ります。各ソフトの仕様・価格は執筆時点の公式情報に基づきます。</div>
       </article>
     </main>
@@ -184,7 +185,7 @@
   <div class="container-wide">
     <div class="footer-links">
       <a href="../../?lang=ja">公式ホーム</a>
-      <a href="../../blog/">ブログ・活用ガイド</a>
+      <a href="../">ブログ・活用ガイド</a>
       <a href="../../?lang=ja#platforms">対応サイト一覧（1,200+）</a>
       <a href="https://github.com/player253874/OmniVideoRip" target="_blank" rel="noopener noreferrer">GitHub ソースコード</a>
       <a href="https://github.com/player253874/OmniVideoRip/releases/latest" target="_blank" rel="noopener noreferrer">最新版リリース</a>
@@ -193,6 +194,12 @@
     <p class="footer-disclaimer">免責事項：OmniVideoRip は個人的なバックアップ、創作者自身の素材の保管、パブリックドメインまたは許諾を得たコンテンツの保存のためのツールです。各配信サイトの利用規約および著作権法を遵守してご利用ください。不正にアップロードされた著作権保護コンテンツのダウンロードやDRM等の技術的保護手段の回避は禁じられています。対応サイトへの収録リクエストや権利者からのお問い合わせは GitHub Issues で受け付けています。</p>
   </div>
 </footer>
-
+    <script>
+      document.querySelectorAll('.lang-switch a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          try { localStorage.setItem('omnivideorip_site_lang', a.getAttribute('data-lang')); } catch (e) {}
+        });
+      });
+    </script>
   </body>
 </html>

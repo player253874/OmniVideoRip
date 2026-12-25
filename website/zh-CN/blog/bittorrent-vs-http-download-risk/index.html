@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BitTorrent 下载 AV 风险解析：发信者信息公开、和解金与 HTTP 直下对比 | OmniVideoRip 博客</title>
+    <meta name="description" content="日本总务省调查显示，2024 年 ISP 收到的发信者信息公开请求中约 95.6%（147,746 件）涉及 P2P 软件侵犯成人视频著作权。本文解析 BitTorrent 为何容易暴露 IP、下载即上传的原理，以及不经过 P2P 网络的 HTTP/HLS 直下区别。" />
+    <meta name="keywords" content="BitTorrent 下载 AV 危险, P2P 警告信 和解金, 发信者信息公开请求, AV 下载 电脑 风险, OmniVideoRip" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#050811" />
+    <link rel="canonical" href="https://video.25387400.xyz/zh-CN/blog/bittorrent-vs-http-download-risk/" />
+    <link rel="alternate" hreflang="ja" href="https://video.25387400.xyz/blog/bittorrent-vs-http-download-risk/" />
+    <link rel="alternate" hreflang="en" href="https://video.25387400.xyz/en/blog/bittorrent-vs-http-download-risk/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://video.25387400.xyz/zh-CN/blog/bittorrent-vs-http-download-risk/" />
+    <link rel="alternate" hreflang="zh-TW" href="https://video.25387400.xyz/zh-TW/blog/bittorrent-vs-http-download-risk/" />
+    <link rel="alternate" hreflang="x-default" href="https://video.25387400.xyz/blog/bittorrent-vs-http-download-risk/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="OmniVideoRip" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:url" content="https://video.25387400.xyz/zh-CN/blog/bittorrent-vs-http-download-risk/" />
+    <meta property="og:title" content="用 BitTorrent 下载 AV 很危险？警告信与和解金的机制，以及 HTTP 直下新选择" />
+    <meta property="og:description" content="日本总务省调查显示，2024 年 ISP 收到的发信者信息公开请求中约 95.6%（147,746 件）涉及 P2P 软件侵犯成人视频著作权。本文解析 BitTorrent 为何容易暴露 IP、下载即上传的原理，以及不经过 P2P 网络的 HTTP/HLS 直下区别。" />
+    <meta property="og:image" content="https://video.25387400.xyz/assets/og-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="用 BitTorrent 下载 AV 很危险？警告信与和解金的机制，以及 HTTP 直下新选择" />
+    <meta name="twitter:description" content="日本总务省调查显示，2024 年 ISP 收到的发信者信息公开请求中约 95.6%（147,746 件）涉及 P2P 软件侵犯成人视频著作权。本文解析 BitTorrent 为何容易暴露 IP、下载即上传的原理，以及不经过 P2P 网络的 HTTP/HLS 直下区别。" />
+    <meta name="twitter:image" content="https://video.25387400.xyz/assets/og-cover.png" />
+    <link rel="icon" type="image/png" href="../../../assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../blog/blog.css" />
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://video.25387400.xyz/zh-CN/blog/bittorrent-vs-http-download-risk/#article",
+      "mainEntityOfPage": "https://video.25387400.xyz/zh-CN/blog/bittorrent-vs-http-download-risk/",
+      "url": "https://video.25387400.xyz/zh-CN/blog/bittorrent-vs-http-download-risk/",
+      "headline": "用 BitTorrent 下载 AV 很危险？警告信与和解金的机制，以及 HTTP 直下新选择",
+      "description": "日本总务省调查显示，2024 年 ISP 收到的发信者信息公开请求中约 95.6%（147,746 件）涉及 P2P 软件侵犯成人视频著作权。本文解析 BitTorrent 为何容易暴露 IP、下载即上传的原理，以及不经过 P2P 网络的 HTTP/HLS 直下区别。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-25T19:50:00+09:00",
+      "dateModified": "2026-12-25T20:30:00+09:00",
+      "image": "https://video.25387400.xyz/assets/og-cover.png",
+      "author": {
+        "@type": "Organization",
+        "name": "OmniVideoRip",
+        "url": "https://video.25387400.xyz/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "OmniVideoRip",
+        "url": "https://video.25387400.xyz/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://video.25387400.xyz/assets/logo.png"
+        }
+      },
+      "about": {
+        "@id": "https://video.25387400.xyz/#app"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "../../../?lang=zh-CN"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客与使用指南",
+          "item": "https://video.25387400.xyz/zh-CN/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "用 BitTorrent 下载 AV 很危险？警告信与和解金的机制，以及 HTTP 直下新选择",
+          "item": "https://video.25387400.xyz/zh-CN/blog/bittorrent-vs-http-download-risk/"
+        }
+      ]
+    }
+  ]
+}</script>
+  </head>
+  <body>
+    
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="../../../?lang=zh-CN" class="nav-brand">
+      <img src="../../../assets/logo.png" alt="OmniVideoRip" width="34" height="34" />
+      <span>OmniVideoRip</span>
+    </a>
+    <nav class="nav-links" aria-label="指南博客">
+      <a href="../../../?lang=zh-CN#features">核心能力</a>
+      <a href="../../../?lang=zh-CN#platforms">支持名录</a>
+      <a href="../../../?lang=zh-CN#compare">方案对比</a>
+      <a href="../">指南博客</a>
+    </nav>
+    <div class="lang-switch" role="navigation" aria-label="Language switcher"><a href="../../../blog/bittorrent-vs-http-download-risk/" data-lang="ja" lang="ja" hreflang="ja"><span class="ls-full">日本語</span><span class="ls-short">日</span></a><a href="../../../en/blog/bittorrent-vs-http-download-risk/" data-lang="en" lang="en" hreflang="en"><span class="ls-full">English</span><span class="ls-short">EN</span></a><a href="./" data-lang="zh-CN" lang="zh-CN" hreflang="zh-CN" class="active" aria-current="true"><span class="ls-full">简体中文</span><span class="ls-short">简中</span></a><a href="../../../zh-TW/blog/bittorrent-vs-http-download-risk/" data-lang="zh-TW" lang="zh-TW" hreflang="zh-TW"><span class="ls-full">繁體中文</span><span class="ls-short">繁中</span></a></div>
+  </div>
+</header>
+    <main class="container" style="flex:1; padding-bottom:64px;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../?lang=zh-CN">首页</a><span>&rsaquo;</span><a href="../">博客与使用指南</a><span>&rsaquo;</span><span>安全与通信方式科普</span>
+      </nav>
+      <header class="article-header">
+        <span class="article-cat">安全与通信方式科普</span>
+        <h1 class="article-title">用 BitTorrent 下载 AV 很危险？警告信与和解金的机制，以及 HTTP 直下新选择</h1>
+        <div class="article-meta">
+          <span>发布日期：2026年12月25日</span>
+          <span>作者：OmniVideoRip 开发团队</span>
+        </div>
+      </header>
+      <article class="prose">
+        <p style="font-size:18px;color:#e2e8f0;"><strong>「想免费下载 AV 在家看。但用 BitTorrent 会不会被版权方发现，过几天收到律师函要求赔钱……」这个担忧并不是危言耸听，而是有日本政府官方统计数据支撑的。</strong></p>
+
+<h2>总务省官方调查揭示的「147,746 件」现实</h2>
+<p>因 P2P 下载成人视频而被追究著作权责任，绝不是只针对极少数恶意上传者的事情。日本总务省于 2025 年 11 月公开的文件《关于应对 P2P 文件共享软件不当使用导致著作权侵权的发信者信息公开请求》中，记录了一组令人震惊的数字：</p>
+<ul>
+  <li>2024 年（令和 6 年）向互联网接入服务商（ISP）提出的发信者信息公开请求总数为 <strong>154,484 件</strong>。</li>
+  <li>其中 <strong>147,746 件、约占总数的 95.6%</strong>，都是涉及特定 P2P 文件共享软件的<strong>「成人视频著作权侵权」</strong>案件。</li>
+</ul>
+<p>此外，据朝日新闻 2025 年 8 月 31 日报道，仅 2024 年度一年内向东京地方法院知识产权部提出的发信者信息公开命令申请就高达 2,454 件，其中大半涉及 BitTorrent。报道称，法庭上获得认可的和解金行情约为每部作品数万日元，但也有人被索赔<strong>数十万日元的高额和解金</strong>。有线电视及宽带运营商也已就成人视频制作公司发出的侵权通知文书向用户发出提醒。</p>
+<blockquote>
+  <p>参考资料：<br />
+  &bull; <a href="https://www.soumu.go.jp/main_content/001042032.pdf" target="_blank" rel="noopener noreferrer">日本总务省《关于应对 P2P 文件共享软件不当使用导致著作权侵权的发信者信息公开请求》（PDF，日文）</a><br />
+  &bull; <a href="https://www.asahi.com/articles/AST8H1FVRT8HUTIL00WM.html" target="_blank" rel="noopener noreferrer">朝日新闻：成人视频非法下载引发接连不断的公开请求，高额和解金频现</a>（关于这个话题的日文整理，我们也发布在了 <a href="https://note.com/omnivideorip/n/n0aacc4ced1ba" target="_blank" rel="noopener noreferrer">note 专栏文章</a>中）</p>
+</blockquote>
+
+<h2>为什么 BitTorrent（P2P）会暴露你的 IP 地址？</h2>
+<p>问题的本质不在于「免费下载」这件事本身，而在于 <strong>P2P 这种通信机制本身</strong>。</p>
+<h3>1. IP 地址会直接暴露给大量陌生用户</h3>
+<p>BitTorrent 下载文件时，会直接连接其他持有同一文件片段的用户（Peer，节点）。按协议设计，与你建立连接的所有人都能看到你的 IP 地址。版权方或其委托的调查公司只需以监控节点身份加入同一个网络，就能轻松记录你的 IP 地址、连接时间戳和共享文件名。</p>
+<h3>2. 下载的同时等于在向他人上传（发送可能化）</h3>
+<p>BitTorrent 客户端的设计是自动把已经收到的数据分片在后台转发给其他用户。因此，即便你主观上只是想「下载回来看」，在法律认定上也极易被视为向不特定他人提供传输或助长复制，侵权事实更容易被认定。</p>
+<h3>3. 「锁定 IP &rarr; 法院申请信息公开 &rarr; 律师信寄到家」的完整链条</h3>
+<p>拿到记录的 IP 和时间戳后，版权方会向 ISP 申请发信者信息公开。一旦合同签约人的姓名和住址被公开，以律师事务所名义发出的通知函或和解劝告书就会直接寄到家里。现实中也有不少人因为害怕被家人知道，被迫支付高于市场行情的和解金。</p>
+
+<h2>OmniVideoRip 根本不加入「P2P 网络（Swarm）」</h2>
+<p>相比之下，Windows 上的免费下载工具 <strong>OmniVideoRip</strong> 并不是 P2P 软件。它获取视频数据的方式，与你在浏览器里直接播放视频完全相同——采用<strong>「与服务器（CDN）之间直接进行 HTTP/HTTPS 通信」</strong>。</p>
+<table>
+  <tr><th>对比项目</th><th>BitTorrent 等 P2P</th><th>OmniVideoRip（HTTP / HLS 直取）</th></tr>
+  <tr><td>数据从哪里来</td><td>其他大量用户的个人电脑</td><td class="hl">仅来自视频站点的服务器或 CDN</td></tr>
+  <tr><td>谁能看到你的 IP</td><td>同一 Swarm 中所有陌生节点</td><td class="hl">仅与目标服务器一对一通信的常规连接</td></tr>
+  <tr><td>是否会向他人上传</td><td>下载时自动同时上传</td><td class="hl">软件不具备任何上传/分享功能</td></tr>
+  <tr><td>被 P2P 监控节点记录</td><td>从机制上极易被捕捉</td><td class="hl">根本不进入 P2P 网络，自然不在其监控范围内</td></tr>
+  <tr><td>通信加密</td><td>取决于客户端自身设置</td><td class="hl">HTTPS 加密传输＋自动继承 Windows 系统代理</td></tr>
+</table>
+<p>它最大的优势在于，从根子上绕开了<strong>版权方批量蹲守 P2P 网络、一次性收集海量 IP 的风险机制</strong>。软件直接访问视频站点的域名拉取流媒体数据，不会出现 BT 特有的「IP 暴露在无数陌生人眼前」的情况。</p>
+
+<h2>软件本身也「0 元」：没有付费墙也没有画质锁</h2>
+<p>通信方式更安全的同时，OmniVideoRip 软件本身是<strong>完全免费（MIT 许可证・开源）</strong>的。没有商业下载器常见的 720p 画质锁、每日下载次数上限，也没有把 HLS 下载设为付费功能。从解析到 MP4 合并全部在你的电脑本地完成，不需要把视频链接发给任何第三方解析服务器。</p>
+        <div class="cta-box">
+  <h3>立即体验完全免费、MIT 开源的「OmniVideoRip」</h3>
+  <p>支持 1,200+ 网站 / 自研 16 线程并发 HLS 引擎 / 支持 4K・8K 画质与 MP3 提取 / 无画质锁、无次数限制、无订阅。支持 Windows 10 / 11，内置简繁中、英、日 4 种界面语言。</p>
+  <div class="cta-actions">
+    <a class="btn btn-primary" href="https://github.com/player253874/OmniVideoRip/releases/latest" target="_blank" rel="noopener noreferrer">下载最新版（GitHub Releases）</a>
+    <a class="btn btn-ghost" href="../../../?lang=zh-CN#platforms">查看 1,200+ 支持网站名录</a>
+  </div>
+</div>
+        <section class="related"><h2>相关文章与延伸阅读</h2><div class="related-grid"><a class="related-card" href="../av-download-pc-safety-guide/"><span>安心自宅观看指南</span>怎么把 AV 下载到电脑上安心在家看｜免费不花钱、不走 P2P 的工具怎么选</a><a class="related-card" href="../online-video-downloader-risk/"><span>在线工具 vs 本地软件</span>在线视频下载网站为什么总是不稳定：弹窗广告、跳转与失败率，对比本地电脑软件差在哪</a><a class="related-card" href="../omnivideorip-kaikata/"><span>安装与使用指南</span>OmniVideoRip 使用完全指南｜安装下载、中文界面设置、SmartScreen 处理到保存全流程</a></div></section>
+        <div class="disclaimer-box"><strong>使用须知与法律提示：</strong><br />本文仅用于说明 P2P 与 HTTP 直接下载在通信结构上的技术差异，以及不同软件的功能对比，不鼓励或教唆任何侵犯著作权的行为。根据日本著作权法及许多国家和地区的法律，明知是非法上传的视听作品仍进行下载，也可能承担民事甚至刑事责任。请遵守各网站的利用条款及技术保护措施（如 DRM）规定，仅将本工具用于保存官方免费公开的内容或经权利人许可、在个人合理使用（私的使用）范围内的素材。成人网站仅限年满 18 周岁（或所在地法定成年年龄）以上的成年人访问。文中各软件的规格与价格均基于撰写时的官方公开信息。</div>
+      </article>
+    </main>
+    
+<footer class="site-footer">
+  <div class="container-wide">
+    <div class="footer-links">
+      <a href="../../../?lang=zh-CN">官网首页</a>
+      <a href="../">指南博客</a>
+      <a href="../../../?lang=zh-CN#platforms">支持网站名录（1,200+）</a>
+      <a href="https://github.com/player253874/OmniVideoRip" target="_blank" rel="noopener noreferrer">GitHub 源代码</a>
+      <a href="https://github.com/player253874/OmniVideoRip/releases/latest" target="_blank" rel="noopener noreferrer">最新发行版</a>
+    </div>
+    <p>OmniVideoRip &copy; 2026 · MIT Open Source · Windows 10 / 11 (x64)</p>
+    <p class="footer-disclaimer">免责声明：OmniVideoRip 是一款用于个人备份、保存创作者自有素材、以及下载公有领域或已获授权内容的工具。请遵守各流媒体平台的用户协议和著作权法律。严禁下载未经授权传播的受版权保护内容或绕过 DRM 等技术保护手段。网站收录建议及权利人反馈请通过 GitHub Issues 联系我们。</p>
+  </div>
+</footer>
+    <script>
+      document.querySelectorAll('.lang-switch a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          try { localStorage.setItem('omnivideorip_site_lang', a.getAttribute('data-lang')); } catch (e) {}
+        });
+      });
+    </script>
+  </body>
+</html>
