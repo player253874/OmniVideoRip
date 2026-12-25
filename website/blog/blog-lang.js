@@ -66,4 +66,20 @@
       window.location.href = cfg.urls[targetLocale];
     }
   });
+
+  // Mobile drawer toggle — identical to homepage
+  var mobileBtn = document.getElementById("mobile-menu-btn");
+  var mobileDrawer = document.getElementById("mobile-drawer");
+  if (mobileBtn && mobileDrawer) {
+    mobileBtn.addEventListener("click", function () {
+      var isOpen = mobileDrawer.classList.toggle("open");
+      mobileBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+    mobileDrawer.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        mobileDrawer.classList.remove("open");
+        mobileBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
 })();
