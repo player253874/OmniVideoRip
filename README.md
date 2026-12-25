@@ -4,6 +4,8 @@
 
 # OmniVideoRip
 
+[English](README.md) · [日本語](README.ja.md)
+
 **Universal Desktop Video Extractor & High-Speed HLS Downloader for Windows**
 
 [![Version](https://img.shields.io/badge/version-v1.8.0-ff3e32?style=flat-square)](CHANGELOG.md)
@@ -12,7 +14,7 @@
 [![License](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Website](https://img.shields.io/badge/website-video.25387400.xyz-0c0e17?style=flat-square)](https://video.25387400.xyz/)
 
-[Official Website](https://video.25387400.xyz/) · [Latest Releases](https://github.com/player253874/OmniVideoRip/releases/latest) · [Changelog](CHANGELOG.md) · [Report a Bug](.github/ISSUE_TEMPLATE/bug_report.md)
+[Official Website](https://video.25387400.xyz/) · [日本語サイト](https://video.25387400.xyz/?lang=ja) · [日本語ブログ・比較ガイド](https://video.25387400.xyz/blog/) · [Latest Releases](https://github.com/player253874/OmniVideoRip/releases/latest) · [Changelog](CHANGELOG.md) · [Report a Bug](.github/ISSUE_TEMPLATE/bug_report.md)
 
 </div>
 
