@@ -30,6 +30,7 @@ const state = {
   pollHandle: null,
   outputDir: localStorage.getItem("custom_output_dir") || "",
   cookieConfig: { mode: "none", browser: "", file: "" },
+  normalizeMixedResolution: false,
   tasksMap: new Map(),
   history: JSON.parse(localStorage.getItem("download_history") || "[]"),
   currentMetaData: null,
@@ -71,6 +72,9 @@ const elements = {
   cookieHelpBtn: document.getElementById("cookie-help-btn"),
   cookieClearBtn: document.getElementById("cookie-clear-btn"),
   cookieFileBrowseBtn: document.getElementById("cookie-file-browse-btn"),
+  hlsNormalizeBar: document.getElementById("hls-normalize-bar"),
+  hlsNormalizeStatus: document.getElementById("hls-normalize-status"),
+  hlsNormalizeCheckbox: document.getElementById("hls-normalize-checkbox"),
 
   // YouTube Cookie Guide Modal
   youtubeCookieModal: document.getElementById("youtube-cookie-modal"),
@@ -247,6 +251,11 @@ async function initWailsApp() {
       if (window.go.main.App.GetAutoCheckUpdate && elements.autoUpdateCheckbox) {
         const autoEnabled = await window.go.main.App.GetAutoCheckUpdate();
         elements.autoUpdateCheckbox.checked = !!autoEnabled;
+      }
+
+      if (window.go.main.App.GetNormalizeMixedResolution) {
+        const normEnabled = await window.go.main.App.GetNormalizeMixedResolution();
+        syncHlsNormalizeUI(!!normEnabled);
       }
 
       await refreshTaskSnapshot();
@@ -560,6 +569,7 @@ function bindEvents() {
       renderQueuePanel();
       renderHistory();
       syncCookieUI(state.cookieConfig);
+      syncHlsNormalizeUI(state.normalizeMixedResolution);
       if (_lastVersionInfo) {
         renderVersionInfo(_lastVersionInfo);
       } else {
@@ -610,6 +620,18 @@ function bindEvents() {
       }
     } catch (err) {
       console.warn("SetAutoCheckUpdate failed:", err);
+    }
+  });
+
+  elements.hlsNormalizeCheckbox?.addEventListener("change", async (e) => {
+    const enabled = !!e.target.checked;
+    syncHlsNormalizeUI(enabled);
+    try {
+      if (window.go && window.go.main && window.go.main.App && window.go.main.App.SetNormalizeMixedResolution) {
+        await window.go.main.App.SetNormalizeMixedResolution(enabled);
+      }
+    } catch (err) {
+      console.warn("SetNormalizeMixedResolution failed:", err);
     }
   });
 
@@ -1757,7 +1779,11 @@ function renderQueuePanel() {
             isFailed
               ? `<div style="font-size: 12px; color: #f87171; margin-top: 4px; font-family: var(--font-mono);">${t("queue.error.prefix")}${escapeHtml(task.message || t("download.error"))}</div>`
               : isCompleted
-              ? `<div style="font-size: 11px; color: #34d399; margin-top: 4px; font-family: var(--font-mono);">${t("queue.file.prefix")}${escapeHtml(task.outputPath || t("queue.file.saved"))}</div>`
+              ? `<div style="font-size: 11px; color: #34d399; margin-top: 4px; font-family: var(--font-mono);">${t("queue.file.prefix")}${escapeHtml(task.outputPath || t("queue.file.saved"))}</div>${
+                  task.message && task.message !== "下载完成，文件已保存在本地。"
+                    ? `<div class="queue-completion-note${task.message.includes("⚠️") ? " note-warn" : ""}">${escapeHtml(task.message)}</div>`
+                    : ""
+                }`
               : `<div style="font-size: 11px; color: ${isPaused ? "#fbbf24" : "var(--text-dim)"}; margin-top: 4px; font-family: var(--font-mono);">${escapeHtml(task.message || t("queue.waiting.msg"))}</div>`
           }
         </div>
@@ -1861,6 +1887,19 @@ function syncCookieUI(cfg) {
 
   if (elements.cookieClearBtn) {
     elements.cookieClearBtn.classList.toggle("hidden", !isFile);
+  }
+}
+
+function syncHlsNormalizeUI(enabled) {
+  state.normalizeMixedResolution = !!enabled;
+  if (elements.hlsNormalizeCheckbox) {
+    elements.hlsNormalizeCheckbox.checked = state.normalizeMixedResolution;
+  }
+  if (elements.hlsNormalizeStatus) {
+    elements.hlsNormalizeStatus.textContent = state.normalizeMixedResolution
+      ? t("hls.normalize.desc.on")
+      : t("hls.normalize.desc.off");
+    elements.hlsNormalizeStatus.classList.toggle("cookie-loaded", state.normalizeMixedResolution);
   }
 }
 

@@ -641,11 +641,25 @@ func mergeSegments(ctx context.Context, segmentFiles []string, outDir, baseName,
 	outputPath := filepath.Join(outDir, baseName+".mp4")
 	tempOutput := outputPath + ".partial.mp4"
 	_ = os.Remove(tempOutput)
-	cmd := exec.CommandContext(ctx, ffmpegPath, "-y", "-i", combinedPath, "-c", "copy", "-movflags", "+faststart", tempOutput)
-	hideCmdWindow(cmd)
-	if output, err := cmd.CombinedOutput(); err != nil {
-		_ = os.Remove(tempOutput)
-		return "", fmt.Errorf("ffmpeg merge failed: %w: %s", err, strings.TrimSpace(string(output)))
+
+	opts := getHLSMergeOptions(ctx)
+	resReport := inspectSegmentsResolutions(segmentFiles)
+	if resReport.IsMixed() && opts.NormalizeMixedResolution {
+		if _, err := reencodeNormalizedMP4(ctx, ffmpegPath, combinedPath, tempOutput, resReport, opts.ProgressCb); err != nil {
+			_ = os.Remove(tempOutput)
+			return "", fmt.Errorf("ffmpeg normalize merge failed: %w", err)
+		}
+		emitCompletionNote(ctx, fmt.Sprintf("下载完成（检测到源切片分辨率混杂 %s，已自动统一重编码为恒定 %s）", resReport.Summary(), resReport.Target))
+	} else {
+		cmd := exec.CommandContext(ctx, ffmpegPath, "-y", "-i", combinedPath, "-c", "copy", "-movflags", "+faststart", tempOutput)
+		hideCmdWindow(cmd)
+		if output, err := cmd.CombinedOutput(); err != nil {
+			_ = os.Remove(tempOutput)
+			return "", fmt.Errorf("ffmpeg merge failed: %w: %s", err, strings.TrimSpace(string(output)))
+		}
+		if resReport.IsMixed() {
+			emitCompletionNote(ctx, fmt.Sprintf("下载完成（⚠️ 检测到源切片分辨率混杂: %s，共 %d 处切换；若播放画面跳动，可开启「自动统一变分辨率重编码」后重试，或在播放器锁定窗口尺寸）", resReport.Summary(), resReport.Transitions))
+		}
 	}
 	_ = os.Remove(outputPath)
 	if err := os.Rename(tempOutput, outputPath); err != nil {

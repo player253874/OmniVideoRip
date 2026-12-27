@@ -25,10 +25,11 @@ type Executor struct {
 	outputDir     string
 	ytdlpPath     string
 	ffmpegPath    string
-	cookieMode    string
-	cookieBrowser string
-	cookieFile    string
-	wailsCtx      context.Context
+	cookieMode        string
+	cookieBrowser     string
+	cookieFile        string
+	normalizeMixedRes bool
+	wailsCtx          context.Context
 	ctxMu         sync.Mutex
 
 	mu               sync.Mutex
@@ -78,6 +79,12 @@ func (e *Executor) SetCookieOptions(mode, browser, filePath string) {
 	e.cookieMode = mode
 	e.cookieBrowser = browser
 	e.cookieFile = filePath
+}
+
+func (e *Executor) SetNormalizeMixedResolution(enabled bool) {
+	e.ctxMu.Lock()
+	defer e.ctxMu.Unlock()
+	e.normalizeMixedRes = enabled
 }
 
 func (e *Executor) Run(ctx context.Context) {
@@ -388,9 +395,18 @@ func (e *Executor) processTask(taskCtx context.Context, taskID, formatID string)
 	e.ctxMu.Lock()
 	router := extractors.NewRouter(e.outputDir, e.ytdlpPath, e.ffmpegPath)
 	router.SetCookieOptions(e.cookieMode, e.cookieBrowser, e.cookieFile)
+	router.SetNormalizeMixedResolution(e.normalizeMixedRes)
 	e.ctxMu.Unlock()
 
-	outPath, err := router.DownloadWithFormat(taskCtx, task.URL, task.OutputDir, formatID, func(percent int, msg string) {
+	var noteMu sync.Mutex
+	var completionNote string
+	downloadCtx := extractors.WithCompletionNoteCallback(taskCtx, func(note string) {
+		noteMu.Lock()
+		completionNote = note
+		noteMu.Unlock()
+	})
+
+	outPath, err := router.DownloadWithFormat(downloadCtx, task.URL, task.OutputDir, formatID, func(percent int, msg string) {
 		if taskCtx.Err() != nil {
 			return
 		}
@@ -438,10 +454,17 @@ func (e *Executor) processTask(taskCtx context.Context, taskID, formatID string)
 		return
 	}
 
+	noteMu.Lock()
+	finalMsg := completionNote
+	noteMu.Unlock()
+	if finalMsg == "" {
+		finalMsg = "下载完成，文件已保存在本地。"
+	}
+
 	e.emitUpdate(taskID, func(item *tasks.Task) {
 		item.Status = tasks.StatusCompleted
 		item.Progress = 100
-		item.Message = "下载完成，文件已保存在本地。"
+		item.Message = finalMsg
 		item.OutputPath = outPath
 	})
 }

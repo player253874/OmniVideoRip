@@ -4,6 +4,13 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v1.9.0 (2026-12-28)
+
+### Added
+- **Mixed-Resolution HLS Segment Detection & Optional Auto Re-Encode (`internal/extractors/hls_resolution.go`, `hls.go`, `app.go`, `frontend/src/`)**: Added a fast pure-Go MPEG-TS H.264 SPS resolution scanner during HLS merging to detect playlists where CDN fallback injects lower-resolution segments (e.g., `854x480` mixed into `1280x720`). By default, merges remain instant lossless `-c copy` and display a clear warning notice on the completed task card; users can toggle **Auto-unify resolution** (persisted in `config.json`) to automatically re-encode only mixed-resolution streams to a constant max resolution with GPU hardware encoder preference (`h264_nvenc` / `h264_qsv` / `h264_amf`, automatic `libx264` fallback) and live progress updates.
+
+---
+
 ## v1.8.9 (2026-12-28)
 
 ### Fixed

@@ -32,7 +32,7 @@
           <div class="brand-text">
             <div class="brand-title-row">
               <h1 class="brand-title">OmniVideoRip</h1>
-              <span class="version-badge">v1.8.9</span>
+              <span class="version-badge">v1.9.0</span>
             </div>
             <p class="brand-tagline" data-i18n="brand.tagline">全网视频极速抓取平台</p>
           </div>
@@ -176,6 +176,18 @@
                 </button>
               </div>
             </div>
+
+            <!-- Compact HLS Mixed-Resolution Re-encode Toggle Bar -->
+            <div class="secondary-path-bar secondary-hls-bar" id="hls-normalize-bar">
+              <div class="path-meta-info hls-meta-info">
+                <span class="path-meta-label" data-i18n="hls.normalize.label">🎞️ 变分辨率 HLS 切片:</span>
+                <span id="hls-normalize-status" class="compact-cookie-status" data-i18n="hls.normalize.desc.off">检测到画质混杂时仅提示，保持秒级无损合并</span>
+              </div>
+              <label class="hls-normalize-toggle" data-i18n-title="hls.normalize.title" title="当 HLS 源站切片混杂不同分辨率（如 720p 中混入 480p）时，自动调用 FFmpeg（优先显卡硬编）统一重编码为恒定最高分辨率；正常视频仍秒级无损合并">
+                <input type="checkbox" id="hls-normalize-checkbox" />
+                <span data-i18n="hls.normalize.toggle">自动统一分辨率重编码</span>
+              </label>
+            </div>
           </form>
 
           <!-- RESOLUTION / FORMAT SELECTOR CARD (Appears after Analyzing Link) -->
@@ -266,7 +278,7 @@
 
           <div id="version-info-bar" class="version-bar">
             <div class="version-item">
-              <span data-i18n="ver.app.label">主程序</span> <span id="ver-app">v1.8.9</span>
+              <span data-i18n="ver.app.label">主程序</span> <span id="ver-app">v1.9.0</span>
               <button type="button" id="btn-update-app" class="version-update-btn" data-i18n-title="update.app.btn.title" title="检查并一键更新主程序（应用内更新不再触发 SmartScreen 警告）">
                 <span data-i18n="update.app.btn">🔄 检查更新</span>
               </button>

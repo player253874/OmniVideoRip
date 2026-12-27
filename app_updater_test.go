@@ -89,6 +89,21 @@ func TestAutoCheckUpdateConfigPersistence(t *testing.T) {
 	}
 }
 
+func TestNormalizeMixedResolutionConfigPersistence(t *testing.T) {
+	t.Setenv("APPDATA", t.TempDir())
+	app := NewApp()
+	if app.GetNormalizeMixedResolution() {
+		t.Fatalf("expected NormalizeMixedResolution to default to false")
+	}
+
+	app.SetNormalizeMixedResolution(true)
+	reloaded := NewApp()
+	reloaded.LoadConfig()
+	if !reloaded.GetNormalizeMixedResolution() {
+		t.Fatalf("expected reloaded NormalizeMixedResolution to be true")
+	}
+}
+
 type updaterRoundTripFunc func(*http.Request) (*http.Response, error)
 
 func (f updaterRoundTripFunc) RoundTrip(req *http.Request) (*http.Response, error) {

@@ -39,12 +39,13 @@ type VideoMetaData struct {
 }
 
 type ExtractorRouter struct {
-	outputDir     string
-	ytdlpPath     string
-	ffmpegPath    string
-	cookieMode    string
-	cookieBrowser string
-	cookieFile    string
+	outputDir         string
+	ytdlpPath         string
+	ffmpegPath        string
+	cookieMode        string
+	cookieBrowser     string
+	cookieFile        string
+	normalizeMixedRes bool
 }
 
 func NewRouter(outputDir, ytdlpPath, ffmpegPath string) *ExtractorRouter {
@@ -60,6 +61,11 @@ func (r *ExtractorRouter) SetCookieOptions(mode, browser, filePath string) {
 	r.cookieMode = normalizeCookieMode(mode)
 	r.cookieBrowser = normalizeCookieBrowser(browser)
 	r.cookieFile = strings.TrimSpace(filePath)
+}
+
+// SetNormalizeMixedResolution enables or disables automatic re-encoding when HLS segments mix resolutions.
+func (r *ExtractorRouter) SetNormalizeMixedResolution(enabled bool) {
+	r.normalizeMixedRes = enabled
 }
 
 func normalizeCookieMode(mode string) string {
@@ -302,6 +308,16 @@ func (r *ExtractorRouter) DownloadWithFormat(ctx context.Context, pageURL, custo
 	if err := os.MkdirAll(outDir, 0755); err != nil {
 		return "", fmt.Errorf("创建输出目录失败: %w", err)
 	}
+
+	var noteCb func(string)
+	if fn, ok := ctx.Value(completionNoteCallbackKey{}).(func(string)); ok {
+		noteCb = fn
+	}
+	ctx = context.WithValue(ctx, hlsMergeOptionsKey{}, hlsMergeOptions{
+		NormalizeMixedResolution: r.normalizeMixedRes,
+		ProgressCb:               progressCb,
+		OnCompletionNote:         noteCb,
+	})
 
 	if cleanURL, referer, origin, title, ok := parseDirectM3U8WithOrigin(pageURL); ok {
 		ctx = context.WithValue(ctx, taskCacheKey{}, GetTaskResumeDir(outDir, "m3u8", cleanURL))

@@ -23,14 +23,15 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
-const appVersion = "1.8.9"
+const appVersion = "1.9.0"
 
 type AppConfig struct {
-	DownloadDir     string `json:"downloadDir"`
-	CookieMode      string `json:"cookieMode,omitempty"`
-	CookieBrowser   string `json:"cookieBrowser,omitempty"`
-	CookieFile      string `json:"cookieFile,omitempty"`
-	AutoCheckUpdate *bool  `json:"autoCheckUpdate,omitempty"`
+	DownloadDir              string `json:"downloadDir"`
+	CookieMode               string `json:"cookieMode,omitempty"`
+	CookieBrowser            string `json:"cookieBrowser,omitempty"`
+	CookieFile               string `json:"cookieFile,omitempty"`
+	AutoCheckUpdate          *bool  `json:"autoCheckUpdate,omitempty"`
+	NormalizeMixedResolution bool   `json:"normalizeMixedResolution,omitempty"`
 }
 
 type CookieConfig struct {
@@ -55,9 +56,10 @@ type App struct {
 	taskExecutor *executor.Executor
 	ytdlpPath       string
 	ffmpegPath      string
-	cookieCfg       CookieConfig
-	autoCheckUpdate bool
-	updatedExePath  string
+	cookieCfg         CookieConfig
+	autoCheckUpdate   bool
+	normalizeMixedRes bool
+	updatedExePath    string
 
 	verMu      sync.RWMutex
 	cachedInfo *VersionInfo
@@ -115,6 +117,7 @@ func (a *App) LoadConfig() {
 			if cfg.AutoCheckUpdate != nil {
 				a.autoCheckUpdate = *cfg.AutoCheckUpdate
 			}
+			a.normalizeMixedRes = cfg.NormalizeMixedResolution
 			a.cfgMu.Unlock()
 		}
 	}
@@ -131,13 +134,15 @@ func (a *App) SaveConfig() {
 	a.cfgMu.RLock()
 	cookieCfg := a.cookieCfg
 	autoCheck := a.autoCheckUpdate
+	normalizeMixed := a.normalizeMixedRes
 	a.cfgMu.RUnlock()
 	cfg := AppConfig{
-		DownloadDir:     a.paths.DownloadsDir,
-		CookieMode:      cookieCfg.Mode,
-		CookieBrowser:   cookieCfg.Browser,
-		CookieFile:      cookieCfg.File,
-		AutoCheckUpdate: &autoCheck,
+		DownloadDir:              a.paths.DownloadsDir,
+		CookieMode:               cookieCfg.Mode,
+		CookieBrowser:            cookieCfg.Browser,
+		CookieFile:               cookieCfg.File,
+		AutoCheckUpdate:          &autoCheck,
+		NormalizeMixedResolution: normalizeMixed,
 	}
 	data, _ := json.MarshalIndent(cfg, "", "  ")
 	_ = os.WriteFile(configPath, data, 0644)
@@ -171,8 +176,10 @@ func (a *App) OnStartup(ctx context.Context) {
 	a.taskExecutor = executor.New(a.logger, a.taskStore, a.paths.DownloadsDir, a.ytdlpPath, a.ffmpegPath)
 	a.cfgMu.RLock()
 	cookieCfg := a.cookieCfg
+	normalizeMixed := a.normalizeMixedRes
 	a.cfgMu.RUnlock()
 	a.taskExecutor.SetCookieOptions(cookieCfg.Mode, cookieCfg.Browser, cookieCfg.File)
+	a.taskExecutor.SetNormalizeMixedResolution(normalizeMixed)
 	a.taskExecutor.SetWailsContext(ctx)
 
 	go a.warmupVersionInfo()
@@ -462,6 +469,23 @@ func (a *App) SetCookieConfig(mode, browser, filePath string) (CookieConfig, err
 	}
 	a.SaveConfig()
 	return normalized, nil
+}
+
+func (a *App) GetNormalizeMixedResolution() bool {
+	a.cfgMu.RLock()
+	defer a.cfgMu.RUnlock()
+	return a.normalizeMixedRes
+}
+
+func (a *App) SetNormalizeMixedResolution(enabled bool) bool {
+	a.cfgMu.Lock()
+	a.normalizeMixedRes = enabled
+	a.cfgMu.Unlock()
+	if a.taskExecutor != nil {
+		a.taskExecutor.SetNormalizeMixedResolution(enabled)
+	}
+	a.SaveConfig()
+	return enabled
 }
 
 func (a *App) SelectCookiesFile() (string, error) {
