@@ -104,13 +104,18 @@ func AnalyzeMissAV(ctx context.Context, pageURL string) (VideoMetaData, error) {
 	}
 
 	seen := make(map[string]bool)
+	refOrigin := originFromURL(finalURL)
+	refHeader := finalURL
+	if refOrigin != "" {
+		refHeader = refOrigin + "/"
+	}
 	for _, uid := range uuidPattern.FindAllString(html, -1) {
 		if seen[uid] {
 			continue
 		}
 		seen[uid] = true
 		masterURL := fmt.Sprintf("https://surrit.com/%s/playlist.m3u8", uid)
-		master, fetchErr := fetchBytes(ctx, client, masterURL, finalURL, maxPlaylistBytes)
+		master, fetchErr := fetchHLSBytes(ctx, client, masterURL, refHeader, refOrigin, maxPlaylistBytes)
 		if fetchErr != nil {
 			continue
 		}
@@ -180,9 +185,14 @@ func DownloadMissAVWithFormat(ctx context.Context, pageURL, outDir, ffmpegPath, 
 	}
 
 	var mediaPlaylistURL string
+	refOrigin := originFromURL(finalURL)
+	refHeader := finalURL
+	if refOrigin != "" {
+		refHeader = refOrigin + "/"
+	}
 	for _, id := range uniqueUUIDs {
 		masterURL := fmt.Sprintf("https://surrit.com/%s/playlist.m3u8", id)
-		master, fetchErr := fetchBytes(ctx, client, masterURL, finalURL, maxPlaylistBytes)
+		master, fetchErr := fetchHLSBytes(ctx, client, masterURL, refHeader, refOrigin, maxPlaylistBytes)
 		if fetchErr != nil || !strings.Contains(string(master), "#EXTM3U") {
 			continue
 		}
@@ -202,7 +212,7 @@ func DownloadMissAVWithFormat(ctx context.Context, pageURL, outDir, ffmpegPath, 
 	if progressCb != nil {
 		progressCb(15, "正在获取视频切片索引...")
 	}
-	playlistBytes, err := fetchBytes(ctx, client, mediaPlaylistURL, finalURL, maxPlaylistBytes)
+	playlistBytes, err := fetchHLSBytes(ctx, client, mediaPlaylistURL, refHeader, refOrigin, maxPlaylistBytes)
 	if err != nil {
 		return "", fmt.Errorf("获取切片清单失败: %w", err)
 	}
@@ -216,7 +226,7 @@ func DownloadMissAVWithFormat(ctx context.Context, pageURL, outDir, ffmpegPath, 
 		return "", err
 	}
 	segmentFiles, err := downloadSegments(ctx, segmentURLs, workDir, 8, progressCb, func(ctx context.Context, rawURL, destPath string) error {
-		return downloadSegmentWithRetry(ctx, client, rawURL, destPath, finalURL)
+		return downloadSegmentWithHeaders(ctx, client, rawURL, destPath, refHeader, refOrigin)
 	})
 	if err != nil {
 		return "", fmt.Errorf("下载 MissAV 切片失败: %w", err)

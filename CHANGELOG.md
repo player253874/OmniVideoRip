@@ -4,6 +4,13 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v1.8.5 (2026-12-28)
+
+### Fixed
+- **Direct `.m3u8` / MissAV `403 Forbidden` Fix (`internal/extractors/direct_m3u8.go`, `internal/extractors/supjav.go`, `internal/extractors/hls.go`, `internal/extractors/missav.go`, `internal/extractors/router.go`)**: Switched HLS playlist & segment requests to proper browser CORS headers (`Accept: */*`, `Sec-Fetch-Mode: cors`, `Sec-Fetch-Dest: empty`, matching `Origin`), added automatic Referer/Origin probing (origin-only, full page, MissAV mirror origins, empty fallback), forwarded `--add-header Origin:...` on `yt-dlp` fallback, and added `Copy as cURL (cmd)` + `Origin` header extraction.
+
+---
+
 ## v1.8.4 (2026-12-28)
 
 ### Fixed

@@ -289,10 +289,10 @@ func (r *ExtractorRouter) DownloadWithFormat(ctx context.Context, pageURL, custo
 		return "", fmt.Errorf("创建输出目录失败: %w", err)
 	}
 
-	if cleanURL, referer, title, ok := parseDirectM3U8(pageURL); ok {
+	if cleanURL, referer, origin, title, ok := parseDirectM3U8WithOrigin(pageURL); ok {
 		ctx = context.WithValue(ctx, taskCacheKey{}, GetTaskResumeDir(outDir, "m3u8", cleanURL))
 		ffPath, _ := sidecars.ResolveFFmpegPath(r.ffmpegPath)
-		return r.downloadDirectM3U8(ctx, cleanURL, referer, title, outDir, ffPath, formatID, progressCb)
+		return r.downloadDirectM3U8(ctx, cleanURL, referer, origin, title, outDir, ffPath, formatID, progressCb)
 	}
 
 	platform := detectPlatform(pageURL)
@@ -395,6 +395,10 @@ func (r *ExtractorRouter) runYTDLP(ctx context.Context, ytPath, ffPath, pageURL,
 }
 
 func (r *ExtractorRouter) runYTDLPWithReferer(ctx context.Context, ytPath, ffPath, pageURL, outDir, formatID, clientOverride, referer string, progressCb ProgressCallback) (string, error) {
+	return r.runYTDLPWithHeaders(ctx, ytPath, ffPath, pageURL, outDir, formatID, clientOverride, referer, originFromURL(referer), progressCb)
+}
+
+func (r *ExtractorRouter) runYTDLPWithHeaders(ctx context.Context, ytPath, ffPath, pageURL, outDir, formatID, clientOverride, referer, origin string, progressCb ProgressCallback) (string, error) {
 	formatArg := "bv*+ba[ext=m4a]/bv*+ba/best"
 	if clientOverride == "android" {
 		formatArg = "b/best"
@@ -456,6 +460,9 @@ func (r *ExtractorRouter) runYTDLPWithReferer(ctx context.Context, ytPath, ffPat
 	}
 	if referer != "" {
 		args = append(args, "--referer", referer)
+	}
+	if origin != "" {
+		args = append(args, "--add-header", "Origin:"+origin)
 	}
 
 	if u, err := url.Parse(pageURL); err == nil {

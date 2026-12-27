@@ -19,6 +19,7 @@ var (
 	supjavEntryTitle    = regexp.MustCompile(`(?i)<h1[^>]*class=["'][^"']*entry-title[^"']*["'][^>]*>([\s\S]*?)</h1>`)
 	commonEmbedUrlRegex = regexp.MustCompile(`https?://[^\s"'<>]*(?:faststream\.to|fststream\.to|tvlogy\.to|streamtape\.com|streamwish\.to|voe\.sx)[^\s"'<>]*`)
 	curlRefererRegex    = regexp.MustCompile(`(?i)(?:-H|--header)\s+['"]Referer:\s*([^'"]+)['"]`)
+	curlOriginRegex     = regexp.MustCompile(`(?i)(?:-H|--header)\s+['"]Origin:\s*([^'"]+)['"]`)
 )
 
 func isSupJavEmbedURL(rawURL string) bool {
@@ -35,13 +36,33 @@ func isSupJavEmbedURL(rawURL string) bool {
 		strings.Contains(rawURL, ".m3u8")
 }
 
+func normalizeCurlInput(text string) string {
+	// Chrome/Edge "Copy as cURL (cmd)" escapes quotes and symbols with ^.
+	if strings.Contains(text, `^"`) {
+		replacer := strings.NewReplacer(
+			"^\r\n", " ",
+			"^\n", " ",
+			`^"`, `"`,
+			"^&", "&",
+			"^%", "%",
+			"^?", "?",
+		)
+		return replacer.Replace(text)
+	}
+	return text
+}
+
 func ExtractEmbedLinksFromText(text string) []string {
+	normalized := normalizeCurlInput(text)
 	var results []string
 	seen := make(map[string]bool)
 
-	var curlRef string
-	if m := curlRefererRegex.FindStringSubmatch(text); len(m) > 1 {
+	var curlRef, curlOrigin string
+	if m := curlRefererRegex.FindStringSubmatch(normalized); len(m) > 1 {
 		curlRef = strings.TrimSpace(m[1])
+	}
+	if m := curlOriginRegex.FindStringSubmatch(normalized); len(m) > 1 {
+		curlOrigin = strings.TrimSpace(m[1])
 	}
 
 	add := func(link string) {
@@ -50,21 +71,28 @@ func ExtractEmbedLinksFromText(text string) []string {
 		if link == "" || seen[link] {
 			return
 		}
-		if curlRef != "" && strings.Contains(strings.ToLower(link), ".m3u8") && !strings.Contains(link, "#") {
-			link = link + "#" + fragmentRefererKey + "=" + url.QueryEscape(curlRef)
+		if (curlRef != "" || curlOrigin != "") && strings.Contains(strings.ToLower(link), ".m3u8") && !strings.Contains(link, "#") {
+			var parts []string
+			if curlRef != "" {
+				parts = append(parts, fragmentRefererKey+"="+url.QueryEscape(curlRef))
+			}
+			if curlOrigin != "" {
+				parts = append(parts, fragmentOriginKey+"="+url.QueryEscape(curlOrigin))
+			}
+			link = link + "#" + strings.Join(parts, "&")
 		}
 		seen[link] = true
 		results = append(results, link)
 	}
 
 	// Prioritize direct .m3u8 stream links first
-	for _, m := range m3u8Regex.FindAllString(text, -1) {
+	for _, m := range m3u8Regex.FindAllString(normalized, -1) {
 		add(m)
 	}
-	for _, m := range commonEmbedUrlRegex.FindAllString(text, -1) {
+	for _, m := range commonEmbedUrlRegex.FindAllString(normalized, -1) {
 		add(m)
 	}
-	for _, e := range extractSupJavEmbeds(text) {
+	for _, e := range extractSupJavEmbeds(normalized) {
 		add(e)
 	}
 	return results
@@ -363,12 +391,56 @@ func DownloadSupJav(ctx context.Context, router *ExtractorRouter, pageURL, outDi
 	return "", fmt.Errorf("SupJav 所有分流源下载均未成功: %v", lastErr)
 }
 
+func fetchHLSBytes(ctx context.Context, client *http.Client, rawURL, referer, origin string, limit int64) ([]byte, error) {
+	if err := validateHTTPURL(rawURL); err != nil {
+		return nil, err
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("User-Agent", browserUserAgent)
+	req.Header.Set("Accept", "*/*")
+	req.Header.Set("Accept-Language", "zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7,ja;q=0.6")
+	req.Header.Set("Sec-Ch-Ua", `"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"`)
+	req.Header.Set("Sec-Ch-Ua-Mobile", "?0")
+	req.Header.Set("Sec-Ch-Ua-Platform", `"Windows"`)
+	req.Header.Set("Sec-Fetch-Dest", "empty")
+	req.Header.Set("Sec-Fetch-Mode", "cors")
+	reqOrigin := strings.TrimSpace(origin)
+	if reqOrigin == "" {
+		reqOrigin = originFromURL(referer)
+	}
+	if reqOrigin != "" {
+		req.Header.Set("Origin", reqOrigin)
+		if reqOrigin == originFromURL(rawURL) {
+			req.Header.Set("Sec-Fetch-Site", "same-origin")
+		} else {
+			req.Header.Set("Sec-Fetch-Site", "cross-site")
+		}
+	} else {
+		req.Header.Set("Sec-Fetch-Site", "none")
+	}
+	if strings.TrimSpace(referer) != "" {
+		req.Header.Set("Referer", strings.TrimSpace(referer))
+	}
+	resp, err := client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	return readLimitedBody(resp, limit)
+}
+
 func downloadSupJavHLS(ctx context.Context, client *http.Client, playlistURL, referer, outDir, title, ffmpegPath, formatID string, progressCb ProgressCallback) (string, error) {
+	return downloadHLSStreamWithHeaders(ctx, client, playlistURL, referer, originFromURL(referer), outDir, title, ffmpegPath, formatID, progressCb)
+}
+
+func downloadHLSStreamWithHeaders(ctx context.Context, client *http.Client, playlistURL, referer, origin, outDir, title, ffmpegPath, formatID string, progressCb ProgressCallback) (string, error) {
 	if progressCb != nil {
 		progressCb(20, "正在获取 HLS 播放列表...")
 	}
 
-	playlistBytes, err := fetchBytes(ctx, client, playlistURL, referer, maxPlaylistBytes)
+	playlistBytes, err := fetchHLSBytes(ctx, client, playlistURL, referer, origin, maxPlaylistBytes)
 	if err != nil {
 		return "", fmt.Errorf("获取播放列表失败: %w", err)
 	}
@@ -379,7 +451,7 @@ func downloadSupJavHLS(ctx context.Context, client *http.Client, playlistURL, re
 		if resolveErr != nil {
 			return "", resolveErr
 		}
-		playlistBytes, err = fetchBytes(ctx, client, subURL, referer, maxPlaylistBytes)
+		playlistBytes, err = fetchHLSBytes(ctx, client, subURL, referer, origin, maxPlaylistBytes)
 		if err != nil {
 			return "", fmt.Errorf("获取子播放列表失败: %w", err)
 		}
@@ -392,16 +464,16 @@ func downloadSupJavHLS(ctx context.Context, client *http.Client, playlistURL, re
 		return "", err
 	}
 
-	workDir := GetTaskResumeDir(outDir, "supjav", playlistURL)
+	workDir := GetTaskResumeDir(outDir, "m3u8", playlistURL)
 	if err := os.MkdirAll(workDir, 0755); err != nil {
 		return "", err
 	}
 
 	segmentFiles, err := downloadSegments(ctx, segmentURLs, workDir, 16, progressCb, func(ctx context.Context, rawURL, destPath string) error {
-		return downloadSegmentWithRetry(ctx, client, rawURL, destPath, referer)
+		return downloadSegmentWithHeaders(ctx, client, rawURL, destPath, referer, origin)
 	})
 	if err != nil {
-		return "", fmt.Errorf("下载 SupJav 切片失败: %w", err)
+		return "", fmt.Errorf("下载 HLS 切片失败: %w", err)
 	}
 
 	if progressCb != nil {
@@ -409,7 +481,7 @@ func downloadSupJavHLS(ctx context.Context, client *http.Client, playlistURL, re
 	}
 	baseName := title
 	if strings.TrimSpace(baseName) == "" {
-		baseName = "SupJav_Video"
+		baseName = "HLS_M3U8_Video"
 	}
 	outputPath, err := mergeSegments(ctx, segmentFiles, outDir, baseName, ffmpegPath)
 	if err != nil {
@@ -417,7 +489,7 @@ func downloadSupJavHLS(ctx context.Context, client *http.Client, playlistURL, re
 	}
 	_ = os.RemoveAll(workDir)
 	if progressCb != nil {
-		progressCb(100, "SupJav 视频下载并合并完成！")
+		progressCb(100, "视频下载并合并完成！")
 	}
 	return outputPath, nil
 }

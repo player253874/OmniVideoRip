@@ -234,3 +234,99 @@ func TestParseDirectM3U8AndAnalyze(t *testing.T) {
 	}
 }
 
+type roundTripFunc func(*http.Request) (*http.Response, error)
+
+func (f roundTripFunc) RoundTrip(req *http.Request) (*http.Response, error) {
+	return f(req)
+}
+
+func TestExtractEmbedLinksFromCurlCmdAndOrigin(t *testing.T) {
+	cmdCurl := "curl ^\"https://surrit.com/11111111-2222-3333-4444-555555555555/720p/video.m3u8^\" ^\r\n" +
+		"  -H ^\"origin: https://missav.ws^\" ^\r\n" +
+		"  -H ^\"referer: https://missav.ws/^\" ^\r\n"
+	links := ExtractEmbedLinksFromText(cmdCurl)
+	if len(links) == 0 {
+		t.Fatalf("expected link extracted from cmd cURL")
+	}
+	clean, ref, origin, _, ok := parseDirectM3U8WithOrigin(links[0])
+	if !ok {
+		t.Fatalf("parseDirectM3U8WithOrigin failed on %q", links[0])
+	}
+	if clean != "https://surrit.com/11111111-2222-3333-4444-555555555555/720p/video.m3u8" {
+		t.Fatalf("unexpected clean url: %q", clean)
+	}
+	if ref != "https://missav.ws/" || origin != "https://missav.ws" {
+		t.Fatalf("expected ref=https://missav.ws/ origin=https://missav.ws, got ref=%q origin=%q", ref, origin)
+	}
+}
+
+func TestBuildDirectM3U8HeaderCandidatesForMissAV(t *testing.T) {
+	cands := buildDirectM3U8HeaderCandidates(
+		"https://surrit.com/11111111-2222-3333-4444-555555555555/720p/video.m3u8",
+		"https://missav.live/en/fc2-ppv-4989361",
+		"",
+	)
+	if len(cands) < 4 {
+		t.Fatalf("expected multiple candidates, got %v", cands)
+	}
+	// First candidate should be browser-style origin-only Referer + Origin.
+	if cands[0].Referer != "https://missav.live/" || cands[0].Origin != "https://missav.live" {
+		t.Fatalf("expected first candidate to be origin-only missav.live, got %+v", cands[0])
+	}
+	hasMirrorWS := false
+	hasEmpty := false
+	for _, c := range cands {
+		if c.Referer == "https://missav.ws/" && c.Origin == "https://missav.ws" {
+			hasMirrorWS = true
+		}
+		if c.Referer == "" && c.Origin == "" {
+			hasEmpty = true
+		}
+	}
+	if !hasMirrorWS || !hasEmpty {
+		t.Fatalf("expected missav.ws mirror and empty fallback in %+v", cands)
+	}
+}
+
+func TestFetchHLSBytesSendsCORSAndOriginHeaders(t *testing.T) {
+	var gotOrigin, gotReferer, gotMode, gotDest, gotSite, gotAccept string
+	client := &http.Client{
+		Transport: roundTripFunc(func(req *http.Request) (*http.Response, error) {
+			gotOrigin = req.Header.Get("Origin")
+			gotReferer = req.Header.Get("Referer")
+			gotMode = req.Header.Get("Sec-Fetch-Mode")
+			gotDest = req.Header.Get("Sec-Fetch-Dest")
+			gotSite = req.Header.Get("Sec-Fetch-Site")
+			gotAccept = req.Header.Get("Accept")
+			return &http.Response{
+				StatusCode: http.StatusOK,
+				Status:     "200 OK",
+				Header:     make(http.Header),
+				Body:       io.NopCloser(strings.NewReader("#EXTM3U\n#EXTINF:4.0,\nseg0.ts\n")),
+				Request:    req,
+			}, nil
+		}),
+	}
+
+	data, err := fetchHLSBytes(
+		context.Background(),
+		client,
+		"https://surrit.com/11111111-2222-3333-4444-555555555555/720p/video.m3u8",
+		"https://missav.live/",
+		"https://missav.live",
+		maxPlaylistBytes,
+	)
+	if err != nil {
+		t.Fatalf("fetchHLSBytes failed: %v", err)
+	}
+	if !strings.Contains(string(data), "#EXTM3U") {
+		t.Fatalf("unexpected playlist body: %q", string(data))
+	}
+	if gotOrigin != "https://missav.live" || gotReferer != "https://missav.live/" {
+		t.Fatalf("unexpected Origin/Referer: %q / %q", gotOrigin, gotReferer)
+	}
+	if gotMode != "cors" || gotDest != "empty" || gotSite != "cross-site" || gotAccept != "*/*" {
+		t.Fatalf("unexpected CORS headers: mode=%q dest=%q site=%q accept=%q", gotMode, gotDest, gotSite, gotAccept)
+	}
+}
+

@@ -10,29 +10,56 @@ import (
 )
 
 // Direct HLS links may carry download hints in the URL fragment, which is never sent over the network:
-//   https://cdn.example.com/master.m3u8#omni_referer=https%3A%2F%2Fplayer.example%2F&omni_title=SupJav_390226
+//   https://cdn.example.com/master.m3u8#omni_referer=https%3A%2F%2Fplayer.example%2F&omni_origin=https%3A%2F%2Fplayer.example&omni_title=SupJav_390226
 const (
 	fragmentRefererKey = "omni_referer"
+	fragmentOriginKey  = "omni_origin"
 	fragmentTitleKey   = "omni_title"
 )
 
+type hlsHeaderPair struct {
+	Referer string
+	Origin  string
+}
+
+func originFromURL(rawURL string) string {
+	u, err := url.Parse(strings.TrimSpace(rawURL))
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+		return ""
+	}
+	return u.Scheme + "://" + u.Host
+}
+
 // parseDirectM3U8 reports whether rawURL points directly at an HLS playlist and extracts fragment hints.
 func parseDirectM3U8(rawURL string) (cleanURL, referer, title string, ok bool) {
+	cleanURL, referer, _, title, ok = parseDirectM3U8WithOrigin(rawURL)
+	return cleanURL, referer, title, ok
+}
+
+func parseDirectM3U8WithOrigin(rawURL string) (cleanURL, referer, origin, title string, ok bool) {
 	u, err := url.Parse(strings.TrimSpace(rawURL))
 	if err != nil {
-		return "", "", "", false
+		return "", "", "", "", false
 	}
 	lowerPath := strings.ToLower(u.Path)
 	lowerQuery := strings.ToLower(u.RawQuery)
 	if !strings.HasSuffix(lowerPath, ".m3u8") && !strings.Contains(lowerPath, ".m3u8/") && !strings.Contains(lowerQuery, ".m3u8") {
-		return "", "", "", false
+		return "", "", "", "", false
 	}
 	if hints, err := url.ParseQuery(u.Fragment); err == nil {
 		referer = strings.TrimSpace(hints.Get(fragmentRefererKey))
+		origin = strings.TrimSpace(hints.Get(fragmentOriginKey))
 		title = strings.TrimSpace(hints.Get(fragmentTitleKey))
 	}
 	if referer != "" && validateHTTPURL(referer) != nil {
 		referer = ""
+	}
+	if origin != "" {
+		if validateHTTPURL(origin) != nil {
+			origin = ""
+		} else {
+			origin = originFromURL(origin)
+		}
 	}
 	u.Fragment = ""
 	u.RawFragment = ""
@@ -45,7 +72,60 @@ func parseDirectM3U8(rawURL string) (cleanURL, referer, title string, ok bool) {
 			title = base
 		}
 	}
-	return u.String(), referer, sanitizeFilename(title), true
+	return u.String(), referer, origin, sanitizeFilename(title), true
+}
+
+func buildDirectM3U8HeaderCandidates(playlistURL, referer, explicitOrigin string) []hlsHeaderPair {
+	var candidates []hlsHeaderPair
+	seen := make(map[hlsHeaderPair]bool)
+	add := func(ref, orig string) {
+		p := hlsHeaderPair{Referer: strings.TrimSpace(ref), Origin: strings.TrimSpace(orig)}
+		if !seen[p] {
+			seen[p] = true
+			candidates = append(candidates, p)
+		}
+	}
+
+	refOrigin := originFromURL(referer)
+	if explicitOrigin != "" {
+		if referer != "" {
+			add(referer, explicitOrigin)
+		}
+		add(explicitOrigin+"/", explicitOrigin)
+	}
+	if refOrigin != "" {
+		// Modern browsers default to strict-origin-when-cross-origin for cross-site XHR/fetch.
+		add(refOrigin+"/", refOrigin)
+		add(referer, refOrigin)
+	} else if referer != "" {
+		add(referer, "")
+	}
+
+	// MissAV mirrors frequently redirect across missav.live / missav.ws / missav.ai / missav123.com.
+	lowerURL := strings.ToLower(playlistURL)
+	lowerRef := strings.ToLower(referer + " " + explicitOrigin)
+	if strings.Contains(lowerURL, "surrit.com") || strings.Contains(lowerRef, "missav") {
+		for _, mirrorOrigin := range []string{
+			"https://missav.ws",
+			"https://missav.ai",
+			"https://missav.live",
+			"https://missav123.com",
+		} {
+			add(mirrorOrigin+"/", mirrorOrigin)
+		}
+	}
+
+	// Allow direct requests with no Referer/Origin (some CDNs reject mismatched referers).
+	add("", "")
+
+	if plOrigin := originFromURL(playlistURL); plOrigin != "" {
+		add(plOrigin+"/", plOrigin)
+	}
+	if referer == "" && explicitOrigin == "" {
+		add("https://supjav.com/", "https://supjav.com")
+	}
+
+	return candidates
 }
 
 func analyzeDirectM3U8(pageURL, title string) VideoMetaData {
@@ -63,29 +143,46 @@ func analyzeDirectM3U8(pageURL, title string) VideoMetaData {
 	}
 }
 
-func (r *ExtractorRouter) downloadDirectM3U8(ctx context.Context, playlistURL, referer, title, outDir, ffPath, formatID string, progressCb ProgressCallback) (string, error) {
+func (r *ExtractorRouter) downloadDirectM3U8(ctx context.Context, playlistURL, referer, explicitOrigin, title, outDir, ffPath, formatID string, progressCb ProgressCallback) (string, error) {
 	client := newSafeHTTPClient(30 * time.Second)
-	tryReferer := referer
-	if tryReferer == "" {
-		tryReferer = "https://supjav.com/"
-	}
-	out, err := downloadSupJavHLS(ctx, client, playlistURL, tryReferer, outDir, title, ffPath, formatID, progressCb)
-	if err == nil || ctx.Err() != nil {
-		return out, err
-	}
-	// Retry once with origin of playlist URL if referer was defaulted and failed
-	if referer == "" {
-		if u, parseErr := url.Parse(playlistURL); parseErr == nil && u.Scheme != "" && u.Host != "" {
-			originRef := u.Scheme + "://" + u.Host + "/"
-			if out2, err2 := downloadSupJavHLS(ctx, client, playlistURL, originRef, outDir, title, ffPath, formatID, progressCb); err2 == nil || ctx.Err() != nil {
-				return out2, err2
-			}
+	candidates := buildDirectM3U8HeaderCandidates(playlistURL, referer, explicitOrigin)
+
+	var bestPair hlsHeaderPair
+	var probeErr error
+	var probed bool
+	for _, cand := range candidates {
+		if ctx.Err() != nil {
+			return "", ctx.Err()
+		}
+		data, err := fetchHLSBytes(ctx, client, playlistURL, cand.Referer, cand.Origin, maxPlaylistBytes)
+		if err == nil && strings.Contains(string(data), "#EXTM3U") {
+			bestPair = cand
+			probed = true
+			break
+		}
+		if probeErr == nil {
+			probeErr = err
 		}
 	}
-	// Native downloader cannot handle every playlist (e.g. AES-128 encrypted segments); let yt-dlp try.
+
+	if probed {
+		out, err := downloadHLSStreamWithHeaders(ctx, client, playlistURL, bestPair.Referer, bestPair.Origin, outDir, title, ffmpegPathOrEmpty(ffPath), formatID, progressCb)
+		if err == nil || ctx.Err() != nil {
+			return out, err
+		}
+		probeErr = err
+	} else if len(candidates) > 0 {
+		bestPair = candidates[0]
+	}
+
+	// Native downloader cannot handle every playlist (e.g. AES-128 encrypted segments or TLS-fingerprinted CDNs); let yt-dlp try with impersonation and matching headers.
 	ytPath, _ := sidecars.ResolveYTDLPPath(r.ytdlpPath)
 	if ytPath == "" {
-		return "", err
+		return "", probeErr
 	}
-	return r.runYTDLPWithReferer(ctx, ytPath, ffPath, playlistURL, outDir, formatID, "", tryReferer, progressCb)
+	return r.runYTDLPWithHeaders(ctx, ytPath, ffPath, playlistURL, outDir, formatID, "", bestPair.Referer, bestPair.Origin, progressCb)
+}
+
+func ffmpegPathOrEmpty(ffPath string) string {
+	return strings.TrimSpace(ffPath)
 }

@@ -640,6 +640,10 @@ func mergeSegments(ctx context.Context, segmentFiles []string, outDir, baseName,
 }
 
 func downloadSegmentWithRetry(ctx context.Context, client *http.Client, urlStr, destPath, referer string) error {
+	return downloadSegmentWithHeaders(ctx, client, urlStr, destPath, referer, originFromURL(referer))
+}
+
+func downloadSegmentWithHeaders(ctx context.Context, client *http.Client, urlStr, destPath, referer, origin string) error {
 	if err := validateHTTPURL(urlStr); err != nil {
 		return err
 	}
@@ -654,7 +658,7 @@ func downloadSegmentWithRetry(ctx context.Context, client *http.Client, urlStr, 
 		if err != nil {
 			return err
 		}
-		req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+		req.Header.Set("User-Agent", browserUserAgent)
 		req.Header.Set("Accept", "*/*")
 		req.Header.Set("Accept-Language", "en-US,en;q=0.9,zh-CN;q=0.8")
 		req.Header.Set("Sec-Ch-Ua", `"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"`)
@@ -662,9 +666,22 @@ func downloadSegmentWithRetry(ctx context.Context, client *http.Client, urlStr, 
 		req.Header.Set("Sec-Ch-Ua-Platform", `"Windows"`)
 		req.Header.Set("Sec-Fetch-Dest", "empty")
 		req.Header.Set("Sec-Fetch-Mode", "cors")
-		req.Header.Set("Sec-Fetch-Site", "cross-site")
-		if referer != "" {
-			req.Header.Set("Referer", referer)
+		reqOrigin := strings.TrimSpace(origin)
+		if reqOrigin == "" {
+			reqOrigin = originFromURL(referer)
+		}
+		if reqOrigin != "" {
+			req.Header.Set("Origin", reqOrigin)
+			if reqOrigin == originFromURL(urlStr) {
+				req.Header.Set("Sec-Fetch-Site", "same-origin")
+			} else {
+				req.Header.Set("Sec-Fetch-Site", "cross-site")
+			}
+		} else {
+			req.Header.Set("Sec-Fetch-Site", "none")
+		}
+		if strings.TrimSpace(referer) != "" {
+			req.Header.Set("Referer", strings.TrimSpace(referer))
 		}
 		resp, err := client.Do(req)
 		if err == nil {
