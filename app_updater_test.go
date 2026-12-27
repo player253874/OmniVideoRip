@@ -1,10 +1,14 @@
 package main
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"io"
+	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -82,5 +86,77 @@ func TestAutoCheckUpdateConfigPersistence(t *testing.T) {
 	reloaded.LoadConfig()
 	if reloaded.GetAutoCheckUpdate() {
 		t.Fatalf("expected reloaded AutoCheckUpdate to be false")
+	}
+}
+
+type updaterRoundTripFunc func(*http.Request) (*http.Response, error)
+
+func (f updaterRoundTripFunc) RoundTrip(req *http.Request) (*http.Response, error) {
+	return f(req)
+}
+
+func TestFetchLatestAppReleaseUsesWebRedirectWithoutAPIRateLimit(t *testing.T) {
+	sum := sha256.Sum256([]byte("MZfake-exe-v1.8.6"))
+	wantHash := hex.EncodeToString(sum[:])
+
+	apiCalled := false
+	client := &http.Client{
+		Transport: updaterRoundTripFunc(func(req *http.Request) (*http.Response, error) {
+			if req.URL.Host == "api.github.com" {
+				apiCalled = true
+				return &http.Response{
+					StatusCode: http.StatusForbidden,
+					Status:     "403 rate limit exceeded",
+					Header:     make(http.Header),
+					Body:       io.NopCloser(strings.NewReader(`{"message":"API rate limit exceeded"}`)),
+					Request:    req,
+				}, nil
+			}
+			if req.Method == http.MethodHead && req.URL.String() == "https://github.com/player253874/OmniVideoRip/releases/latest" {
+				h := make(http.Header)
+				h.Set("Location", "https://github.com/player253874/OmniVideoRip/releases/tag/v1.8.6")
+				return &http.Response{
+					StatusCode: http.StatusFound,
+					Status:     "302 Found",
+					Header:     h,
+					Body:       io.NopCloser(strings.NewReader("")),
+					Request:    req,
+				}, nil
+			}
+			if req.Method == http.MethodGet && req.URL.String() == "https://github.com/player253874/OmniVideoRip/releases/download/v1.8.6/SHA256SUMS.txt" {
+				body := wantHash + "  OmniVideoRip.exe\n"
+				return &http.Response{
+					StatusCode: http.StatusOK,
+					Status:     "200 OK",
+					Header:     make(http.Header),
+					Body:       io.NopCloser(strings.NewReader(body)),
+					Request:    req,
+				}, nil
+			}
+			return &http.Response{
+				StatusCode: http.StatusNotFound,
+				Status:     "404 Not Found",
+				Header:     make(http.Header),
+				Body:       io.NopCloser(strings.NewReader("")),
+				Request:    req,
+			}, nil
+		}),
+	}
+
+	info, err := fetchLatestAppRelease(context.Background(), client, "1.8.5")
+	if err != nil {
+		t.Fatalf("fetchLatestAppRelease failed: %v", err)
+	}
+	if apiCalled {
+		t.Fatalf("expected web redirect path to succeed without touching api.github.com")
+	}
+	if !info.HasUpdate || info.LatestVersion != "1.8.6" {
+		t.Fatalf("unexpected update info: %+v", info)
+	}
+	if info.ExpectedSHA256 != wantHash {
+		t.Fatalf("expected sha256 %q, got %q", wantHash, info.ExpectedSHA256)
+	}
+	if info.DownloadURL != "https://github.com/player253874/OmniVideoRip/releases/download/v1.8.6/OmniVideoRip.exe" {
+		t.Fatalf("unexpected download url: %q", info.DownloadURL)
 	}
 }

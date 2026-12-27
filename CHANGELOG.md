@@ -4,6 +4,13 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v1.8.6 (2026-12-28)
+
+### Fixed
+- **In-App Updater GitHub API HTTP 403 Rate-Limit Fix (`app_updater.go`, `app_updater_test.go`)**: Switched release version discovery to resolve the official `https://github.com/player253874/OmniVideoRip/releases/latest` HTTP 302 redirect and official `SHA256SUMS.txt` first (falling back to `api.github.com` only if needed), completely avoiding shared proxy IP 60 req/hr unauthenticated API 403 rate limits and 60s REST API cache lag while keeping strict SHA-256 verification.
+
+---
+
 ## v1.8.5 (2026-12-28)
 
 ### Fixed

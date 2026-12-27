@@ -136,6 +136,8 @@ func fetchChecksumFileDigest(ctx context.Context, client *http.Client, checksumU
 			continue
 		}
 		req.Header.Set("User-Agent", "OmniVideoRip-Updater/"+appVersion)
+		req.Header.Set("Cache-Control", "no-cache, no-store, max-age=0")
+		req.Header.Set("Pragma", "no-cache")
 		resp, err := client.Do(req)
 		if err != nil {
 			lastErr = err
@@ -155,7 +157,102 @@ func fetchChecksumFileDigest(ctx context.Context, client *http.Client, checksumU
 	return "", lastErr
 }
 
+func parseReleaseTagFromRedirectLocation(location string) (string, error) {
+	u, err := url.Parse(strings.TrimSpace(location))
+	if err != nil || u.Scheme != "https" || u.Host != "github.com" || u.User != nil {
+		return "", fmt.Errorf("untrusted release redirect location")
+	}
+	prefix := "/" + appReleaseRepo + "/releases/tag/"
+	if !strings.HasPrefix(u.Path, prefix) {
+		return "", fmt.Errorf("unexpected release redirect path: %s", u.Path)
+	}
+	tag := strings.TrimSpace(strings.TrimPrefix(u.Path, prefix))
+	if tag == "" || strings.ContainsAny(tag, "/\\?#") || strings.Contains(tag, "..") {
+		return "", fmt.Errorf("invalid release tag in redirect: %q", tag)
+	}
+	return tag, nil
+}
+
+// fetchLatestAppReleaseViaWebRedirect resolves the latest official tag via github.com/releases/latest
+// HTTP 302 redirect and fetches official SHA256SUMS.txt, avoiding api.github.com 60 req/hr IP rate limits.
+func fetchLatestAppReleaseViaWebRedirect(ctx context.Context, client *http.Client, currentVersion string) (AppUpdateInfo, error) {
+	noRedirect := *client
+	noRedirect.CheckRedirect = func(req *http.Request, via []*http.Request) error {
+		return http.ErrUseLastResponse
+	}
+
+	latestWebURL := "https://github.com/" + appReleaseRepo + "/releases/latest"
+	req, err := http.NewRequestWithContext(ctx, http.MethodHead, latestWebURL, nil)
+	if err != nil {
+		return AppUpdateInfo{}, err
+	}
+	req.Header.Set("User-Agent", "OmniVideoRip-Updater/"+currentVersion)
+	req.Header.Set("Cache-Control", "no-cache, no-store, max-age=0")
+	req.Header.Set("Pragma", "no-cache")
+
+	resp, err := noRedirect.Do(req)
+	if err != nil {
+		return AppUpdateInfo{}, err
+	}
+	resp.Body.Close()
+
+	if resp.StatusCode != http.StatusFound && resp.StatusCode != http.StatusMovedPermanently && resp.StatusCode != http.StatusTemporaryRedirect && resp.StatusCode != http.StatusPermanentRedirect {
+		return AppUpdateInfo{}, fmt.Errorf("GitHub release redirect returned HTTP %d", resp.StatusCode)
+	}
+
+	tag, err := parseReleaseTagFromRedirectLocation(resp.Header.Get("Location"))
+	if err != nil {
+		return AppUpdateInfo{}, err
+	}
+	latestVer := normalizeVersionTag(tag)
+	if latestVer == "" {
+		return AppUpdateInfo{}, fmt.Errorf("empty release version tag")
+	}
+
+	releaseURL := "https://github.com/" + appReleaseRepo + "/releases/tag/" + tag
+	exeURL := "https://github.com/" + appReleaseRepo + "/releases/download/" + tag + "/" + appReleaseAssetName
+	checksumURL := "https://github.com/" + appReleaseRepo + "/releases/download/" + tag + "/" + appChecksumAsset
+	if !isAllowedAppReleaseAssetURL(exeURL) || !isAllowedAppReleaseAssetURL(checksumURL) {
+		return AppUpdateInfo{}, fmt.Errorf("invalid derived release asset URL")
+	}
+
+	hasUpdate := compareSemver(latestVer, currentVersion) > 0
+	var exeDigest string
+	if hasUpdate {
+		hash, hashErr := fetchChecksumFileDigest(ctx, client, checksumURL, appReleaseAssetName)
+		if hashErr != nil {
+			return AppUpdateInfo{}, fmt.Errorf("fetch official SHA256SUMS.txt failed: %w", hashErr)
+		}
+		exeDigest = hash
+	}
+
+	return AppUpdateInfo{
+		CurrentVersion: normalizeVersionTag(currentVersion),
+		LatestVersion:  latestVer,
+		HasUpdate:      hasUpdate,
+		ReleaseURL:     releaseURL,
+		DownloadURL:    exeURL,
+		AssetSize:      0,
+		ExpectedSHA256: exeDigest,
+	}, nil
+}
+
 func fetchLatestAppRelease(ctx context.Context, client *http.Client, currentVersion string) (AppUpdateInfo, error) {
+	// Prefer official web redirect + SHA256SUMS.txt first: zero api.github.com rate-limit consumption
+	// and no 60s REST API edge cache lag.
+	if info, err := fetchLatestAppReleaseViaWebRedirect(ctx, client, currentVersion); err == nil {
+		return info, nil
+	} else {
+		// Fall back to GitHub REST API if web redirect or SHA256SUMS.txt failed.
+		if apiInfo, apiErr := fetchLatestAppReleaseViaAPI(ctx, client, currentVersion); apiErr == nil {
+			return apiInfo, nil
+		} else {
+			return AppUpdateInfo{}, fmt.Errorf("检查更新失败 (%v; API: %v)", err, apiErr)
+		}
+	}
+}
+
+func fetchLatestAppReleaseViaAPI(ctx context.Context, client *http.Client, currentVersion string) (AppUpdateInfo, error) {
 	guarded := *client
 	guarded.CheckRedirect = func(req *http.Request, via []*http.Request) error {
 		if len(via) >= 5 || req.URL.Scheme != "https" || req.URL.Host != "api.github.com" {
