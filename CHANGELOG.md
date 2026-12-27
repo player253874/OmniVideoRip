@@ -4,6 +4,13 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v1.8.9 (2026-12-28)
+
+### Fixed
+- **RouVideo (`rou.video`) TanStack Router & PNG `roUd` HLS Extractor Update (`internal/extractors/rouvideo.go`, `internal/extractors/rouvideo_live_test.go`)**: Adapted metadata & `ev` stream extraction to `rou.video`'s new TanStack Router (`$_TSR.router`) + Schema.org `VideoObject` JSON-LD format (preserving legacy `__NEXT_DATA__` compatibility), and added PNG `roUd` ancillary-chunk zlib unwrapping for both HLS manifests (`index.png`) and segments.
+
+---
+
 ## v1.8.8 (2026-12-28)
 
 ### Fixed
