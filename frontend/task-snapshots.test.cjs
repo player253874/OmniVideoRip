@@ -215,4 +215,10 @@ test('frontend-backend contract audit: HTML IDs, 4-locale i18n keys, and Go Wail
  const goMethods = new Set([...goApp.matchAll(/func\s+\(a\s+\*App\)\s+([A-Z][A-Za-z0-9_]*)\s*\(/g)].map(m => m[1]));
  const jsApiCalls = [...new Set([...js.matchAll(/(?:App|api|appApi)\??\.([A-Z][A-Za-z0-9_]*)/g)].map(m => m[1]))];
  assert.deepEqual(jsApiCalls.filter(m => !goMethods.has(m)), []);
+
+ const css = fs.readFileSync(path.join(__dirname, 'src/styles.css'), 'utf8');
+ const buttonClasses = new Set([...html.matchAll(/\b(button-[a-z0-9-]+)\b/g)].map(m => m[1]));
+ for (const cls of buttonClasses) {
+  assert.ok(css.includes('.' + cls), `missing CSS definition for .${cls}`);
+ }
 });

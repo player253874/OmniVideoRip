@@ -4,6 +4,13 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v1.8.8 (2026-12-28)
+
+### Fixed
+- **Unified Modal Footer & Button Design (`frontend/src/styles.css`, `frontend/task-snapshots.test.cjs`)**: Added missing `.button-primary` and `.button-cookie-help` CSS definitions, set consistent default `.button` padding/sizing, aligned modal footer action buttons (`启动独立小窗口打开` / `我知道了，返回主界面`) with the rest of the modal design system (including right-aligned single-action footers), and added an automated CSS button-class check to the frontend contract test suite.
+
+---
+
 ## v1.8.7 (2026-12-28)
 
 ### Fixed
