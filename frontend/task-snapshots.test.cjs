@@ -59,3 +59,61 @@ test('actual clear failure retains queue and displays an error',async()=>{
  assert.equal(app.alerts.length,1);
  assert.equal(app.button.disabled,false);
 });
+
+test('Cloudflare F12 modal adapts to MissAV without ReferenceError and decorates stream hints',()=>{
+ const makeEl = (hidden=false) => {
+  const classes = new Set(hidden ? ['hidden'] : []);
+  return {
+   value: '',
+   textContent: '',
+   classList: {
+    add: (...c) => c.forEach(x => classes.add(x)),
+    remove: (...c) => c.forEach(x => classes.delete(x)),
+    contains: c => classes.has(c),
+   },
+   addEventListener: () => {},
+  };
+ };
+ const els = {
+  'supjav-tutorial-modal': makeEl(true),
+  'supjav-modal-title': makeEl(),
+  'supjav-modal-subtitle': makeEl(),
+  'supjav-modal-banner': makeEl(),
+  'supjav-direct-stream-input': makeEl(),
+  'supjav-clipboard-status': makeEl(true),
+ };
+ const ctx = vm.createContext({
+  URL,
+  encodeURIComponent,
+  window: {},
+  navigator: { language: 'zh-CN' },
+  document: {
+   documentElement: { lang: 'zh-CN' },
+   getElementById: id => els[id] || null,
+   addEventListener: () => {},
+   querySelectorAll: () => [],
+   querySelector: () => null,
+  },
+  localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+  setInterval: () => 1,
+  clearInterval: () => {},
+  console: { warn: () => {} },
+ });
+ ctx.window = ctx;
+ vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, 'src/i18n.js'), 'utf8'), ctx);
+ vm.runInContext(source, ctx);
+ vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, 'src/app.js'), 'utf8'), ctx);
+
+ vm.runInContext('openSupJavTutorialModal("https://missav.live/en/fc2-ppv-4989361")', ctx);
+ assert.equal(els['supjav-tutorial-modal'].classList.contains('hidden'), false);
+ assert.match(els['supjav-modal-title'].textContent, /MissAV/);
+ assert.doesNotMatch(els['supjav-modal-title'].textContent, /SupJav/);
+ assert.match(els['supjav-modal-banner'].textContent, /MissAV/);
+
+ const decorated = vm.runInContext('decorateSupJavStreamUrl("https://cdn.example.com/master.m3u8")', ctx);
+ assert.match(decorated, /omni_referer=https%3A%2F%2Fmissav\.live%2Fen%2Ffc2-ppv-4989361/);
+ assert.match(decorated, /omni_title=MissAV_fc2-ppv-4989361/);
+
+ vm.runInContext('openSupJavTutorialModal("https://supjav.com/12345.html")', ctx);
+ assert.match(els['supjav-modal-title'].textContent, /SupJav/);
+});

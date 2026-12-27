@@ -984,7 +984,7 @@ function getCloudflareModalSiteName(url) {
   if (!url) return "SupJav";
   const key = detectPlatformKey(url);
   if (key === "supjav") return "SupJav";
-  if (PLATFORM_META[key]?.name) return PLATFORM_META[key].name;
+  if (PLATFORM_MAP[key]?.name) return PLATFORM_MAP[key].name;
   try {
     const host = new URL(url).hostname.replace(/^www\./i, "");
     return host || "Video Site";

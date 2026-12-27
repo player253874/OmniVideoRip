@@ -4,6 +4,13 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v1.8.2 (2026-12-28)
+
+### Fixed
+- **Cloudflare F12 Modal ReferenceError Hotfix (`frontend/src/app.js`)**: Fixed a typo (`PLATFORM_META` -> `PLATFORM_MAP`) in `getCloudflareModalSiteName` introduced in `v1.8.1` that prevented the anti-bot F12 modal from opening for MissAV and other non-SupJav sites, and added a frontend regression test covering MissAV/SupJav modal adaptation and stream hint decoration (`frontend/task-snapshots.test.cjs`).
+
+---
+
 ## v1.8.1 (2026-12-28)
 
 ### Fixed
