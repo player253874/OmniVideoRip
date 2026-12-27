@@ -589,6 +589,10 @@ func mergeSegments(ctx context.Context, segmentFiles []string, outDir, baseName,
 	combinedPath := combined.Name()
 	defer os.Remove(combinedPath)
 	for i, segmentPath := range segmentFiles {
+		if err := ctx.Err(); err != nil {
+			combined.Close()
+			return "", err
+		}
 		segment, err := os.Open(segmentPath)
 		if err != nil {
 			combined.Close()

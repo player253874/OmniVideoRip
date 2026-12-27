@@ -4,6 +4,13 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v1.8.4 (2026-12-28)
+
+### Fixed
+- **Pause & Resume Stuck in Queue (`internal/extractors/router_sys.go`, `internal/extractors/router.go`, `internal/extractors/hls.go`, `internal/executor/executor.go`)**: Configured Windows subprocess cancellation to terminate the entire child process tree (`taskkill /F /T /PID` with `WaitDelay` and stdout/stderr pipe-close safety net) so PyInstaller `yt-dlp.exe` / `ffmpeg.exe` child processes no longer hold pipes open after clicking Pause and block `Executor` from restarting resumed tasks.
+
+---
+
 ## v1.8.3 (2026-12-28)
 
 ### Fixed

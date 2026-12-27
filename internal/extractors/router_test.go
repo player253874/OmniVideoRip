@@ -1,11 +1,16 @@
 package extractors
 
 import (
+	"bufio"
+	"context"
 	"errors"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestFormatYTDLPError(t *testing.T) {
@@ -116,5 +121,43 @@ func TestYouTubeAnalyzeClientsAndFallback(t *testing.T) {
 	}
 	if !shouldRetryYouTubeFallback(errors.New("HTTP Error 403: Forbidden")) {
 		t.Fatalf("expected retry fallback on HTTP 403")
+	}
+}
+
+func TestHideCmdWindowKillsChildProcessTreeOnCancel(t *testing.T) {
+	if runtime.GOOS != "windows" {
+		t.Skip("Windows-specific process tree cancellation test")
+	}
+
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	// cmd.exe spawns ping.exe as a child inheriting stdout; terminating only cmd.exe
+	// would leave ping.exe holding stdout open for ~30s.
+	cmd := exec.CommandContext(ctx, "cmd", "/C", "echo ready && ping -n 30 127.0.0.1")
+	hideCmdWindow(cmd)
+
+	stdout, err := cmd.StdoutPipe()
+	if err != nil {
+		t.Fatalf("StdoutPipe failed: %v", err)
+	}
+	if err := cmd.Start(); err != nil {
+		t.Fatalf("Start failed: %v", err)
+	}
+
+	scanner := bufio.NewScanner(stdout)
+	if !scanner.Scan() || !strings.Contains(scanner.Text(), "ready") {
+		t.Fatalf("expected ready line from child process, got %q (err=%v)", scanner.Text(), scanner.Err())
+	}
+
+	startedCancel := time.Now()
+	cancel()
+
+	for scanner.Scan() {
+	}
+	_ = cmd.Wait()
+
+	if elapsed := time.Since(startedCancel); elapsed > 5*time.Second {
+		t.Fatalf("child process tree did not terminate promptly after cancel: took %v", elapsed)
 	}
 }

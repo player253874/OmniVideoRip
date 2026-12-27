@@ -249,7 +249,7 @@ func (e *Executor) PauseTask(taskID string) error {
 		e.mu.Unlock()
 		return fmt.Errorf("task not found")
 	}
-	if task.Status == tasks.StatusQueued || task.Status == tasks.StatusRunning {
+	if task.Status == tasks.StatusQueued || task.Status == tasks.StatusRunning || task.Status == "downloading" || task.Status == "merging" {
 		e.emitUpdate(taskID, func(item *tasks.Task) {
 			item.Status = tasks.StatusPaused
 			item.Message = "下载已暂停 (支持随时继续)"

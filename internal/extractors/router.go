@@ -13,6 +13,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
 	"videodownloader/internal/sidecars"
 )
 
@@ -479,6 +480,29 @@ func (r *ExtractorRouter) runYTDLPWithReferer(ctx context.Context, ytPath, ffPat
 		return "", fmt.Errorf("启动全网解析引擎失败: %w", err)
 	}
 
+	// Safety net: if context is canceled and an orphan child still holds stdout/stderr open
+	// after taskkill, close our pipe readers after a short grace period so worker teardown never hangs.
+	readDone := make(chan struct{})
+	defer close(readDone)
+	go func() {
+		select {
+		case <-readDone:
+			return
+		case <-ctx.Done():
+			timer := time.NewTimer(2 * time.Second)
+			defer timer.Stop()
+			select {
+			case <-readDone:
+				return
+			case <-timer.C:
+				_ = stdout.Close()
+				if stderr != nil {
+					_ = stderr.Close()
+				}
+			}
+		}
+	}()
+
 	var outputPath string
 	stderrDone := make(chan []string, 1)
 	go func() {
@@ -539,6 +563,9 @@ func (r *ExtractorRouter) runYTDLPWithReferer(ctx context.Context, ytPath, ffPat
 		// Remove empty temp cache folder if nothing was actually written (e.g., failed before download started)
 		if entries, readErr := os.ReadDir(cacheDir); readErr == nil && len(entries) == 0 {
 			_ = os.Remove(cacheDir)
+		}
+		if ctx.Err() != nil {
+			return outputPath, ctx.Err()
 		}
 		rawErr := strings.Join(errLines, "\n")
 		formatted := formatYTDLPError(rawErr, waitErr)
