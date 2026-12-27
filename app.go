@@ -23,7 +23,7 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
-const appVersion = "1.8.2"
+const appVersion = "1.8.3"
 
 type AppConfig struct {
 	DownloadDir     string `json:"downloadDir"`
@@ -57,6 +57,7 @@ type App struct {
 	ffmpegPath      string
 	cookieCfg       CookieConfig
 	autoCheckUpdate bool
+	updatedExePath  string
 
 	verMu      sync.RWMutex
 	cachedInfo *VersionInfo

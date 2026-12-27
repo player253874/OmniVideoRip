@@ -170,6 +170,8 @@ func fetchLatestAppRelease(ctx context.Context, client *http.Client, currentVers
 	}
 	req.Header.Set("User-Agent", "OmniVideoRip-Updater/"+currentVersion)
 	req.Header.Set("Accept", "application/vnd.github+json")
+	req.Header.Set("Cache-Control", "no-cache, no-store, max-age=0")
+	req.Header.Set("Pragma", "no-cache")
 
 	resp, err := guarded.Do(req)
 	if err != nil {
@@ -505,6 +507,9 @@ func (a *App) UpdateAppSelf() (string, error) {
 		_ = os.Remove(stagedPath)
 		return "", emitError(err)
 	}
+	a.cfgMu.Lock()
+	a.updatedExePath = exePath
+	a.cfgMu.Unlock()
 
 	runtime.EventsEmit(a.ctx, "app:update:done", map[string]interface{}{
 		"updated": true,
@@ -516,12 +521,19 @@ func (a *App) UpdateAppSelf() (string, error) {
 
 // RestartApp launches the updated executable and exits the current process.
 func (a *App) RestartApp() error {
-	exePath, err := os.Executable()
-	if err != nil {
-		return err
-	}
-	if resolved, evalErr := filepath.EvalSymlinks(exePath); evalErr == nil && resolved != "" {
-		exePath = resolved
+	a.cfgMu.RLock()
+	exePath := a.updatedExePath
+	a.cfgMu.RUnlock()
+
+	if exePath == "" {
+		var err error
+		exePath, err = os.Executable()
+		if err != nil {
+			return err
+		}
+		if resolved, evalErr := filepath.EvalSymlinks(exePath); evalErr == nil && resolved != "" {
+			exePath = resolved
+		}
 	}
 
 	cmd := exec.Command(exePath)
@@ -540,13 +552,44 @@ func (a *App) RestartApp() error {
 }
 
 func (a *App) autoCheckAppUpdateOnStartup() {
-	time.Sleep(3 * time.Second)
-	if a.ctx == nil || !a.GetAutoCheckUpdate() {
+	const checkInterval = 30 * time.Minute
+	lastNotifiedVer := ""
+
+	runOnce := func() {
+		if a.ctx == nil || !a.GetAutoCheckUpdate() {
+			return
+		}
+		info, err := a.CheckAppUpdate()
+		if err != nil || !info.HasUpdate {
+			return
+		}
+		if info.LatestVersion == lastNotifiedVer {
+			return
+		}
+		lastNotifiedVer = info.LatestVersion
+		runtime.EventsEmit(a.ctx, "app:update:available", info)
+	}
+
+	if a.ctx == nil {
 		return
 	}
-	info, err := a.CheckAppUpdate()
-	if err != nil || !info.HasUpdate {
+	initialTimer := time.NewTimer(3 * time.Second)
+	select {
+	case <-a.ctx.Done():
+		initialTimer.Stop()
 		return
+	case <-initialTimer.C:
+		runOnce()
 	}
-	runtime.EventsEmit(a.ctx, "app:update:available", info)
+
+	ticker := time.NewTicker(checkInterval)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-a.ctx.Done():
+			return
+		case <-ticker.C:
+			runOnce()
+		}
+	}
 }

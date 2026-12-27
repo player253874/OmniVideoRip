@@ -4,6 +4,13 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v1.8.3 (2026-12-28)
+
+### Fixed
+- **In-App Update Cache Busting & Periodic Background Recheck (`app_updater.go`, `frontend/src/app.js`)**: Added `Cache-Control: no-cache, no-store, max-age=0` and `Pragma: no-cache` headers to GitHub Release checks so manual checks do not hit stale 60s CDN/proxy cache right after a release; upgraded background auto-check to re-poll every 30 minutes while the app stays open; preserved the pre-swap executable path for `RestartApp()`; and cleared overlapping progress-card hide timers on repeated clicks.
+
+---
+
 ## v1.8.2 (2026-12-28)
 
 ### Fixed

@@ -298,6 +298,7 @@ async function initWailsApp() {
     window.runtime.EventsOn("app:update:progress", (data) => {
       if (!data) return;
       if (elements.updateProgressCard) {
+        clearUpdateCardHideTimer();
         elements.updateProgressCard.classList.remove("hidden");
       }
       if (elements.updateTitle) elements.updateTitle.textContent = t("update.app.title");
@@ -330,9 +331,7 @@ async function initWailsApp() {
           elements.updateMsg.textContent = (data && data.message) || t("update.app.latest", { ver: (data && data.version) || "" });
         }
         resetAppUpdateButtons();
-        setTimeout(() => {
-          elements.updateProgressCard?.classList.add("hidden");
-        }, 3000);
+        scheduleHideUpdateProgressCard(3000);
       }
     });
 
@@ -428,6 +427,22 @@ function syncOutputDirUI() {
 }
 
 let _pendingAppUpdateInfo = null;
+let _updateCardHideTimer = null;
+
+function clearUpdateCardHideTimer() {
+  if (_updateCardHideTimer) {
+    clearTimeout(_updateCardHideTimer);
+    _updateCardHideTimer = null;
+  }
+}
+
+function scheduleHideUpdateProgressCard(delayMs = 3000) {
+  clearUpdateCardHideTimer();
+  _updateCardHideTimer = setTimeout(() => {
+    _updateCardHideTimer = null;
+    elements.updateProgressCard?.classList.add("hidden");
+  }, delayMs);
+}
 
 function showAppUpdateAvailable(info) {
   _pendingAppUpdateInfo = info;
@@ -474,6 +489,7 @@ async function triggerAppSelfUpdate() {
     elements.btnAppUpdateNow.disabled = true;
   }
   if (elements.updateProgressCard) {
+    clearUpdateCardHideTimer();
     elements.updateProgressCard.classList.remove("hidden");
     elements.updateTitle.textContent = t("update.app.title");
     elements.updatePct.textContent = "5%";
@@ -502,6 +518,7 @@ async function handleManualAppUpdateClick() {
     elements.btnUpdateApp.textContent = t("update.checking.btn");
   }
   if (elements.updateProgressCard) {
+    clearUpdateCardHideTimer();
     elements.updateProgressCard.classList.remove("hidden");
     elements.updateTitle.textContent = t("update.app.checking");
     elements.updatePct.textContent = "20%";
@@ -521,9 +538,7 @@ async function handleManualAppUpdateClick() {
           elements.updateMsg.textContent = t("update.app.latest", { ver: (info && info.currentVersion) || "" });
         }
         resetAppUpdateButtons(false);
-        setTimeout(() => {
-          elements.updateProgressCard?.classList.add("hidden");
-        }, 3000);
+        scheduleHideUpdateProgressCard(3000);
       }
     }
   } catch (err) {
