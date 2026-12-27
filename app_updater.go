@@ -182,7 +182,7 @@ func fetchLatestAppReleaseViaWebRedirect(ctx context.Context, client *http.Clien
 	}
 
 	latestWebURL := "https://github.com/" + appReleaseRepo + "/releases/latest"
-	req, err := http.NewRequestWithContext(ctx, http.MethodHead, latestWebURL, nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, latestWebURL, nil)
 	if err != nil {
 		return AppUpdateInfo{}, err
 	}
@@ -194,6 +194,7 @@ func fetchLatestAppReleaseViaWebRedirect(ctx context.Context, client *http.Clien
 	if err != nil {
 		return AppUpdateInfo{}, err
 	}
+	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4096))
 	resp.Body.Close()
 
 	if resp.StatusCode != http.StatusFound && resp.StatusCode != http.StatusMovedPermanently && resp.StatusCode != http.StatusTemporaryRedirect && resp.StatusCode != http.StatusPermanentRedirect {

@@ -10,6 +10,7 @@ import (
 	"regexp"
 	"strings"
 	"time"
+	"videodownloader/internal/sidecars"
 )
 
 var (
@@ -172,7 +173,11 @@ func downloadRouReference(ctx context.Context, router *ExtractorRouter, refURL, 
 	if err != nil {
 		return "", fmt.Errorf("原始来源 HLS 地址无效: %w", err)
 	}
-	return router.runYTDLPWithReferer(ctx, router.ytdlpPath, ffmpegPath, streamURL, outDir, formatID, "", finalRefURL, progressCb)
+	ytPath, _ := sidecars.ResolveYTDLPPath(router.ytdlpPath)
+	if ytPath == "" {
+		return "", fmt.Errorf("未找到 yt-dlp 解析组件")
+	}
+	return router.runYTDLPWithReferer(ctx, ytPath, ffmpegPath, streamURL, outDir, formatID, "", finalRefURL, progressCb)
 }
 
 // DownloadRouVideo downloads and merges the RouVideo HLS stream.

@@ -436,6 +436,7 @@ func downloadSupJavHLS(ctx context.Context, client *http.Client, playlistURL, re
 }
 
 func downloadHLSStreamWithHeaders(ctx context.Context, client *http.Client, playlistURL, referer, origin, outDir, title, ffmpegPath, formatID string, progressCb ProgressCallback) (string, error) {
+	masterPlaylistURL := playlistURL
 	if progressCb != nil {
 		progressCb(20, "正在获取 HLS 播放列表...")
 	}
@@ -464,7 +465,10 @@ func downloadHLSStreamWithHeaders(ctx context.Context, client *http.Client, play
 		return "", err
 	}
 
-	workDir := GetTaskResumeDir(outDir, "m3u8", playlistURL)
+	workDir := GetTaskResumeDir(outDir, "m3u8", masterPlaylistURL)
+	if taskCache, ok := ctx.Value(taskCacheKey{}).(string); ok && strings.TrimSpace(taskCache) != "" {
+		workDir = taskCache
+	}
 	if err := os.MkdirAll(workDir, 0755); err != nil {
 		return "", err
 	}

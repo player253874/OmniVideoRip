@@ -4,6 +4,16 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v1.8.7 (2026-12-28)
+
+### Fixed
+- **Direct `.m3u8` `yt-dlp` Fallback Filename Collision & Header Retry (`internal/extractors/direct_m3u8.go`, `internal/extractors/router.go`)**: Preserved `omni_title` (and path-hashed fallback titles for generic `video.m3u8` paths) when falling back to `yt-dlp` so multiple `.m3u8` tasks never collide on `video [video].mp4`, and retried distinct `Origin` candidates on HTTP 403.
+- **cURL Stream Title Injection & Analyze Re-Entrancy Guard (`frontend/src/app.js`)**: Appended `omni_title` even when `Copy as cURL` already populated `omni_referer`/`omni_origin`, removed duplicate click+submit bindings on the Analyze button, and guarded `analyzeSingleVideo()` against concurrent re-entry.
+- **Direct `.m3u8` Resume Cache Cleanup Alignment (`internal/extractors/hls.go`, `internal/extractors/supjav.go`)**: Unified HLS task resume directories with `CleanupTaskResumeCache` so deleting `.m3u8` or mirror tasks removes all temporary segment folders cleanly.
+- **Sidecar Updaters (`yt-dlp` / `ffmpeg`) Proxy & API 403 Fallback (`internal/sidecars/`, `app_updater.go`)**: Enabled Windows registry proxy detection for component updates, added official GitHub 302 + `SHA2-256SUMS` / `checksums.sha256` fallback when `api.github.com` returns 403/429, switched app redirect probing from `HEAD` to `GET` (`ErrUseLastResponse`) for proxy compatibility, and added permanent frontend-backend contract tests (`frontend/task-snapshots.test.cjs`).
+
+---
+
 ## v1.8.6 (2026-12-28)
 
 ### Fixed

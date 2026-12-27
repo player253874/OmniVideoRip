@@ -19,10 +19,10 @@ import (
 
 const maxUpdateBytes int64 = 512 << 20
 
-type componentSpec struct{ Repo, Asset, Executable string }
+type componentSpec struct{ Repo, Asset, Executable, ChecksumAsset string }
 
-var ytDlpSpec = componentSpec{"yt-dlp/yt-dlp", "yt-dlp.exe", "yt-dlp.exe"}
-var ffmpegSpec = componentSpec{"FFmpeg-Builds/FFmpeg-Builds", "ffmpeg-master-latest-win64-gpl.zip", "ffmpeg.exe"}
+var ytDlpSpec = componentSpec{"yt-dlp/yt-dlp", "yt-dlp.exe", "yt-dlp.exe", "SHA2-256SUMS"}
+var ffmpegSpec = componentSpec{"FFmpeg-Builds/FFmpeg-Builds", "ffmpeg-master-latest-win64-gpl.zip", "ffmpeg.exe", "checksums.sha256"}
 var componentUpdateMu sync.Mutex
 
 func isAllowedAssetPath(path, repo string) bool {
@@ -59,13 +59,19 @@ func latestVerifiedAsset(ctx context.Context, client *http.Client, spec componen
 	if err != nil {
 		return verifiedAsset{}, err
 	}
-	req.Header.Set("User-Agent", "OmniVideoRip-Updater/1.4.1")
+	req.Header.Set("User-Agent", "OmniVideoRip-Updater/1.8.7")
 	req.Header.Set("Accept", "application/vnd.github+json")
+	req.Header.Set("Cache-Control", "no-cache")
 	resp, err := guarded.Do(req)
 	if err != nil {
 		return verifiedAsset{}, err
 	}
 	defer resp.Body.Close()
+	if resp.StatusCode == http.StatusForbidden || resp.StatusCode == http.StatusTooManyRequests {
+		if fallbackAsset, fbErr := latestVerifiedAssetViaWebRedirect(ctx, client, spec); fbErr == nil {
+			return fallbackAsset, nil
+		}
+	}
 	if resp.StatusCode != http.StatusOK {
 		return verifiedAsset{}, fmt.Errorf("official metadata HTTP %d", resp.StatusCode)
 	}
@@ -107,6 +113,89 @@ func latestVerifiedAsset(ctx context.Context, client *http.Client, spec componen
 		return verifiedAsset{release.Tag, asset.URL, strings.ToLower(hash), asset.Size}, nil
 	}
 	return verifiedAsset{}, fmt.Errorf("official release has no %s", spec.Asset)
+}
+
+func latestVerifiedAssetViaWebRedirect(ctx context.Context, client *http.Client, spec componentSpec) (verifiedAsset, error) {
+	if spec.ChecksumAsset == "" {
+		return verifiedAsset{}, fmt.Errorf("no checksum asset configured for %s", spec.Repo)
+	}
+	noRedirect := *client
+	noRedirect.CheckRedirect = func(req *http.Request, via []*http.Request) error {
+		return http.ErrUseLastResponse
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://github.com/"+spec.Repo+"/releases/latest", nil)
+	if err != nil {
+		return verifiedAsset{}, err
+	}
+	req.Header.Set("User-Agent", "OmniVideoRip-Updater/1.8.7")
+	req.Header.Set("Cache-Control", "no-cache")
+	resp, err := noRedirect.Do(req)
+	if err != nil {
+		return verifiedAsset{}, err
+	}
+	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4096))
+	resp.Body.Close()
+	if resp.StatusCode != http.StatusFound && resp.StatusCode != http.StatusMovedPermanently && resp.StatusCode != http.StatusTemporaryRedirect && resp.StatusCode != http.StatusPermanentRedirect {
+		return verifiedAsset{}, fmt.Errorf("redirect status %d", resp.StatusCode)
+	}
+	loc, err := url.Parse(strings.TrimSpace(resp.Header.Get("Location")))
+	if err != nil || loc.Scheme != "https" || loc.Host != "github.com" || loc.User != nil {
+		return verifiedAsset{}, fmt.Errorf("untrusted redirect location")
+	}
+	prefix := "/" + spec.Repo + "/releases/tag/"
+	if !strings.HasPrefix(loc.Path, prefix) {
+		return verifiedAsset{}, fmt.Errorf("unexpected redirect path")
+	}
+	tag := strings.TrimSpace(strings.TrimPrefix(loc.Path, prefix))
+	if tag == "" || strings.ContainsAny(tag, "/\\?#") || strings.Contains(tag, "..") {
+		return verifiedAsset{}, fmt.Errorf("invalid release tag")
+	}
+
+	checksumURL := "https://github.com/" + spec.Repo + "/releases/download/" + tag + "/" + spec.ChecksumAsset
+	assetURL := "https://github.com/" + spec.Repo + "/releases/download/" + tag + "/" + spec.Asset
+	if u, parseErr := url.Parse(assetURL); parseErr != nil || !isAllowedAssetPath(u.Path, spec.Repo) {
+		return verifiedAsset{}, fmt.Errorf("unexpected derived asset path")
+	}
+
+	var digest string
+	for _, src := range []string{checksumURL, "https://ghproxy.net/" + checksumURL} {
+		cReq, reqErr := http.NewRequestWithContext(ctx, http.MethodGet, src, nil)
+		if reqErr != nil {
+			continue
+		}
+		cReq.Header.Set("User-Agent", "OmniVideoRip-Updater/1.8.7")
+		cReq.Header.Set("Cache-Control", "no-cache")
+		cResp, doErr := client.Do(cReq)
+		if doErr != nil {
+			continue
+		}
+		sumBytes, readErr := io.ReadAll(io.LimitReader(cResp.Body, 512<<10))
+		cResp.Body.Close()
+		if cResp.StatusCode != http.StatusOK || readErr != nil {
+			continue
+		}
+		for _, line := range strings.Split(strings.ReplaceAll(string(sumBytes), "\r\n", "\n"), "\n") {
+			fields := strings.Fields(strings.TrimSpace(line))
+			if len(fields) < 2 {
+				continue
+			}
+			candHash := strings.ToLower(strings.TrimSpace(fields[0]))
+			candName := strings.TrimPrefix(strings.TrimSpace(fields[len(fields)-1]), "*")
+			if strings.EqualFold(filepath.Base(candName), spec.Asset) && len(candHash) == sha256.Size*2 {
+				if _, decErr := hex.DecodeString(candHash); decErr == nil {
+					digest = candHash
+					break
+				}
+			}
+		}
+		if digest != "" {
+			break
+		}
+	}
+	if digest == "" {
+		return verifiedAsset{}, fmt.Errorf("official SHA-256 not found in %s", spec.ChecksumAsset)
+	}
+	return verifiedAsset{Tag: tag, URL: assetURL, Digest: digest, Size: 0}, nil
 }
 
 func executableDigest(path string) (string, error) {
@@ -201,11 +290,15 @@ func saveVerifiedResponse(resp *http.Response, asset verifiedAsset, dir string, 
 	if progress != nil {
 		progress(15, "正在下载并校验组件...")
 	}
-	n, err := io.Copy(io.MultiWriter(f, h), io.LimitReader(resp.Body, asset.Size+1))
+	limit := asset.Size + 1
+	if asset.Size <= 0 {
+		limit = maxUpdateBytes + 1
+	}
+	n, err := io.Copy(io.MultiWriter(f, h), io.LimitReader(resp.Body, limit))
 	if err != nil {
 		return "", err
 	}
-	if n != asset.Size || hex.EncodeToString(h.Sum(nil)) != asset.Digest {
+	if n <= 0 || n > maxUpdateBytes || (asset.Size > 0 && n != asset.Size) || hex.EncodeToString(h.Sum(nil)) != asset.Digest {
 		return "", fmt.Errorf("asset SHA-256/size verification failed")
 	}
 	if err = f.Sync(); err != nil {

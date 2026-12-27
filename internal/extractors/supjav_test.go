@@ -4,6 +4,8 @@ import (
 	"context"
 	"io"
 	"net/http"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -327,6 +329,38 @@ func TestFetchHLSBytesSendsCORSAndOriginHeaders(t *testing.T) {
 	}
 	if gotMode != "cors" || gotDest != "empty" || gotSite != "cross-site" || gotAccept != "*/*" {
 		t.Fatalf("unexpected CORS headers: mode=%q dest=%q site=%q accept=%q", gotMode, gotDest, gotSite, gotAccept)
+	}
+}
+
+func TestDirectM3U8ResumeCacheCleanupAlignmentAndUniqueFallbackTitle(t *testing.T) {
+	_, _, title1, ok1 := parseDirectM3U8("https://surrit.com/aaaa-1111/720p/video.m3u8")
+	_, _, title2, ok2 := parseDirectM3U8("https://surrit.com/bbbb-2222/720p/video.m3u8")
+	if !ok1 || !ok2 || title1 == "" || title2 == "" || title1 == title2 {
+		t.Fatalf("expected distinct fallback titles for generic video.m3u8 paths, got %q vs %q", title1, title2)
+	}
+
+	outDir := t.TempDir()
+	rawTaskURL := "https://surrit.com/aaaa-1111/720p/video.m3u8#omni_referer=https%3A%2F%2Fmissav.ws%2F&omni_title=MissAV_fc2-ppv-4989361"
+	cleanURL, _, _, ok := parseDirectM3U8(rawTaskURL)
+	if !ok {
+		t.Fatal("parseDirectM3U8 failed")
+	}
+
+	// Downloader creates resume cache under ("m3u8", cleanURL), while tasks.Store records ("surrit.com", rawTaskURL).
+	workDir := GetTaskResumeDir(outDir, "m3u8", cleanURL)
+	if err := os.MkdirAll(workDir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	dummySeg := filepath.Join(workDir, "seg_00000.ts")
+	if err := os.WriteFile(dummySeg, []byte("partial"), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := CleanupTaskResumeCache(outDir, "surrit.com", rawTaskURL); err != nil {
+		t.Fatalf("CleanupTaskResumeCache failed: %v", err)
+	}
+	if _, err := os.Stat(workDir); !os.IsNotExist(err) {
+		t.Fatalf("expected direct m3u8 resume cache %q to be removed when task is deleted, stat err=%v", workDir, err)
 	}
 }
 

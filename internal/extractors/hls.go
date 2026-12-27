@@ -393,6 +393,22 @@ func CleanupTaskResumeCache(outDir, platform, rawURL string) error {
 		GetTaskResumeDir(outDir, platform, rawURL),
 		legacyResumeDir(outDir, platform, rawURL),
 	}
+	addCandidate := func(dir string) {
+		for _, existing := range candidates {
+			if existing == dir {
+				return
+			}
+		}
+		candidates = append(candidates, dir)
+	}
+	if detected := detectPlatform(rawURL); detected != "" && detected != platform {
+		addCandidate(GetTaskResumeDir(outDir, detected, rawURL))
+		addCandidate(legacyResumeDir(outDir, detected, rawURL))
+	}
+	if cleanURL, _, _, ok := parseDirectM3U8(rawURL); ok {
+		addCandidate(GetTaskResumeDir(outDir, "m3u8", cleanURL))
+		addCandidate(legacyResumeDir(outDir, "m3u8", cleanURL))
+	}
 	for _, dir := range candidates {
 		info, err := os.Lstat(dir)
 		if os.IsNotExist(err) {

@@ -112,7 +112,7 @@ func TestFetchLatestAppReleaseUsesWebRedirectWithoutAPIRateLimit(t *testing.T) {
 					Request:    req,
 				}, nil
 			}
-			if req.Method == http.MethodHead && req.URL.String() == "https://github.com/player253874/OmniVideoRip/releases/latest" {
+			if (req.Method == http.MethodGet || req.Method == http.MethodHead) && req.URL.String() == "https://github.com/player253874/OmniVideoRip/releases/latest" {
 				h := make(http.Header)
 				h.Set("Location", "https://github.com/player253874/OmniVideoRip/releases/tag/v1.8.6")
 				return &http.Response{

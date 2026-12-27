@@ -240,6 +240,20 @@ func shouldRetryYouTubeFallback(err error) bool {
 	if strings.HasPrefix(msg, "COOKIE_DB_LOCKED:") || strings.Contains(msg, "网络 / DNS 连接失败") {
 		return false
 	}
+	lower := strings.ToLower(msg)
+	for _, nonRetriable := range []string{
+		"private video",
+		"has been removed",
+		"been terminated",
+		"members-only",
+		"join this channel",
+		"not a valid url",
+		"copyright claim",
+	} {
+		if strings.Contains(lower, nonRetriable) {
+			return false
+		}
+	}
 	return true
 }
 
@@ -395,10 +409,10 @@ func (r *ExtractorRouter) runYTDLP(ctx context.Context, ytPath, ffPath, pageURL,
 }
 
 func (r *ExtractorRouter) runYTDLPWithReferer(ctx context.Context, ytPath, ffPath, pageURL, outDir, formatID, clientOverride, referer string, progressCb ProgressCallback) (string, error) {
-	return r.runYTDLPWithHeaders(ctx, ytPath, ffPath, pageURL, outDir, formatID, clientOverride, referer, originFromURL(referer), progressCb)
+	return r.runYTDLPWithHeaders(ctx, ytPath, ffPath, pageURL, outDir, formatID, clientOverride, referer, originFromURL(referer), "", progressCb)
 }
 
-func (r *ExtractorRouter) runYTDLPWithHeaders(ctx context.Context, ytPath, ffPath, pageURL, outDir, formatID, clientOverride, referer, origin string, progressCb ProgressCallback) (string, error) {
+func (r *ExtractorRouter) runYTDLPWithHeaders(ctx context.Context, ytPath, ffPath, pageURL, outDir, formatID, clientOverride, referer, origin, customTitle string, progressCb ProgressCallback) (string, error) {
 	formatArg := "bv*+ba[ext=m4a]/bv*+ba/best"
 	if clientOverride == "android" {
 		formatArg = "b/best"
@@ -442,10 +456,15 @@ func (r *ExtractorRouter) runYTDLPWithHeaders(ctx context.Context, ytPath, ffPat
 		args = append(args, "--extractor-args", "generic:impersonate")
 	}
 
+	outTemplate := "%(title)s [%(id)s].%(ext)s"
+	if cleanCustom := sanitizeFilename(strings.TrimSpace(customTitle)); cleanCustom != "" {
+		outTemplate = cleanCustom + ".%(ext)s"
+	}
+
 	args = append(args,
 		"-f", formatArg,
 		"-P", outDir,
-		"-o", "%(title)s [%(id)s].%(ext)s",
+		"-o", outTemplate,
 		"--print", "after_move:__OMNIVIDEORIP_PATH__:%(filepath)s",
 	)
 

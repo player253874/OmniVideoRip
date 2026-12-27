@@ -24,31 +24,30 @@ var staticGitHubIPs = map[string][]string{
 func newSafeHTTPClient(timeout time.Duration) *http.Client {
 	return &http.Client{
 		Transport: &http.Transport{
-			Proxy:             http.ProxyFromEnvironment,
+			Proxy:             systemProxyForRequest,
 			ForceAttemptHTTP2: false,
 			DialContext: func(ctx context.Context, network, address string) (net.Conn, error) {
-				host, port, err := net.SplitHostPort(address)
-				if err != nil {
+				d := &net.Dialer{Timeout: 6 * time.Second}
+				conn, err := d.DialContext(ctx, network, address)
+				if err == nil {
+					return conn, nil
+				}
+				host, port, splitErr := net.SplitHostPort(address)
+				if splitErr != nil {
 					return nil, err
 				}
 				if ips, ok := staticGitHubIPs[strings.ToLower(host)]; ok {
-					var lastErr error
 					for _, ip := range ips {
 						dialCtx, dialCancel := context.WithTimeout(ctx, 3*time.Second)
-						d := &net.Dialer{Timeout: 3 * time.Second}
-						conn, err := d.DialContext(dialCtx, network, net.JoinHostPort(ip, port))
+						fallbackDialer := &net.Dialer{Timeout: 3 * time.Second}
+						c, dialErr := fallbackDialer.DialContext(dialCtx, network, net.JoinHostPort(ip, port))
 						dialCancel()
-						if err == nil {
-							return conn, nil
+						if dialErr == nil {
+							return c, nil
 						}
-						lastErr = err
-					}
-					if lastErr != nil {
-						// fallback to system dial if static fails
 					}
 				}
-				d := &net.Dialer{Timeout: 5 * time.Second}
-				return d.DialContext(ctx, network, address)
+				return nil, err
 			},
 		},
 		Timeout: timeout,

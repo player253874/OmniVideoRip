@@ -114,6 +114,105 @@ test('Cloudflare F12 modal adapts to MissAV without ReferenceError and decorates
  assert.match(decorated, /omni_referer=https%3A%2F%2Fmissav\.live%2Fen%2Ffc2-ppv-4989361/);
  assert.match(decorated, /omni_title=MissAV_fc2-ppv-4989361/);
 
+ // cURL-extracted link already carries accurate omni_referer/omni_origin from redirected mirror;
+ // decorateSupJavStreamUrl must preserve it while still appending omni_title.
+ const curlLink = 'https://surrit.com/u/720p/video.m3u8#omni_referer=https%3A%2F%2Fmissav.ws%2F&omni_origin=https%3A%2F%2Fmissav.ws';
+ const decoratedCurl = vm.runInContext(`decorateSupJavStreamUrl(${JSON.stringify(curlLink)})`, ctx);
+ assert.match(decoratedCurl, /omni_referer=https%3A%2F%2Fmissav\.ws%2F/);
+ assert.match(decoratedCurl, /omni_origin=https%3A%2F%2Fmissav\.ws/);
+ assert.match(decoratedCurl, /omni_title=MissAV_fc2-ppv-4989361/);
+
  vm.runInContext('openSupJavTutorialModal("https://supjav.com/12345.html")', ctx);
  assert.match(els['supjav-modal-title'].textContent, /SupJav/);
+});
+
+test('analyzeSingleVideo guards against re-entrancy and restores localized button label', async () => {
+ let analyzeCalls = 0;
+ let finishAnalyze;
+ const urlEl = { value: 'https://www.youtube.com/watch?v=test123', addEventListener: () => {} };
+ const btnEl = { disabled: false, textContent: '解析画质', addEventListener: () => {} };
+ const resCardEl = { classList: { add: () => {}, remove: () => {} } };
+ const stubEl = () => ({ textContent: '', src: '', innerHTML: '', classList: { add: () => {}, remove: () => {} }, addEventListener: () => {} });
+ const els = {
+  'url-input': urlEl,
+  'analyze-submit-btn': btnEl,
+  'resolution-selector-card': resCardEl,
+  'res-video-title': stubEl(),
+  'res-video-thumb': stubEl(),
+  'res-video-meta': stubEl(),
+  'res-chips-container': stubEl(),
+ };
+ const ctx = vm.createContext({
+  URL,
+  window: {},
+  navigator: { language: 'zh-CN' },
+  document: {
+   documentElement: { lang: 'zh-CN' },
+   getElementById: id => els[id] || null,
+   addEventListener: () => {},
+   querySelectorAll: () => [],
+   querySelector: () => null,
+  },
+  localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+  setInterval: () => 1,
+  clearInterval: () => {},
+  console: { warn: () => {} },
+ });
+ ctx.window = ctx;
+ ctx.go = {
+  main: {
+   App: {
+    AnalyzeVideo: () => {
+     analyzeCalls++;
+     return new Promise(r => { finishAnalyze = r; });
+    },
+   },
+  },
+ };
+ vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, 'src/i18n.js'), 'utf8'), ctx);
+ vm.runInContext(source, ctx);
+ vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, 'src/app.js'), 'utf8'), ctx);
+
+ const p1 = vm.runInContext('analyzeSingleVideo()', ctx);
+ const p2 = vm.runInContext('analyzeSingleVideo()', ctx);
+ assert.equal(analyzeCalls, 1);
+ assert.equal(btnEl.disabled, true);
+ finishAnalyze({ title: 'Demo', duration: '01:00', platform: 'youtube', formats: [{ formatId: 'best', resolution: 'Best', ext: 'mp4' }] });
+ await Promise.all([p1, p2]);
+ assert.equal(btnEl.disabled, false);
+ assert.equal(btnEl.textContent, '解析画质');
+});
+
+test('frontend-backend contract audit: HTML IDs, 4-locale i18n keys, and Go Wails bindings all match', async () => {
+ const path = require('node:path');
+ const repoRoot = path.resolve(__dirname, '..');
+ const html = fs.readFileSync(path.join(__dirname, 'src/index.html'), 'utf8');
+ const js = fs.readFileSync(path.join(__dirname, 'src/app.js'), 'utf8');
+ const i18nSrc = fs.readFileSync(path.join(__dirname, 'src/i18n.js'), 'utf8');
+ const goApp = fs.readFileSync(path.join(repoRoot, 'app.go'), 'utf8') + '\n' +
+  fs.readFileSync(path.join(repoRoot, 'app_updater.go'), 'utf8');
+
+ const htmlIds = new Set([...html.matchAll(/id=["']([^"']+)["']/g)].map(m => m[1]));
+ const jsIds = [...js.matchAll(/getElementById\(["']([^"']+)["']\)/g)].map(m => m[1]);
+ assert.deepEqual(jsIds.filter(id => !htmlIds.has(id)), []);
+
+ const ctx = vm.createContext({
+  window: {},
+  navigator: { language: 'zh-CN' },
+  document: { documentElement: {}, querySelectorAll: () => [], getElementById: () => null },
+  localStorage: { getItem: () => null, setItem: () => {} },
+ });
+ ctx.window = ctx;
+ vm.runInContext(i18nSrc, ctx);
+ const tKeys = [...js.matchAll(/\bt\(["']([^"']+)["']/g)].map(m => m[1]);
+ const htmlI18n = [...html.matchAll(/data-i18n(?:-placeholder|-title)?=["']([^"']+)["']/g)].map(m => m[1]);
+ const allKeys = [...new Set([...tKeys, ...htmlI18n])];
+ for (const lang of ['zh-CN', 'en', 'ja', 'zh-TW']) {
+  await ctx.i18n.setLanguage(lang);
+  assert.deepEqual(allKeys.filter(k => ctx.i18n.t(k) === k), [], `missing i18n keys in ${lang}`);
+ }
+
+ const goMethods = new Set([...goApp.matchAll(/func\s+\(a\s+\*App\)\s+([A-Z][A-Za-z0-9_]*)\s*\(/g)].map(m => m[1]));
+ const jsApiCalls = [...new Set([...js.matchAll(/(?:App|api|appApi)\??\.([A-Z][A-Za-z0-9_]*)/g)].map(m => m[1]))];
+ assert.deepEqual(jsApiCalls.filter(m => !goMethods.has(m)), []);
 });

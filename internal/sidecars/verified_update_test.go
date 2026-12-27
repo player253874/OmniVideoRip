@@ -191,6 +191,46 @@ func TestFFmpegArchiveAndInstalledDigest(t *testing.T) {
 	}
 }
 
+func TestRateLimitedAPIFallsBackToOfficialWebRedirectAndChecksum(t *testing.T) {
+	payload := []byte("MZ verified yt-dlp binary")
+	wantDigest := digestOf(payload)
+
+	client := &http.Client{Transport: updateRoundTrip(func(r *http.Request) (*http.Response, error) {
+		switch {
+		case r.URL.Host == "api.github.com":
+			resp := updateResponse([]byte(`{"message":"API rate limit exceeded"}`))
+			resp.StatusCode = http.StatusForbidden
+			return resp, nil
+		case r.URL.String() == "https://github.com/yt-dlp/yt-dlp/releases/latest":
+			resp := updateResponse(nil)
+			resp.StatusCode = http.StatusFound
+			resp.Header.Set("Location", "https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12")
+			return resp, nil
+		case r.URL.String() == "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/SHA2-256SUMS":
+			return updateResponse([]byte(wantDigest + "  yt-dlp.exe\n")), nil
+		default:
+			resp := updateResponse(nil)
+			resp.StatusCode = http.StatusNotFound
+			return resp, nil
+		}
+	})}
+
+	asset, err := latestVerifiedAsset(context.Background(), client, ytDlpSpec)
+	if err != nil {
+		t.Fatalf("expected web redirect fallback to succeed on API 403, got err=%v", err)
+	}
+	if asset.Tag != "2026.12.12" || asset.Digest != wantDigest {
+		t.Fatalf("unexpected fallback asset: %+v", asset)
+	}
+
+	dir := t.TempDir()
+	saved, err := saveVerifiedResponse(updateResponse(payload), asset, dir, nil)
+	if err != nil {
+		t.Fatalf("saveVerifiedResponse with Size=0 failed: %v", err)
+	}
+	defer os.Remove(saved)
+}
+
 func TestLiveCheckFFmpeg(t *testing.T) {
 	if testing.Short() {
 		t.Skip("skipping live network test in short mode")

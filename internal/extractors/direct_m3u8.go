@@ -2,6 +2,8 @@ package extractors
 
 import (
 	"context"
+	"crypto/sha256"
+	"fmt"
 	"net/url"
 	"path"
 	"strings"
@@ -67,7 +69,8 @@ func parseDirectM3U8WithOrigin(rawURL string) (cleanURL, referer, origin, title 
 		base := strings.TrimSuffix(path.Base(u.Path), path.Ext(u.Path))
 		lowerBase := strings.ToLower(base)
 		if base == "" || lowerBase == "master" || lowerBase == "index" || lowerBase == "playlist" || lowerBase == "video" || lowerBase == "manifest" {
-			title = "HLS_M3U8_Video"
+			sum := sha256.Sum256([]byte(u.Host + u.Path))
+			title = fmt.Sprintf("HLS_Video_%x", sum[:4])
 		} else {
 			title = base
 		}
@@ -175,12 +178,49 @@ func (r *ExtractorRouter) downloadDirectM3U8(ctx context.Context, playlistURL, r
 		bestPair = candidates[0]
 	}
 
-	// Native downloader cannot handle every playlist (e.g. AES-128 encrypted segments or TLS-fingerprinted CDNs); let yt-dlp try with impersonation and matching headers.
+	// Native downloader cannot handle every playlist (e.g. AES-128 encrypted segments or TLS-fingerprinted CDNs);
+	// let yt-dlp try with impersonation, custom output title, and header candidates.
 	ytPath, _ := sidecars.ResolveYTDLPPath(r.ytdlpPath)
 	if ytPath == "" {
 		return "", probeErr
 	}
-	return r.runYTDLPWithHeaders(ctx, ytPath, ffPath, playlistURL, outDir, formatID, "", bestPair.Referer, bestPair.Origin, progressCb)
+
+	var ytCandidates []hlsHeaderPair
+	if probed {
+		ytCandidates = []hlsHeaderPair{bestPair}
+	} else {
+		seenOrigin := make(map[string]bool)
+		for _, c := range candidates {
+			key := fmt.Sprintf("%s|%t", c.Origin, c.Referer == "")
+			if !seenOrigin[key] {
+				seenOrigin[key] = true
+				ytCandidates = append(ytCandidates, c)
+				if len(ytCandidates) >= 3 {
+					break
+				}
+			}
+		}
+		if len(ytCandidates) == 0 {
+			ytCandidates = []hlsHeaderPair{{}}
+		}
+	}
+
+	var lastYTErr error
+	for idx, pair := range ytCandidates {
+		if ctx.Err() != nil {
+			return "", ctx.Err()
+		}
+		out, err := r.runYTDLPWithHeaders(ctx, ytPath, ffPath, playlistURL, outDir, formatID, "", pair.Referer, pair.Origin, title, progressCb)
+		if err == nil {
+			return out, nil
+		}
+		lastYTErr = err
+		// Only retry next header candidate if this failed due to HTTP 403 Forbidden.
+		if idx+1 >= len(ytCandidates) || !strings.Contains(err.Error(), "403") {
+			break
+		}
+	}
+	return "", lastYTErr
 }
 
 func ffmpegPathOrEmpty(ffPath string) string {
