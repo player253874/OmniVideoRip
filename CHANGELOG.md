@@ -4,6 +4,14 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v1.8.1 (2026-12-28)
+
+### Fixed
+- **Cross-Site Anti-Bot / Cloudflare F12 Modal Adaptation (`frontend/src/app.js`, `frontend/src/index.html`, `frontend/src/i18n.js`)**: Stopped mislabeling MissAV and other Cloudflare-protected sites as "SupJav" when opening the F12 `.m3u8` / cURL extraction guide; dynamically displays the detected platform/domain name across all 4 locales (`zh-CN`, `en`, `ja`, `zh-TW`), prioritizes YouTube bot-check modal routing, and injects `omni_referer` and `omni_title` hints for non-SupJav sites as well.
+- **YouTube Cookie-Less Analysis Fallback (`internal/extractors/router.go`)**: Aligned `Analyze()` with the download pipeline so cookie-less YouTube metadata requests automatically try `web_embedded` → `android` → default client before surfacing a bot-check prompt, and broadened cookie-less YouTube download fallback beyond HTTP 403.
+
+---
+
 ## v1.8.0 (2026-12-18)
 
 ### Added

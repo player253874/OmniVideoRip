@@ -140,9 +140,12 @@ const elements = {
   platformsCategoryChips: document.getElementById("platforms-category-chips"),
   modalPlatformsList: document.getElementById("modal-platforms-list"),
 
-  // SupJav Tutorial & Verification Modal
+  // Anti-Bot / Cloudflare & SupJav Tutorial Modal
   supjavGuideBtn: document.getElementById("supjav-guide-btn"),
   supjavTutorialModal: document.getElementById("supjav-tutorial-modal"),
+  supjavModalTitle: document.getElementById("supjav-modal-title"),
+  supjavModalSubtitle: document.getElementById("supjav-modal-subtitle"),
+  supjavModalBanner: document.getElementById("supjav-modal-banner"),
   btnCloseSupjavModal: document.getElementById("btn-close-supjav-modal"),
   btnSupjavOpenWindow: document.getElementById("btn-supjav-open-window"),
   btnSupjavReadClipboard: document.getElementById("btn-supjav-read-clipboard"),
@@ -564,6 +567,9 @@ function bindEvents() {
       if (elements.platformsModal && !elements.platformsModal.classList.contains("hidden")) {
         renderPlatformsModalList(elements.platformsSearchInput?.value || "", currentPlatformCategory);
       }
+      if (elements.supjavTutorialModal && !elements.supjavTutorialModal.classList.contains("hidden")) {
+        updateCloudflareModalCopy(currentSupJavUrl);
+      }
     }
   });
 
@@ -974,8 +980,37 @@ function renderPlatformsModalList(query = "", category = "all") {
 
 let currentSupJavUrl = "";
 
+function getCloudflareModalSiteName(url) {
+  if (!url) return "SupJav";
+  const key = detectPlatformKey(url);
+  if (key === "supjav") return "SupJav";
+  if (PLATFORM_META[key]?.name) return PLATFORM_META[key].name;
+  try {
+    const host = new URL(url).hostname.replace(/^www\./i, "");
+    return host || "Video Site";
+  } catch (_) {
+    return "Video Site";
+  }
+}
+
+function updateCloudflareModalCopy(url = "") {
+  const key = url ? detectPlatformKey(url) : "supjav";
+  const isSupJav = !url || key === "supjav";
+  if (isSupJav) {
+    if (elements.supjavModalTitle) elements.supjavModalTitle.textContent = t("supjav.modal.title");
+    if (elements.supjavModalSubtitle) elements.supjavModalSubtitle.textContent = t("supjav.modal.subtitle");
+    if (elements.supjavModalBanner) elements.supjavModalBanner.textContent = t("supjav.modal.banner");
+    return;
+  }
+  const site = getCloudflareModalSiteName(url);
+  if (elements.supjavModalTitle) elements.supjavModalTitle.textContent = t("cf.modal.title", { site });
+  if (elements.supjavModalSubtitle) elements.supjavModalSubtitle.textContent = t("cf.modal.subtitle", { site });
+  if (elements.supjavModalBanner) elements.supjavModalBanner.textContent = t("cf.modal.banner", { site });
+}
+
 function openSupJavTutorialModal(url = "") {
   currentSupJavUrl = url || elements.urlInput?.value?.trim() || "";
+  updateCloudflareModalCopy(currentSupJavUrl);
   if (elements.supjavDirectStreamInput) {
     elements.supjavDirectStreamInput.value = "";
   }
@@ -994,11 +1029,24 @@ function decorateSupJavStreamUrl(streamUrl) {
   if (!streamUrl || !streamUrl.toLowerCase().includes(".m3u8")) return streamUrl;
   if (streamUrl.includes("omni_referer=") || streamUrl.includes("omni_title=")) return streamUrl;
   const hints = [];
-  if (currentSupJavUrl && currentSupJavUrl.includes("supjav.com")) {
+  if (currentSupJavUrl && /^https?:\/\//i.test(currentSupJavUrl)) {
     hints.push(`omni_referer=${encodeURIComponent(currentSupJavUrl)}`);
-    const m = currentSupJavUrl.match(/\/([a-zA-Z0-9_-]+)\.html/i);
-    if (m && m[1]) {
-      hints.push(`omni_title=${encodeURIComponent("SupJav_" + m[1])}`);
+    if (currentSupJavUrl.includes("supjav.com")) {
+      const m = currentSupJavUrl.match(/\/([a-zA-Z0-9_-]+)\.html/i);
+      if (m && m[1]) {
+        hints.push(`omni_title=${encodeURIComponent("SupJav_" + m[1])}`);
+      }
+    } else {
+      try {
+        const parsed = new URL(currentSupJavUrl);
+        const segs = parsed.pathname.split("/").filter(Boolean);
+        const slug = segs.length > 0 ? segs[segs.length - 1].replace(/\.[a-z0-9]+$/i, "") : "";
+        if (slug && /^[a-zA-Z0-9._-]{2,80}$/.test(slug)) {
+          const sitePrefix = getCloudflareModalSiteName(currentSupJavUrl).replace(/[^a-zA-Z0-9_-]/g, "");
+          const titleVal = sitePrefix ? `${sitePrefix}_${slug}` : slug;
+          hints.push(`omni_title=${encodeURIComponent(titleVal)}`);
+        }
+      } catch (_) {}
     }
   }
   if (hints.length === 0) return streamUrl;
@@ -1239,13 +1287,13 @@ async function analyzeSingleVideo() {
     renderResolutionOptions(metaData);
   } catch (err) {
     const errMsg = String(err?.message || err);
-    if (rawUrl.includes("supjav.com") || errMsg.includes("CLOUDFLARE_CHALLENGE_DETECTED") || errMsg.includes("Cloudflare")) {
-      openSupJavTutorialModal(rawUrl);
-      return;
-    }
     if (errMsg.includes("YOUTUBE_BOT_CHECK") || errMsg.includes("COOKIE_DB_LOCKED")) {
       highlightCookieSettingsBar();
       openYouTubeCookieModal();
+      return;
+    }
+    if (detectPlatformKey(rawUrl) === "supjav" || errMsg.includes("CLOUDFLARE_CHALLENGE_DETECTED") || errMsg.includes("Cloudflare")) {
+      openSupJavTutorialModal(rawUrl);
       return;
     }
     alert(t("alert.analyze.fail", { err: errMsg }));

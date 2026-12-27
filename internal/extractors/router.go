@@ -165,32 +165,30 @@ func (r *ExtractorRouter) Analyze(ctx context.Context, pageURL string) (VideoMet
 		return VideoMetaData{}, fmt.Errorf("全网解析依赖 (yt-dlp) 未就绪")
 	}
 
-	args := []string{
-		"--ignore-config",
-		"--no-playlist",
-		"--dump-single-json",
-		"--encoding", "utf-8",
-	}
-	args = append(args, getJSRuntimeArgs()...)
-	var cleanupCookies func()
-	args, cleanupCookies = appendScopedCookieArgs(args, r.cookieMode, r.cookieBrowser, r.cookieFile)
-	defer cleanupCookies()
-	if u, err := url.Parse(pageURL); err == nil {
-		if proxyURL, _ := GetSystemProxyURL(u); proxyURL != nil {
-			args = append(args, "--proxy", proxyURL.String())
+	clients := youtubeAnalyzeClients(platform, r.cookieMode)
+	var outBytes []byte
+	var lastErr error
+	var botCheckErr error
+	for _, clientOverride := range clients {
+		out, err := r.runYTDLPAnalyze(ctx, ytPath, pageURL, clientOverride)
+		if err == nil {
+			outBytes = out
+			lastErr = nil
+			break
+		}
+		lastErr = err
+		if strings.HasPrefix(err.Error(), "YOUTUBE_BOT_CHECK:") {
+			botCheckErr = err
+		}
+		if ctx.Err() != nil || !shouldRetryYouTubeFallback(err) {
+			break
 		}
 	}
-	args = append(args, "--", pageURL)
-
-	cmd := exec.CommandContext(ctx, ytPath, args...)
-	hideCmdWindow(cmd)
-
-	var stderrBuf bytes.Buffer
-	cmd.Stderr = &stderrBuf
-
-	outBytes, err := cmd.Output()
-	if err != nil {
-		return VideoMetaData{}, fmt.Errorf("%s", formatYTDLPError(stderrBuf.String(), err))
+	if lastErr != nil {
+		if botCheckErr != nil {
+			return VideoMetaData{}, botCheckErr
+		}
+		return VideoMetaData{}, lastErr
 	}
 
 	var rawData map[string]interface{}
@@ -222,6 +220,60 @@ func (r *ExtractorRouter) Analyze(ctx context.Context, pageURL string) (VideoMet
 		URL:       pageURL,
 		Formats:   formats,
 	}, nil
+}
+
+func youtubeAnalyzeClients(platform, cookieMode string) []string {
+	// Without user cookies, prefer web_embedded then android before falling back to the default client
+	// to reduce YouTube bot-check rejections while still supporting videos with embedding disabled.
+	if platform == "youtube" && normalizeCookieMode(cookieMode) == "none" {
+		return []string{"web_embedded", "android", ""}
+	}
+	return []string{""}
+}
+
+func shouldRetryYouTubeFallback(err error) bool {
+	if err == nil {
+		return false
+	}
+	msg := err.Error()
+	if strings.HasPrefix(msg, "COOKIE_DB_LOCKED:") || strings.Contains(msg, "网络 / DNS 连接失败") {
+		return false
+	}
+	return true
+}
+
+func (r *ExtractorRouter) runYTDLPAnalyze(ctx context.Context, ytPath, pageURL, clientOverride string) ([]byte, error) {
+	args := []string{
+		"--ignore-config",
+		"--no-playlist",
+		"--dump-single-json",
+		"--encoding", "utf-8",
+	}
+	args = append(args, getJSRuntimeArgs()...)
+	var cleanupCookies func()
+	args, cleanupCookies = appendScopedCookieArgs(args, r.cookieMode, r.cookieBrowser, r.cookieFile)
+	defer cleanupCookies()
+	if clientOverride != "" {
+		args = append(args, "--extractor-args", fmt.Sprintf("youtube:player_client=%s", clientOverride))
+	}
+	if u, err := url.Parse(pageURL); err == nil {
+		if proxyURL, _ := GetSystemProxyURL(u); proxyURL != nil {
+			args = append(args, "--proxy", proxyURL.String())
+		}
+	}
+	args = append(args, "--", pageURL)
+
+	cmd := exec.CommandContext(ctx, ytPath, args...)
+	hideCmdWindow(cmd)
+
+	var stderrBuf bytes.Buffer
+	cmd.Stderr = &stderrBuf
+
+	outBytes, err := cmd.Output()
+	if err != nil {
+		return nil, fmt.Errorf("%s", formatYTDLPError(stderrBuf.String(), err))
+	}
+	return outBytes, nil
 }
 
 func (r *ExtractorRouter) DownloadWithFormat(ctx context.Context, pageURL, customOutDir, formatID string, progressCb ProgressCallback) (string, error) {
@@ -327,9 +379,9 @@ func (r *ExtractorRouter) downloadWithYTDLPAndFormat(ctx context.Context, pageUR
 	}
 
 	outPath, err := r.runYTDLP(ctx, ytPath, ffPath, pageURL, outDir, formatID, primaryClient, progressCb)
-	if err != nil && ctx.Err() == nil && strings.Contains(err.Error(), "403") && detectPlatform(pageURL) == "youtube" && !hasCookies {
+	if err != nil && ctx.Err() == nil && detectPlatform(pageURL) == "youtube" && !hasCookies && shouldRetryYouTubeFallback(err) {
 		if progressCb != nil {
-			progressCb(10, "检测到 YouTube 流媒体防爬限制，正在自动切换兼容模式重试...")
+			progressCb(10, "检测到 YouTube 流媒体防爬或嵌入限制，正在自动切换兼容模式重试...")
 		}
 		return r.runYTDLP(ctx, ytPath, ffPath, pageURL, outDir, formatID, "android", progressCb)
 	}

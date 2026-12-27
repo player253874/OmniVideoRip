@@ -82,3 +82,39 @@ func TestPrepareTempCookieCopyPreservesSource(t *testing.T) {
 		t.Fatalf("original cookies.txt was altered: got %q, err=%v", string(gotSrc), err)
 	}
 }
+
+func TestYouTubeAnalyzeClientsAndFallback(t *testing.T) {
+	noCookieClients := youtubeAnalyzeClients("youtube", "none")
+	expectedNoCookie := []string{"web_embedded", "android", ""}
+	if len(noCookieClients) != len(expectedNoCookie) {
+		t.Fatalf("expected %v, got %v", expectedNoCookie, noCookieClients)
+	}
+	for i := range expectedNoCookie {
+		if noCookieClients[i] != expectedNoCookie[i] {
+			t.Fatalf("client[%d]: expected %q, got %q", i, expectedNoCookie[i], noCookieClients[i])
+		}
+	}
+
+	cookieClients := youtubeAnalyzeClients("youtube", "file")
+	if len(cookieClients) != 1 || cookieClients[0] != "" {
+		t.Fatalf("expected single default client when cookies are configured, got %v", cookieClients)
+	}
+
+	otherClients := youtubeAnalyzeClients("bilibili", "none")
+	if len(otherClients) != 1 || otherClients[0] != "" {
+		t.Fatalf("expected single default client for non-youtube site, got %v", otherClients)
+	}
+
+	if shouldRetryYouTubeFallback(errors.New("COOKIE_DB_LOCKED: locked")) {
+		t.Fatalf("should not retry fallback on COOKIE_DB_LOCKED")
+	}
+	if shouldRetryYouTubeFallback(errors.New("网络 / DNS 连接失败：超时")) {
+		t.Fatalf("should not retry fallback on network/DNS errors")
+	}
+	if !shouldRetryYouTubeFallback(errors.New("YOUTUBE_BOT_CHECK: Sign in to confirm you're not a bot")) {
+		t.Fatalf("expected retry fallback on YOUTUBE_BOT_CHECK")
+	}
+	if !shouldRetryYouTubeFallback(errors.New("HTTP Error 403: Forbidden")) {
+		t.Fatalf("expected retry fallback on HTTP 403")
+	}
+}

@@ -32,7 +32,7 @@
           <div class="brand-text">
             <div class="brand-title-row">
               <h1 class="brand-title">OmniVideoRip</h1>
-              <span class="version-badge">v1.8.0</span>
+              <span class="version-badge">v1.8.1</span>
             </div>
             <p class="brand-tagline" data-i18n="brand.tagline">全网视频极速抓取平台</p>
           </div>
@@ -266,7 +266,7 @@
 
           <div id="version-info-bar" class="version-bar">
             <div class="version-item">
-              <span data-i18n="ver.app.label">主程序</span> <span id="ver-app">v1.8.0</span>
+              <span data-i18n="ver.app.label">主程序</span> <span id="ver-app">v1.8.1</span>
               <button type="button" id="btn-update-app" class="version-update-btn" data-i18n-title="update.app.btn.title" title="检查并一键更新主程序（应用内更新不再触发 SmartScreen 警告）">
                 <span data-i18n="update.app.btn">🔄 检查更新</span>
               </button>
@@ -452,13 +452,13 @@
       </div>
     </div>
 
-    <!-- SupJav Download & Cloudflare Verification Tutorial Modal -->
+    <!-- Anti-Bot / Cloudflare Verification & F12 Stream Extraction Modal -->
     <div id="supjav-tutorial-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
       <div class="modal-dialog supjav-modal-dialog">
         <div class="modal-header">
           <div class="modal-title-group">
-            <h3 class="modal-title" data-i18n="supjav.modal.title">⚡ SupJav 视频下载与 F12 抓流指引</h3>
-            <p class="modal-subtitle" data-i18n="supjav.modal.subtitle">Cloudflare 5秒盾验证拦截应对指南 · F12 提取 .m3u8 极速直下</p>
+            <h3 id="supjav-modal-title" class="modal-title" data-i18n="supjav.modal.title">⚡ SupJav 视频下载与 F12 抓流指引</h3>
+            <p id="supjav-modal-subtitle" class="modal-subtitle" data-i18n="supjav.modal.subtitle">Cloudflare 5秒盾验证拦截应对指南 · F12 提取 .m3u8 极速直下</p>
           </div>
           <button id="btn-close-supjav-modal" class="btn-close-modal" aria-label="关闭">&times;</button>
         </div>
@@ -466,7 +466,7 @@
         <div class="supjav-modal-body">
           <div class="supjav-alert-banner">
             <span class="banner-icon">🛡️</span>
-            <div class="banner-text" data-i18n="supjav.modal.banner">
+            <div id="supjav-modal-banner" class="banner-text" data-i18n="supjav.modal.banner">
               SupJav 全站受 Cloudflare Turnstile 人机验证保护且播放线路经过动态混淆，常规后台请求会被拦截。只需按 F12 抓取 .m3u8 真实视频流即可开启 16 线程满速下载：
             </div>
           </div>
