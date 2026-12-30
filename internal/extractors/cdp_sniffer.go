@@ -1,0 +1,809 @@
+package extractors
+
+import (
+	"bufio"
+	"context"
+	"crypto/rand"
+	"crypto/sha1"
+	"encoding/base64"
+	"encoding/binary"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net"
+	"net/http"
+	"net/url"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"sync"
+	"time"
+)
+
+// SniffedStream holds a captured HLS stream URL along with request headers and page title.
+type SniffedStream struct {
+	StreamURL string `json:"streamUrl"`
+	RawURL    string `json:"rawUrl"`
+	Referer   string `json:"referer"`
+	Origin    string `json:"origin"`
+	Title     string `json:"title"`
+	Mode      string `json:"mode"` // "headless" or "window"
+}
+
+// SniffM3U8Headless launches an isolated headless Chromium/Edge instance via CDP to observe
+// network requests for an .m3u8 playlist. If an anti-bot/CAPTCHA challenge is detected, it stops
+// immediately without attempting to solve or bypass the challenge.
+func SniffM3U8Headless(ctx context.Context, pageURL string, timeout time.Duration) (SniffedStream, error) {
+	if timeout <= 0 {
+		timeout = 14 * time.Second
+	}
+	return sniffM3U8WithCDP(ctx, pageURL, false, timeout)
+}
+
+// SniffM3U8InteractiveWindow opens a visible app window backed by CDP network observation so the
+// user can complete any verification or click play while the .m3u8 URL and headers are captured
+// automatically without manually opening DevTools (F12).
+func SniffM3U8InteractiveWindow(ctx context.Context, pageURL string, timeout time.Duration) (SniffedStream, error) {
+	if timeout <= 0 {
+		timeout = 180 * time.Second
+	}
+	return sniffM3U8WithCDP(ctx, pageURL, true, timeout)
+}
+
+func findChromiumBrowserPath() string {
+	candidates := []string{
+		`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`,
+		`C:\Program Files\Microsoft\Edge\Application\msedge.exe`,
+		`C:\Program Files\Google\Chrome\Application\chrome.exe`,
+		`C:\Program Files (x86)\Google\Chrome\Application\chrome.exe`,
+		`C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe`,
+	}
+	if localAppData := strings.TrimSpace(os.Getenv("LOCALAPPDATA")); localAppData != "" {
+		candidates = append(candidates,
+			filepath.Join(localAppData, `Microsoft\Edge\Application\msedge.exe`),
+			filepath.Join(localAppData, `Google\Chrome\Application\chrome.exe`),
+			filepath.Join(localAppData, `BraveSoftware\Brave-Browser\Application\brave.exe`),
+		)
+	}
+	for _, p := range candidates {
+		if p == "" {
+			continue
+		}
+		if info, err := os.Stat(p); err == nil && !info.IsDir() {
+			return p
+		}
+	}
+	for _, bin := range []string{"msedge", "chrome", "chromium", "chromium-browser", "brave"} {
+		if found, err := exec.LookPath(bin); err == nil && found != "" {
+			return found
+		}
+	}
+	return ""
+}
+
+func pickFreeLocalPort() (int, error) {
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		return 0, err
+	}
+	port := ln.Addr().(*net.TCPAddr).Port
+	_ = ln.Close()
+	return port, nil
+}
+
+func isAntiBotChallengeURL(rawURL string) bool {
+	lower := strings.ToLower(strings.TrimSpace(rawURL))
+	return strings.Contains(lower, "challenges.cloudflare.com") ||
+		strings.Contains(lower, "/cdn-cgi/challenge-platform/") ||
+		strings.Contains(lower, "google.com/recaptcha") ||
+		strings.Contains(lower, "hcaptcha.com/1/api.js") ||
+		strings.Contains(lower, "js.hcaptcha.com")
+}
+
+func isAntiBotChallengeTitle(title string) bool {
+	lower := strings.ToLower(strings.TrimSpace(title))
+	return strings.Contains(lower, "just a moment") ||
+		strings.Contains(lower, "attention required") ||
+		strings.Contains(lower, "verify you are human") ||
+		strings.Contains(lower, "checking your browser")
+}
+
+func isSniffableM3U8URL(rawURL string) bool {
+	trimmed := strings.TrimSpace(rawURL)
+	if trimmed == "" || (!strings.HasPrefix(trimmed, "http://") && !strings.HasPrefix(trimmed, "https://")) {
+		return false
+	}
+	if validateHTTPURL(trimmed) != nil {
+		return false
+	}
+	u, err := url.Parse(trimmed)
+	if err != nil {
+		return false
+	}
+	lowerPath := strings.ToLower(u.Path)
+	lowerQuery := strings.ToLower(u.RawQuery)
+	if !strings.HasSuffix(lowerPath, ".m3u8") && !strings.Contains(lowerPath, ".m3u8/") && !strings.Contains(lowerQuery, ".m3u8") {
+		return false
+	}
+	// Ignore tiny preview/ad manifests if explicitly marked.
+	lowerFull := strings.ToLower(trimmed)
+	if strings.Contains(lowerFull, "/preview/") || strings.Contains(lowerFull, "preview.m3u8") {
+		return false
+	}
+	return true
+}
+
+func isPreferredMasterPlaylist(rawURL string) bool {
+	lower := strings.ToLower(rawURL)
+	return strings.Contains(lower, "playlist.m3u8") ||
+		strings.Contains(lower, "master.m3u8") ||
+		strings.Contains(lower, "index.m3u8")
+}
+
+func cleanSniffedTitle(pageTitle, pageURL string) string {
+	title := strings.TrimSpace(pageTitle)
+	for _, suffix := range []string{
+		" - MissAV", " | MissAV", " - SupJav", " | SupJav",
+		" - 高清在线看", " - Free JAV", " - Watch",
+	} {
+		if idx := strings.Index(title, suffix); idx > 0 {
+			title = strings.TrimSpace(title[:idx])
+		}
+	}
+	if title == "" || isAntiBotChallengeTitle(title) {
+		platform := detectPlatform(pageURL)
+		code := codeNameFromURL(pageURL, strings.ToUpper(platform))
+		switch platform {
+		case "missav":
+			return "MissAV_" + code
+		case "supjav":
+			return "SupJav_" + code
+		default:
+			return code
+		}
+	}
+	return sanitizeFilename(title)
+}
+
+func buildDecoratedSniffedURL(rawStreamURL, referer, origin, title string) string {
+	cleanStream := strings.TrimSpace(rawStreamURL)
+	if idx := strings.Index(cleanStream, "#"); idx >= 0 {
+		cleanStream = cleanStream[:idx]
+	}
+	var parts []string
+	if strings.TrimSpace(referer) != "" && validateHTTPURL(referer) == nil {
+		parts = append(parts, fragmentRefererKey+"="+url.QueryEscape(strings.TrimSpace(referer)))
+	}
+	cleanOrigin := originFromURL(origin)
+	if cleanOrigin == "" {
+		cleanOrigin = originFromURL(referer)
+	}
+	if cleanOrigin != "" {
+		parts = append(parts, fragmentOriginKey+"="+url.QueryEscape(cleanOrigin))
+	}
+	if cleanTitle := sanitizeFilename(strings.TrimSpace(title)); cleanTitle != "" {
+		parts = append(parts, fragmentTitleKey+"="+url.QueryEscape(cleanTitle))
+	}
+	if len(parts) == 0 {
+		return cleanStream
+	}
+	return cleanStream + "#" + strings.Join(parts, "&")
+}
+
+func sniffM3U8WithCDP(parentCtx context.Context, pageURL string, interactive bool, timeout time.Duration) (SniffedStream, error) {
+	if err := validateHTTPURL(pageURL); err != nil {
+		return SniffedStream{}, fmt.Errorf("invalid URL: %w", err)
+	}
+	browserPath := findChromiumBrowserPath()
+	if browserPath == "" {
+		return SniffedStream{}, fmt.Errorf("未检测到 Microsoft Edge 或 Chrome 浏览器，无法启用自动抓流")
+	}
+
+	port, err := pickFreeLocalPort()
+	if err != nil {
+		return SniffedStream{}, fmt.Errorf("分配本地调试端口失败: %w", err)
+	}
+
+	profileDir, cleanupProfile, err := prepareCDPProfileDir(interactive)
+	if err != nil {
+		return SniffedStream{}, fmt.Errorf("创建临时浏览器目录失败: %w", err)
+	}
+	defer cleanupProfile()
+
+	ctx, cancel := context.WithTimeout(parentCtx, timeout)
+	defer cancel()
+
+	args := []string{
+		fmt.Sprintf("--remote-debugging-port=%d", port),
+		"--remote-allow-origins=*",
+		"--user-data-dir=" + profileDir,
+		"--no-first-run",
+		"--no-default-browser-check",
+		"--disable-background-networking",
+		"--disable-sync",
+		"--disable-translate",
+		"--autoplay-policy=no-user-gesture-required",
+	}
+
+	if parsed, parseErr := url.Parse(pageURL); parseErr == nil {
+		if proxyURL, _ := GetSystemProxyURL(parsed); proxyURL != nil {
+			args = append(args, "--proxy-server="+proxyURL.String())
+		}
+	}
+
+	if interactive {
+		args = append(args,
+			"--window-size=1120,760",
+			"--app="+pageURL,
+		)
+	} else {
+		args = append(args,
+			"--headless=new",
+			"--disable-gpu",
+			"--mute-audio",
+			pageURL,
+		)
+	}
+
+	cmd := exec.CommandContext(ctx, browserPath, args...)
+	if !interactive {
+		hideCmdWindow(cmd)
+	} else {
+		// Still ensure process tree teardown when context is canceled.
+		cmd.WaitDelay = 2 * time.Second
+		cmd.Cancel = func() error {
+			if cmd.Process == nil {
+				return nil
+			}
+			killCmd := exec.Command("taskkill", "/F", "/T", "/PID", fmt.Sprintf("%d", cmd.Process.Pid))
+			hideCmdWindow(killCmd)
+			if err := killCmd.Run(); err != nil {
+				return cmd.Process.Kill()
+			}
+			return nil
+		}
+	}
+
+	if err := cmd.Start(); err != nil {
+		return SniffedStream{}, fmt.Errorf("启动自动抓流浏览器失败: %w", err)
+	}
+
+	procDone := make(chan error, 1)
+	go func() {
+		procDone <- cmd.Wait()
+	}()
+	defer func() {
+		cancel()
+		select {
+		case <-procDone:
+		case <-time.After(3 * time.Second):
+		}
+	}()
+
+	wsURL, err := waitForCDPPageWebSocket(ctx, port, procDone)
+	if err != nil {
+		return SniffedStream{}, err
+	}
+
+	ws, err := dialCDPWebSocket(ctx, wsURL)
+	if err != nil {
+		return SniffedStream{}, fmt.Errorf("连接浏览器 CDP 监听通道失败: %w", err)
+	}
+	defer ws.Close()
+
+	// Ensure context cancellation unblocks WebSocket ReadMessage immediately.
+	watchDone := make(chan struct{})
+	defer close(watchDone)
+	go func() {
+		select {
+		case <-ctx.Done():
+			_ = ws.Close()
+		case <-procDone:
+			cancel()
+			_ = ws.Close()
+		case <-watchDone:
+		}
+	}()
+
+	return observeCDPForM3U8(ctx, ws, pageURL, interactive)
+}
+
+func prepareCDPProfileDir(_ bool) (string, func(), error) {
+	if cacheDir, err := os.UserCacheDir(); err == nil && strings.TrimSpace(cacheDir) != "" {
+		dir := filepath.Join(cacheDir, "OmniVideoRip", "cdp-browser-profile")
+		if mkErr := os.MkdirAll(dir, 0755); mkErr == nil {
+			// Guard the persistent profile with a lock file so concurrent sniffer calls never collide.
+			lockPath := filepath.Join(dir, ".omnivideorip.lock")
+			if info, statErr := os.Stat(lockPath); statErr == nil && time.Since(info.ModTime()) > 10*time.Minute {
+				_ = os.Remove(lockPath)
+			}
+			if f, openErr := os.OpenFile(lockPath, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600); openErr == nil {
+				_ = f.Close()
+				return dir, func() { _ = os.Remove(lockPath) }, nil
+			}
+		}
+	}
+	tmpDir, err := os.MkdirTemp("", "omnivideorip-cdp-*")
+	if err != nil {
+		return "", func() {}, err
+	}
+	return tmpDir, func() {
+		// Brief retry on Windows while Edge releases profile file handles.
+		for i := 0; i < 6; i++ {
+			if os.RemoveAll(tmpDir) == nil {
+				return
+			}
+			time.Sleep(150 * time.Millisecond)
+		}
+	}, nil
+}
+
+type cdpTargetInfo struct {
+	ID                   string `json:"id"`
+	Type                 string `json:"type"`
+	Title                string `json:"title"`
+	URL                  string `json:"url"`
+	WebSocketDebuggerURL string `json:"webSocketDebuggerUrl"`
+}
+
+func waitForCDPPageWebSocket(ctx context.Context, port int, procDone <-chan error) (string, error) {
+	listURL := fmt.Sprintf("http://127.0.0.1:%d/json/list", port)
+	client := &http.Client{Timeout: 2 * time.Second}
+	deadline := time.Now().Add(10 * time.Second)
+
+	for time.Now().Before(deadline) {
+		select {
+		case <-ctx.Done():
+			return "", ctx.Err()
+		case err := <-procDone:
+			if err != nil {
+				return "", fmt.Errorf("抓流浏览器提前退出: %w", err)
+			}
+			return "", fmt.Errorf("抓流浏览器窗口已关闭")
+		default:
+		}
+
+		req, _ := http.NewRequestWithContext(ctx, http.MethodGet, listURL, nil)
+		resp, err := client.Do(req)
+		if err == nil {
+			body, readErr := io.ReadAll(io.LimitReader(resp.Body, 512*1024))
+			resp.Body.Close()
+			if readErr == nil && resp.StatusCode == http.StatusOK {
+				var targets []cdpTargetInfo
+				if json.Unmarshal(body, &targets) == nil {
+					for _, t := range targets {
+						if t.Type == "page" && t.WebSocketDebuggerURL != "" {
+							return t.WebSocketDebuggerURL, nil
+						}
+					}
+				}
+			}
+		}
+		time.Sleep(150 * time.Millisecond)
+	}
+	return "", fmt.Errorf("等待浏览器调试端口就绪超时")
+}
+
+type cdpEnvelope struct {
+	ID        int             `json:"id,omitempty"`
+	SessionID string          `json:"sessionId,omitempty"`
+	Method    string          `json:"method,omitempty"`
+	Params    json.RawMessage `json:"params,omitempty"`
+	Result    json.RawMessage `json:"result,omitempty"`
+}
+
+func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, interactive bool) (SniffedStream, error) {
+	var writeMu sync.Mutex
+	nextID := 1
+	sendCmd := func(sessionID, method string, params map[string]interface{}) (int, error) {
+		writeMu.Lock()
+		defer writeMu.Unlock()
+		id := nextID
+		nextID++
+		payload := map[string]interface{}{
+			"id":     id,
+			"method": method,
+		}
+		if sessionID != "" {
+			payload["sessionId"] = sessionID
+		}
+		if params != nil {
+			payload["params"] = params
+		}
+		raw, err := json.Marshal(payload)
+		if err != nil {
+			return 0, err
+		}
+		return id, ws.WriteText(raw)
+	}
+
+	if _, err := sendCmd("", "Network.enable", map[string]interface{}{}); err != nil {
+		return SniffedStream{}, err
+	}
+	_, _ = sendCmd("", "Page.enable", map[string]interface{}{})
+	_, _ = sendCmd("", "Target.setAutoAttach", map[string]interface{}{
+		"autoAttach":             true,
+		"waitForDebuggerOnStart": false,
+		"flatten":                true,
+	})
+
+	modeStr := "headless"
+	if interactive {
+		modeStr = "window"
+	}
+
+	var (
+		capturedTitle  string
+		titleCmdID     int
+		fallbackStream *SniffedStream
+		fallbackTimer  *time.Timer
+		fallbackReady  = make(chan struct{}, 1)
+	)
+	stopFallbackTimer := func() {
+		if fallbackTimer != nil {
+			fallbackTimer.Stop()
+		}
+	}
+	defer stopFallbackTimer()
+
+	// Ask for document.title shortly after start (and re-check in headless mode to detect anti-bot gates).
+	go func() {
+		timer := time.NewTimer(1800 * time.Millisecond)
+		defer timer.Stop()
+		select {
+		case <-ctx.Done():
+			return
+		case <-timer.C:
+			id, err := sendCmd("", "Runtime.evaluate", map[string]interface{}{
+				"expression":    "document.title || ''",
+				"returnByValue": true,
+			})
+			if err == nil {
+				writeMu.Lock()
+				titleCmdID = id
+				writeMu.Unlock()
+			}
+		}
+	}()
+
+	msgCh := make(chan []byte, 32)
+	errCh := make(chan error, 1)
+	go func() {
+		for {
+			msg, err := ws.ReadMessage()
+			if err != nil {
+				errCh <- err
+				return
+			}
+			select {
+			case msgCh <- msg:
+			case <-ctx.Done():
+				return
+			}
+		}
+	}()
+
+	for {
+		select {
+		case <-ctx.Done():
+			if fallbackStream != nil {
+				return *fallbackStream, nil
+			}
+			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
+				if interactive {
+					return SniffedStream{}, fmt.Errorf("自动抓流超时：尚未检测到 .m3u8 播放请求，请确认已在窗口中点击播放视频")
+				}
+				return SniffedStream{}, fmt.Errorf("后台静默抓流超时：未检测到自动加载的 .m3u8 播放流")
+			}
+			return SniffedStream{}, fmt.Errorf("已取消自动抓流")
+
+		case <-fallbackReady:
+			if fallbackStream != nil {
+				return *fallbackStream, nil
+			}
+
+		case readErr := <-errCh:
+			if fallbackStream != nil {
+				return *fallbackStream, nil
+			}
+			if ctx.Err() != nil {
+				return SniffedStream{}, fmt.Errorf("已取消自动抓流")
+			}
+			return SniffedStream{}, fmt.Errorf("抓流窗口已关闭或连接断开: %w", readErr)
+
+		case rawMsg := <-msgCh:
+			var env cdpEnvelope
+			if json.Unmarshal(rawMsg, &env) != nil {
+				continue
+			}
+
+			// Capture document.title response
+			writeMu.Lock()
+			tID := titleCmdID
+			writeMu.Unlock()
+			if env.ID != 0 && env.ID == tID && len(env.Result) > 0 {
+				var evalRes struct {
+					Result struct {
+						Value string `json:"value"`
+					} `json:"result"`
+				}
+				if json.Unmarshal(env.Result, &evalRes) == nil && evalRes.Result.Value != "" {
+					capturedTitle = evalRes.Result.Value
+					if !interactive && isAntiBotChallengeTitle(capturedTitle) {
+						return SniffedStream{}, fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 检测到站点开启了人机验证（%s），无法后台静默抓取，请使用可见窗口手动完成验证后自动抓流", strings.TrimSpace(capturedTitle))
+					}
+				}
+				continue
+			}
+
+			switch env.Method {
+			case "Target.attachedToTarget":
+				var attached struct {
+					SessionID string `json:"sessionId"`
+				}
+				if json.Unmarshal(env.Params, &attached) == nil && attached.SessionID != "" {
+					_, _ = sendCmd(attached.SessionID, "Network.enable", map[string]interface{}{})
+				}
+
+			case "Network.requestWillBeSent":
+				var reqEvent struct {
+					DocumentURL string `json:"documentURL"`
+					Request     struct {
+						URL     string            `json:"url"`
+						Headers map[string]string `json:"headers"`
+					} `json:"request"`
+				}
+				if json.Unmarshal(env.Params, &reqEvent) != nil {
+					continue
+				}
+				reqURL := strings.TrimSpace(reqEvent.Request.URL)
+				if !interactive && isAntiBotChallengeURL(reqURL) {
+					return SniffedStream{}, fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 检测到站点开启了人机验证，无法后台静默抓取，请使用可见窗口手动完成验证后自动抓流")
+				}
+				if !isSniffableM3U8URL(reqURL) {
+					continue
+				}
+
+				ref := headerCaseInsensitive(reqEvent.Request.Headers, "Referer")
+				orig := headerCaseInsensitive(reqEvent.Request.Headers, "Origin")
+				if ref == "" {
+					if strings.HasPrefix(reqEvent.DocumentURL, "http") {
+						ref = reqEvent.DocumentURL
+					} else {
+						ref = pageURL
+					}
+				}
+				if orig == "" {
+					orig = originFromURL(ref)
+				}
+				title := cleanSniffedTitle(capturedTitle, pageURL)
+				stream := SniffedStream{
+					StreamURL: buildDecoratedSniffedURL(reqURL, ref, orig, title),
+					RawURL:    reqURL,
+					Referer:   ref,
+					Origin:    orig,
+					Title:     title,
+					Mode:      modeStr,
+				}
+				if isPreferredMasterPlaylist(reqURL) {
+					return stream, nil
+				}
+				// Variant playlist detected (e.g. 720p/video.m3u8); wait briefly in case a master playlist arrives right after.
+				if fallbackStream == nil {
+					copied := stream
+					fallbackStream = &copied
+					fallbackTimer = time.AfterFunc(450*time.Millisecond, func() {
+						select {
+						case fallbackReady <- struct{}{}:
+						default:
+						}
+					})
+				}
+			}
+		}
+	}
+}
+
+func headerCaseInsensitive(headers map[string]string, name string) string {
+	for k, v := range headers {
+		if strings.EqualFold(k, name) {
+			return strings.TrimSpace(v)
+		}
+	}
+	return ""
+}
+
+// cdpWSConn is a minimal RFC 6455 WebSocket client used solely for local 127.0.0.1 CDP connections.
+type cdpWSConn struct {
+	conn net.Conn
+	br   *bufio.Reader
+	mu   sync.Mutex
+}
+
+func dialCDPWebSocket(ctx context.Context, rawWSURL string) (*cdpWSConn, error) {
+	u, err := url.Parse(rawWSURL)
+	if err != nil {
+		return nil, err
+	}
+	if u.Scheme != "ws" {
+		return nil, fmt.Errorf("unsupported CDP scheme: %s", u.Scheme)
+	}
+	host := u.Hostname()
+	if host != "127.0.0.1" && host != "localhost" {
+		return nil, fmt.Errorf("refusing non-loopback CDP host: %s", host)
+	}
+
+	dialer := &net.Dialer{Timeout: 5 * time.Second}
+	conn, err := dialer.DialContext(ctx, "tcp", u.Host)
+	if err != nil {
+		return nil, err
+	}
+
+	keyBytes := make([]byte, 16)
+	_, _ = rand.Read(keyBytes)
+	wsKey := base64.StdEncoding.EncodeToString(keyBytes)
+
+	reqURI := u.RequestURI()
+	if reqURI == "" {
+		reqURI = "/"
+	}
+	handshake := fmt.Sprintf(
+		"GET %s HTTP/1.1\r\nHost: %s\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: %s\r\nSec-WebSocket-Version: 13\r\n\r\n",
+		reqURI, u.Host, wsKey,
+	)
+	if _, err := conn.Write([]byte(handshake)); err != nil {
+		_ = conn.Close()
+		return nil, err
+	}
+
+	br := bufio.NewReaderSize(conn, 64*1024)
+	statusLine, err := br.ReadString('\n')
+	if err != nil || !strings.Contains(statusLine, "101") {
+		_ = conn.Close()
+		return nil, fmt.Errorf("websocket upgrade failed: %q (%v)", strings.TrimSpace(statusLine), err)
+	}
+
+	expectedAccept := computeWSAccept(wsKey)
+	gotAccept := ""
+	for {
+		line, err := br.ReadString('\n')
+		if err != nil {
+			_ = conn.Close()
+			return nil, err
+		}
+		trimmed := strings.TrimSpace(line)
+		if trimmed == "" {
+			break
+		}
+		if idx := strings.IndexByte(trimmed, ':'); idx > 0 {
+			if strings.EqualFold(strings.TrimSpace(trimmed[:idx]), "Sec-WebSocket-Accept") {
+				gotAccept = strings.TrimSpace(trimmed[idx+1:])
+			}
+		}
+	}
+	if gotAccept != "" && gotAccept != expectedAccept {
+		_ = conn.Close()
+		return nil, fmt.Errorf("invalid Sec-WebSocket-Accept header")
+	}
+
+	return &cdpWSConn{conn: conn, br: br}, nil
+}
+
+func computeWSAccept(key string) string {
+	h := sha1.Sum([]byte(key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"))
+	return base64.StdEncoding.EncodeToString(h[:])
+}
+
+func (c *cdpWSConn) Close() error {
+	return c.conn.Close()
+}
+
+func (c *cdpWSConn) WriteText(payload []byte) error {
+	return c.writeFrame(0x1, payload)
+}
+
+func (c *cdpWSConn) writeFrame(opcode byte, payload []byte) error {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+
+	var header []byte
+	header = append(header, 0x80|opcode)
+	n := len(payload)
+	switch {
+	case n < 126:
+		header = append(header, 0x80|byte(n))
+	case n <= 65535:
+		header = append(header, 0x80|126, byte(n>>8), byte(n))
+	default:
+		var lenBuf [8]byte
+		binary.BigEndian.PutUint64(lenBuf[:], uint64(n))
+		header = append(header, 0x80|127)
+		header = append(header, lenBuf[:]...)
+	}
+
+	var maskKey [4]byte
+	_, _ = rand.Read(maskKey[:])
+	header = append(header, maskKey[:]...)
+
+	masked := make([]byte, n)
+	for i := 0; i < n; i++ {
+		masked[i] = payload[i] ^ maskKey[i%4]
+	}
+	if _, err := c.conn.Write(header); err != nil {
+		return err
+	}
+	if n > 0 {
+		if _, err := c.conn.Write(masked); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (c *cdpWSConn) ReadMessage() ([]byte, error) {
+	var assembled []byte
+	for {
+		var hdr [2]byte
+		if _, err := io.ReadFull(c.br, hdr[:]); err != nil {
+			return nil, err
+		}
+		fin := (hdr[0] & 0x80) != 0
+		opcode := hdr[0] & 0x0F
+		masked := (hdr[1] & 0x80) != 0
+		length := uint64(hdr[1] & 0x7F)
+
+		switch length {
+		case 126:
+			var ext [2]byte
+			if _, err := io.ReadFull(c.br, ext[:]); err != nil {
+				return nil, err
+			}
+			length = uint64(binary.BigEndian.Uint16(ext[:]))
+		case 127:
+			var ext [8]byte
+			if _, err := io.ReadFull(c.br, ext[:]); err != nil {
+				return nil, err
+			}
+			length = binary.BigEndian.Uint64(ext[:])
+		}
+		if length > 16<<20 {
+			return nil, fmt.Errorf("CDP message exceeds 16MB limit")
+		}
+
+		var maskKey [4]byte
+		if masked {
+			if _, err := io.ReadFull(c.br, maskKey[:]); err != nil {
+				return nil, err
+			}
+		}
+
+		payload := make([]byte, length)
+		if length > 0 {
+			if _, err := io.ReadFull(c.br, payload); err != nil {
+				return nil, err
+			}
+			if masked {
+				for i := uint64(0); i < length; i++ {
+					payload[i] ^= maskKey[i%4]
+				}
+			}
+		}
+
+		switch opcode {
+		case 0x8: // Close
+			return nil, io.EOF
+		case 0x9: // Ping
+			_ = c.writeFrame(0xA, payload)
+			continue
+		case 0xA: // Pong
+			continue
+		case 0x1, 0x2, 0x0:
+			assembled = append(assembled, payload...)
+			if fin {
+				return assembled, nil
+			}
+		}
+	}
+}

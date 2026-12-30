@@ -233,6 +233,37 @@ func (e *Executor) QueueDepth() int {
 	return len(e.pendingQueue)
 }
 
+// IsTaskActive reports whether taskID currently has an active or stopping worker.
+func (e *Executor) IsTaskActive(taskID string) bool {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	if _, ok := e.activeCancels[taskID]; ok {
+		return true
+	}
+	if _, ok := e.activeDone[taskID]; ok {
+		return true
+	}
+	return false
+}
+
+// RemovePendingTasks removes queued items without interrupting any running downloads.
+func (e *Executor) RemovePendingTasks(taskIDs map[string]bool) {
+	if len(taskIDs) == 0 {
+		return
+	}
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	filtered := make([]QueuedTaskItem, 0, len(e.pendingQueue))
+	for _, item := range e.pendingQueue {
+		if taskIDs[item.TaskID] {
+			delete(e.taskFormat, item.TaskID)
+			continue
+		}
+		filtered = append(filtered, item)
+	}
+	e.pendingQueue = filtered
+}
+
 func (e *Executor) PauseTask(taskID string) error {
 	e.mu.Lock()
 	if cancel, running := e.activeCancels[taskID]; running && cancel != nil {

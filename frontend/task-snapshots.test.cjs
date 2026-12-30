@@ -60,6 +60,55 @@ test('actual clear failure retains queue and displays an error',async()=>{
  assert.equal(app.button.disabled,false);
 });
 
+test('clear queue protects running tasks and asks before clearing paused/queued tasks', async () => {
+ const clearCalls = [];
+ let confirmPrompt = null;
+ let confirmAnswer = false;
+ const handlers = {};
+ const button = { disabled: false, addEventListener: (name, fn) => { handlers[name] = fn; } };
+ const ctx = vm.createContext({
+  window: {
+   go: {
+    main: {
+     App: {
+      ClearQueueTasks: async (includePending) => { clearCalls.push(includePending); },
+      GetAllTasks: async () => clearCalls.at(-1)
+       ? [{ id: 'run1', status: 'running' }]
+       : [{ id: 'run1', status: 'running' }, { id: 'pause1', status: 'paused' }],
+     },
+    },
+   },
+   confirm: (msg) => { confirmPrompt = msg; return confirmAnswer; },
+   alert: () => {},
+  },
+  document: { getElementById: id => id === 'clear-queue-btn' ? button : null, addEventListener: () => {}, querySelectorAll: () => [] },
+  localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+  setInterval: () => 1, clearInterval: () => {}, console: { warn: () => {} },
+ });
+ vm.runInContext(source, ctx);
+ vm.runInContext(fs.readFileSync(require('node:path').join(__dirname, 'src/app.js'), 'utf8'), ctx);
+ vm.runInContext('bindEvents()', ctx);
+ const tasks = vm.runInContext('state.tasksMap', ctx);
+ tasks.set('run1', { id: 'run1', status: 'running' });
+ tasks.set('pause1', { id: 'pause1', status: 'paused' });
+ tasks.set('done1', { id: 'done1', status: 'completed' });
+
+ // 1. User cancels confirmation: nothing cleared.
+ confirmAnswer = false;
+ await handlers.click();
+ assert.ok(confirmPrompt);
+ assert.deepEqual(clearCalls, []);
+ assert.equal(tasks.size, 3);
+
+ // 2. User confirms clearing pending/paused: running task still preserved.
+ confirmAnswer = true;
+ await handlers.click();
+ assert.deepEqual(clearCalls, [true]);
+ assert.equal(tasks.has('run1'), true);
+ assert.equal(tasks.has('pause1'), false);
+ assert.equal(tasks.has('done1'), false);
+});
+
 test('Cloudflare F12 modal adapts to MissAV without ReferenceError and decorates stream hints',()=>{
  const makeEl = (hidden=false) => {
   const classes = new Set(hidden ? ['hidden'] : []);

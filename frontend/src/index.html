@@ -32,7 +32,7 @@
           <div class="brand-text">
             <div class="brand-title-row">
               <h1 class="brand-title">OmniVideoRip</h1>
-              <span class="version-badge">v1.9.0</span>
+              <span class="version-badge">v2.0.0</span>
             </div>
             <p class="brand-tagline" data-i18n="brand.tagline">全网视频极速抓取平台</p>
           </div>
@@ -278,7 +278,7 @@
 
           <div id="version-info-bar" class="version-bar">
             <div class="version-item">
-              <span data-i18n="ver.app.label">主程序</span> <span id="ver-app">v1.9.0</span>
+              <span data-i18n="ver.app.label">主程序</span> <span id="ver-app">v2.0.0</span>
               <button type="button" id="btn-update-app" class="version-update-btn" data-i18n-title="update.app.btn.title" title="检查并一键更新主程序（应用内更新不再触发 SmartScreen 警告）">
                 <span data-i18n="update.app.btn">🔄 检查更新</span>
               </button>
@@ -484,9 +484,29 @@
           </div>
 
           <div class="supjav-methods-container">
-            <!-- Method 1: F12 DevTools Network m3u8 Extraction (Recommended) -->
+            <!-- Method 0: Automatic CDP Stream Sniffer (No Manual F12 Needed) -->
             <div class="supjav-method-card active-method">
-              <div class="method-badge" data-i18n="supjav.modal.m1.badge">⭐ 推荐方案：浏览器按 F12 提取 .m3u8 视频流 (100% 成功)</div>
+              <div class="method-badge" data-i18n="sniff.card.badge">🚀 推荐方案：自动抓流嗅探（无需按 F12 / 复制粘贴）</div>
+              <h4 class="method-title" data-i18n="sniff.card.title">后台自动监听 .m3u8 播放流并自动回填</h4>
+              <p class="method-desc" data-i18n="sniff.card.desc">
+                软件可直接在后台通过调试协议监听网络里的 .m3u8 请求。遇到需要点人机验证或点播放的页面，点击【打开窗口自动抓流】，只需在窗口里点一下验证/播放，抓到地址会自动关窗并回填下载：
+              </p>
+              <div class="method-actions">
+                <button type="button" id="btn-auto-sniff-window" class="btn-supjav-primary">
+                  <span>🎯</span>
+                  <span id="btn-auto-sniff-window-label" data-i18n="sniff.btn.window">1. 打开窗口自动抓流（免 F12）</span>
+                </button>
+                <button type="button" id="btn-auto-sniff-headless" class="btn-supjav-secondary">
+                  <span>⚡</span>
+                  <span id="btn-auto-sniff-headless-label" data-i18n="sniff.btn.headless">2. 后台静默自动抓流</span>
+                </button>
+              </div>
+              <div id="supjav-clipboard-status" class="supjav-status-text hidden"></div>
+            </div>
+
+            <!-- Method 1: Manual F12 DevTools Fallback -->
+            <div class="supjav-method-card">
+              <div class="method-badge secondary-badge" data-i18n="supjav.modal.m1.badge">📋 备用方案：手动 F12 提取 .m3u8 视频流</div>
               <h4 class="method-title" data-i18n="supjav.modal.m1.title">四步快速获取真实 .m3u8 播放流地址</h4>
               
               <div class="supjav-steps-list">
@@ -517,7 +537,7 @@
               </div>
 
               <div class="method-actions">
-                <button type="button" id="btn-supjav-open-browser" class="btn-supjav-primary">
+                <button type="button" id="btn-supjav-open-browser" class="btn-supjav-secondary">
                   <span>🌐</span>
                   <span data-i18n="supjav.modal.btn_browser">1. 在浏览器中打开视频页</span>
                 </button>
@@ -526,7 +546,6 @@
                   <span data-i18n="supjav.modal.m1.btn_clip">2. 读取剪贴板 .m3u8 并下载</span>
                 </button>
               </div>
-              <div id="supjav-clipboard-status" class="supjav-status-text hidden"></div>
             </div>
 
             <!-- Method 2: Manual Paste .m3u8 or cURL -->
@@ -648,6 +667,31 @@
         <div class="confirm-modal-footer">
           <button type="button" id="btn-cancel-delete" class="button button-secondary" data-i18n="confirm.delete.cancel">取消</button>
           <button type="button" id="btn-confirm-delete" class="button button-danger" data-i18n="confirm.delete.ok">确认删除并清理缓存</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm Clear Queue Modal (Protects Active Downloads & Asks About Paused/Waiting Tasks) -->
+    <div id="confirm-clear-queue-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-dialog confirm-modal-dialog clear-queue-modal-dialog">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <h3 class="modal-title" data-i18n="clear.queue.title">🧹 清空队列与缓存</h3>
+          </div>
+          <button id="btn-close-clear-queue-modal" class="btn-close-modal" aria-label="关闭">&times;</button>
+        </div>
+        <div class="modal-body confirm-modal-body">
+          <p id="clear-queue-modal-text" class="confirm-modal-text" data-i18n="clear.queue.message">
+            当前队列中有未完成（等待中或已暂停）的任务。正在下载中的任务不会被清空，请选择操作：
+          </p>
+          <div class="confirm-modal-subtext" data-i18n="clear.queue.subtext">
+            ⚠️ “清空全部队列”会移除所有暂停/排队中的任务及其断点缓存；“仅清空已完成/失败”会完整保留下载到一半的进度。
+          </div>
+        </div>
+        <div class="confirm-modal-footer clear-queue-modal-footer">
+          <button type="button" id="btn-clear-queue-cancel" class="button button-secondary" data-i18n="clear.queue.cancel">取消</button>
+          <button type="button" id="btn-clear-queue-done-only" class="button button-primary" data-i18n="clear.queue.done_only">仅清空已完成/失败</button>
+          <button type="button" id="btn-clear-queue-all" class="button button-danger" data-i18n="clear.queue.all">清空全部队列与缓存</button>
         </div>
       </div>
     </div>

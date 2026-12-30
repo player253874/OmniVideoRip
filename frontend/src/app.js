@@ -152,6 +152,10 @@ const elements = {
   supjavModalSubtitle: document.getElementById("supjav-modal-subtitle"),
   supjavModalBanner: document.getElementById("supjav-modal-banner"),
   btnCloseSupjavModal: document.getElementById("btn-close-supjav-modal"),
+  btnAutoSniffWindow: document.getElementById("btn-auto-sniff-window"),
+  btnAutoSniffWindowLabel: document.getElementById("btn-auto-sniff-window-label"),
+  btnAutoSniffHeadless: document.getElementById("btn-auto-sniff-headless"),
+  btnAutoSniffHeadlessLabel: document.getElementById("btn-auto-sniff-headless-label"),
   btnSupjavOpenWindow: document.getElementById("btn-supjav-open-window"),
   btnSupjavReadClipboard: document.getElementById("btn-supjav-read-clipboard"),
   supjavClipboardStatus: document.getElementById("supjav-clipboard-status"),
@@ -803,21 +807,69 @@ function bindEvents() {
 
   elements.clearQueueBtn?.addEventListener("click", async () => {
     if (elements.clearQueueBtn.disabled) return;
+    const appApi = window.go?.main?.App;
+    const hasScopedClear = Boolean(appApi?.ClearQueueTasks);
+
+    let includePending = false;
+    if (hasScopedClear) {
+      const queueTasks = Array.from(state.tasksMap.values()).filter(
+        (task) => task.status !== "running" && task.status !== "downloading" && task.status !== "merging"
+      );
+      const pendingCount = queueTasks.filter(
+        (task) =>
+          task.status === "queued" ||
+          task.status === "pending" ||
+          task.status === "paused" ||
+          task.status === "checking_dependencies" ||
+          task.status === "waiting_for_sidecars"
+      ).length;
+      const doneOrFailedCount = queueTasks.length - pendingCount;
+
+      if (pendingCount > 0) {
+        const choice = await confirmClearQueue(pendingCount, doneOrFailedCount);
+        if (choice === "cancel") return;
+        includePending = choice === "all";
+      } else if (doneOrFailedCount === 0) {
+        return;
+      }
+    }
+
     elements.clearQueueBtn.disabled = true;
     stopPolling();
     taskSnapshots.invalidate();
     try {
-      const appApi = window.go?.main?.App;
-      if (appApi?.ClearAllTasksAndCaches) {
+      if (hasScopedClear) {
+        await appApi.ClearQueueTasks(includePending);
+        const refreshed = await refreshTaskSnapshot();
+        if (!refreshed) {
+          for (const [id, task] of Array.from(state.tasksMap.entries())) {
+            const isRunning = task.status === "running" || task.status === "downloading" || task.status === "merging";
+            const isPending =
+              task.status === "queued" ||
+              task.status === "pending" ||
+              task.status === "paused" ||
+              task.status === "checking_dependencies" ||
+              task.status === "waiting_for_sidecars";
+            if (!isRunning && (includePending || !isPending)) {
+              state.tasksMap.delete(id);
+            }
+          }
+          renderActiveDownloads();
+          renderQueuePanel();
+        }
+      } else if (appApi?.ClearAllTasksAndCaches) {
         await appApi.ClearAllTasksAndCaches();
+        taskSnapshots.clear();
+        renderActiveDownloads();
+        renderQueuePanel();
       } else if (appApi?.ClearTasks) {
         await appApi.ClearTasks();
+        taskSnapshots.clear();
+        renderActiveDownloads();
+        renderQueuePanel();
       } else {
         throw new Error("Clear task API is unavailable");
       }
-      taskSnapshots.clear();
-      renderActiveDownloads();
-      renderQueuePanel();
     } catch (err) {
       console.warn("Clear tasks and caches failed:", err);
       window.alert(`清空队列与缓存失败：${err?.message || err}`);
@@ -1055,7 +1107,34 @@ function openSupJavTutorialModal(url = "") {
   elements.supjavTutorialModal?.classList.remove("hidden");
 }
 
+let activeAutoSniffMode = "";
+
+function setSniffStatus(text, tone = "") {
+  if (!elements.supjavClipboardStatus) return;
+  elements.supjavClipboardStatus.textContent = text || "";
+  elements.supjavClipboardStatus.classList.remove("hidden", "status-loading", "status-error", "status-success");
+  if (!text) {
+    elements.supjavClipboardStatus.classList.add("hidden");
+    return;
+  }
+  if (tone) {
+    elements.supjavClipboardStatus.classList.add(tone);
+  }
+}
+
+function resetAutoSniffButtons() {
+  activeAutoSniffMode = "";
+  if (elements.btnAutoSniffWindow) elements.btnAutoSniffWindow.disabled = false;
+  if (elements.btnAutoSniffHeadless) elements.btnAutoSniffHeadless.disabled = false;
+  if (elements.btnAutoSniffWindowLabel) elements.btnAutoSniffWindowLabel.textContent = t("sniff.btn.window");
+  if (elements.btnAutoSniffHeadlessLabel) elements.btnAutoSniffHeadlessLabel.textContent = t("sniff.btn.headless");
+}
+
 function closeSupJavTutorialModal() {
+  if (activeAutoSniffMode && window.go?.main?.App?.CancelAutoSniff) {
+    window.go.main.App.CancelAutoSniff();
+  }
+  resetAutoSniffButtons();
   elements.supjavTutorialModal?.classList.add("hidden");
 }
 
@@ -1146,6 +1225,71 @@ function initSupJavModal() {
       closeSupJavTutorialModal();
     }
   });
+
+  async function triggerAutoSniff(mode) {
+    if (activeAutoSniffMode) {
+      if (window.go?.main?.App?.CancelAutoSniff) {
+        await window.go.main.App.CancelAutoSniff();
+      }
+      resetAutoSniffButtons();
+      setSniffStatus("", "");
+      return;
+    }
+
+    const targetUrl = currentSupJavUrl || elements.urlInput?.value?.trim() || "";
+    if (!targetUrl || !/^https?:\/\//i.test(targetUrl)) {
+      setSniffStatus(t("sniff.status.failed", { err: "invalid URL" }), "status-error");
+      return;
+    }
+    if (!window.go?.main?.App?.AutoSniffStream) {
+      setSniffStatus(t("sniff.status.failed", { err: "AutoSniffStream unavailable" }), "status-error");
+      return;
+    }
+
+    activeAutoSniffMode = mode;
+    if (mode === "window") {
+      if (elements.btnAutoSniffWindowLabel) elements.btnAutoSniffWindowLabel.textContent = t("sniff.btn.cancel");
+      if (elements.btnAutoSniffHeadless) elements.btnAutoSniffHeadless.disabled = true;
+      setSniffStatus(t("sniff.status.window"), "status-loading");
+    } else {
+      if (elements.btnAutoSniffHeadlessLabel) elements.btnAutoSniffHeadlessLabel.textContent = t("sniff.btn.cancel");
+      if (elements.btnAutoSniffWindow) elements.btnAutoSniffWindow.disabled = true;
+      setSniffStatus(t("sniff.status.headless"), "status-loading");
+    }
+
+    try {
+      const result = await window.go.main.App.AutoSniffStream(targetUrl, mode);
+      const captured = result?.streamUrl || result?.rawUrl || "";
+      if (!captured) {
+        throw new Error("no .m3u8 URL captured");
+      }
+      const decorated = decorateSupJavStreamUrl(captured);
+      resetAutoSniffButtons();
+      setSniffStatus(t("sniff.status.success"), "status-success");
+      setTimeout(() => {
+        closeSupJavTutorialModal();
+        if (elements.urlInput) elements.urlInput.value = decorated;
+        updatePlatformBadge(decorated);
+        analyzeSingleVideo();
+      }, 350);
+    } catch (err) {
+      const errMsg = String(err?.message || err);
+      const wasActive = Boolean(activeAutoSniffMode);
+      resetAutoSniffButtons();
+      if (!wasActive || errMsg.includes("已取消自动抓流")) {
+        setSniffStatus("", "");
+        return;
+      }
+      if (errMsg.includes("CLOUDFLARE_CHALLENGE_DETECTED")) {
+        setSniffStatus(t("sniff.status.challenge"), "status-error");
+      } else {
+        setSniffStatus(t("sniff.status.failed", { err: errMsg }), "status-error");
+      }
+    }
+  }
+
+  elements.btnAutoSniffWindow?.addEventListener("click", () => triggerAutoSniff("window"));
+  elements.btnAutoSniffHeadless?.addEventListener("click", () => triggerAutoSniff("headless"));
 
   // Action 1: Open verification window
   elements.btnSupjavOpenWindow?.addEventListener("click", async () => {
@@ -1390,7 +1534,7 @@ function renderResolutionOptions(metaData) {
 }
 
 async function startDownloadAfterResolution() {
-  const rawUrl = elements.urlInput.value.trim();
+  const rawUrl = (state.currentMetaData && state.currentMetaData.url) || elements.urlInput.value.trim();
   if (!rawUrl) return;
 
   const btn = elements.resConfirmDownloadBtn;
@@ -1518,6 +1662,53 @@ window.resumeTaskFromQueue = async function (taskId) {
     console.warn("Resume task error:", err);
   }
 };
+
+function confirmClearQueue(pendingCount, doneOrFailedCount) {
+  return new Promise((resolve) => {
+    const modal = document.getElementById("confirm-clear-queue-modal");
+    if (!modal) {
+      const ok = window.confirm(t("clear.queue.message", { n: pendingCount }));
+      resolve(ok ? "all" : "cancel");
+      return;
+    }
+    const textEl = document.getElementById("clear-queue-modal-text");
+    const btnCancel = document.getElementById("btn-clear-queue-cancel");
+    const btnClose = document.getElementById("btn-close-clear-queue-modal");
+    const btnDoneOnly = document.getElementById("btn-clear-queue-done-only");
+    const btnAll = document.getElementById("btn-clear-queue-all");
+
+    if (textEl) {
+      textEl.textContent = t("clear.queue.message", { n: pendingCount });
+    }
+    if (btnDoneOnly) {
+      btnDoneOnly.classList.toggle("hidden", doneOrFailedCount <= 0);
+    }
+
+    function finish(choice) {
+      modal.classList.add("hidden");
+      btnCancel?.removeEventListener("click", onCancel);
+      btnClose?.removeEventListener("click", onCancel);
+      btnDoneOnly?.removeEventListener("click", onDoneOnly);
+      btnAll?.removeEventListener("click", onAll);
+      modal.removeEventListener("click", onBackdrop);
+      document.removeEventListener("keydown", onKeyDown);
+      resolve(choice);
+    }
+    function onCancel() { finish("cancel"); }
+    function onDoneOnly() { finish("done_only"); }
+    function onAll() { finish("all"); }
+    function onBackdrop(e) { if (e.target === modal) finish("cancel"); }
+    function onKeyDown(e) { if (e.key === "Escape") finish("cancel"); }
+
+    btnCancel?.addEventListener("click", onCancel);
+    btnClose?.addEventListener("click", onCancel);
+    btnDoneOnly?.addEventListener("click", onDoneOnly);
+    btnAll?.addEventListener("click", onAll);
+    modal.addEventListener("click", onBackdrop);
+    document.addEventListener("keydown", onKeyDown);
+    modal.classList.remove("hidden");
+  });
+}
 
 function confirmDeleteTask(taskId) {
   return new Promise((resolve) => {

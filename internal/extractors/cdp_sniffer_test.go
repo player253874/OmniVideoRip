@@ -1,0 +1,233 @@
+package extractors
+
+import (
+	"bufio"
+	"context"
+	"encoding/binary"
+	"encoding/json"
+	"io"
+	"net"
+	"os"
+	"strings"
+	"testing"
+	"time"
+)
+
+func TestCDPSnifferURLAndChallengeGuards(t *testing.T) {
+	if !isSniffableM3U8URL("https://c.surrit.com/abc/playlist.m3u8") {
+		t.Fatalf("expected playlist.m3u8 to be sniffable")
+	}
+	if !isSniffableM3U8URL("https://cdn.example.com/hls/720p/video.m3u8?token=123") {
+		t.Fatalf("expected query-bearing video.m3u8 to be sniffable")
+	}
+	if isSniffableM3U8URL("https://cdn.example.com/preview/preview.m3u8") {
+		t.Fatalf("expected preview.m3u8 to be ignored")
+	}
+	if isSniffableM3U8URL("http://127.0.0.1/test.m3u8") {
+		t.Fatalf("expected loopback URL to be rejected")
+	}
+
+	if !isAntiBotChallengeURL("https://challenges.cloudflare.com/turnstile/v0/api.js") {
+		t.Fatalf("expected cloudflare turnstile URL to be detected as anti-bot challenge")
+	}
+	if !isAntiBotChallengeTitle("Just a moment...") {
+		t.Fatalf("expected 'Just a moment...' to be detected as anti-bot challenge title")
+	}
+
+	decorated := buildDecoratedSniffedURL(
+		"https://c.surrit.com/u/playlist.m3u8",
+		"https://missav.live/fc2-ppv-4973824",
+		"https://missav.live",
+		"FC2-PPV-4973824",
+	)
+	clean, ref, orig, title, ok := parseDirectM3U8WithOrigin(decorated)
+	if !ok || clean != "https://c.surrit.com/u/playlist.m3u8" || ref != "https://missav.live/fc2-ppv-4973824" || orig != "https://missav.live" || title != "FC2-PPV-4973824" {
+		t.Fatalf("roundtrip parseDirectM3U8WithOrigin mismatch: clean=%q ref=%q orig=%q title=%q ok=%v", clean, ref, orig, title, ok)
+	}
+}
+
+func startMockCDPServer(t *testing.T, handler func(conn net.Conn, send func(v interface{}))) string {
+	t.Helper()
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = ln.Close() })
+
+	go func() {
+		conn, err := ln.Accept()
+		if err != nil {
+			return
+		}
+		defer conn.Close()
+
+		br := bufio.NewReader(conn)
+		var wsKey string
+		for {
+			line, err := br.ReadString('\n')
+			if err != nil {
+				return
+			}
+			trimmed := strings.TrimSpace(line)
+			if trimmed == "" {
+				break
+			}
+			if strings.HasPrefix(strings.ToLower(trimmed), "sec-websocket-key:") {
+				wsKey = strings.TrimSpace(trimmed[len("sec-websocket-key:"):])
+			}
+		}
+		resp := "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: " + computeWSAccept(wsKey) + "\r\n\r\n"
+		if _, err := conn.Write([]byte(resp)); err != nil {
+			return
+		}
+
+		// Drain incoming client frames in background.
+		go func() {
+			_, _ = io.Copy(io.Discard, br)
+		}()
+
+		send := func(v interface{}) {
+			payload, _ := json.Marshal(v)
+			var hdr []byte
+			hdr = append(hdr, 0x81) // FIN + text frame
+			n := len(payload)
+			if n < 126 {
+				hdr = append(hdr, byte(n))
+			} else {
+				hdr = append(hdr, 126, byte(n>>8), byte(n))
+			}
+			_, _ = conn.Write(hdr)
+			_, _ = conn.Write(payload)
+		}
+
+		handler(conn, send)
+		time.Sleep(300 * time.Millisecond)
+	}()
+
+	return "ws://" + ln.Addr().String() + "/devtools/page/test"
+}
+
+func TestObserveCDPForM3U8CapturesMasterAndStopsOnHeadlessChallenge(t *testing.T) {
+	// 1. Headless mode captures master playlist with Referer/Origin.
+	wsURL := startMockCDPServer(t, func(_ net.Conn, send func(v interface{})) {
+		time.Sleep(40 * time.Millisecond)
+		send(map[string]interface{}{
+			"method": "Network.requestWillBeSent",
+			"params": map[string]interface{}{
+				"documentURL": "https://missav.live/fc2-ppv-4973824",
+				"request": map[string]interface{}{
+					"url": "https://c.surrit.com/ad078744/playlist.m3u8",
+					"headers": map[string]string{
+						"Referer": "https://missav.live/",
+						"Origin":  "https://missav.live",
+					},
+				},
+			},
+		})
+	})
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	ws, err := dialCDPWebSocket(ctx, wsURL)
+	if err != nil {
+		t.Fatalf("dialCDPWebSocket failed: %v", err)
+	}
+	defer ws.Close()
+
+	stream, err := observeCDPForM3U8(ctx, ws, "https://missav.live/fc2-ppv-4973824", false)
+	if err != nil {
+		t.Fatalf("observeCDPForM3U8 headless failed: %v", err)
+	}
+	if stream.RawURL != "https://c.surrit.com/ad078744/playlist.m3u8" || stream.Referer != "https://missav.live/" || stream.Origin != "https://missav.live" {
+		t.Fatalf("unexpected captured stream: %+v", stream)
+	}
+
+	// 2. Headless mode immediately stops on anti-bot challenge without attempting bypass.
+	challengeURL := startMockCDPServer(t, func(_ net.Conn, send func(v interface{})) {
+		time.Sleep(40 * time.Millisecond)
+		send(map[string]interface{}{
+			"method": "Network.requestWillBeSent",
+			"params": map[string]interface{}{
+				"documentURL": "https://supjav.com/12345.html",
+				"request": map[string]interface{}{
+					"url":     "https://challenges.cloudflare.com/turnstile/v0/api.js",
+					"headers": map[string]string{},
+				},
+			},
+		})
+	})
+	ws2, err := dialCDPWebSocket(ctx, challengeURL)
+	if err != nil {
+		t.Fatalf("dialCDPWebSocket(2) failed: %v", err)
+	}
+	defer ws2.Close()
+
+	if _, err := observeCDPForM3U8(ctx, ws2, "https://supjav.com/12345.html", false); err == nil || !strings.Contains(err.Error(), "CLOUDFLARE_CHALLENGE_DETECTED") {
+		t.Fatalf("expected CLOUDFLARE_CHALLENGE_DETECTED in headless mode, got: %v", err)
+	}
+
+	// 3. Interactive window mode waits through user-solved challenge until real .m3u8 fires.
+	interactiveURL := startMockCDPServer(t, func(_ net.Conn, send func(v interface{})) {
+		time.Sleep(30 * time.Millisecond)
+		send(map[string]interface{}{
+			"method": "Network.requestWillBeSent",
+			"params": map[string]interface{}{
+				"documentURL": "https://missav.live/en/fc2-ppv-4989361",
+				"request": map[string]interface{}{
+					"url":     "https://challenges.cloudflare.com/turnstile/v0/api.js",
+					"headers": map[string]string{},
+				},
+			},
+		})
+		time.Sleep(60 * time.Millisecond)
+		send(map[string]interface{}{
+			"method": "Network.requestWillBeSent",
+			"params": map[string]interface{}{
+				"documentURL": "https://missav.live/en/fc2-ppv-4989361",
+				"request": map[string]interface{}{
+					"url": "https://c.surrit.com/1d335a00/720p/video.m3u8",
+					"headers": map[string]string{
+						"Referer": "https://missav.live/",
+						"Origin":  "https://missav.live",
+					},
+				},
+			},
+		})
+	})
+	ws3, err := dialCDPWebSocket(ctx, interactiveURL)
+	if err != nil {
+		t.Fatalf("dialCDPWebSocket(3) failed: %v", err)
+	}
+	defer ws3.Close()
+
+	stream3, err := observeCDPForM3U8(ctx, ws3, "https://missav.live/en/fc2-ppv-4989361", true)
+	if err != nil {
+		t.Fatalf("observeCDPForM3U8 interactive failed: %v", err)
+	}
+	if stream3.RawURL != "https://c.surrit.com/1d335a00/720p/video.m3u8" || stream3.Mode != "window" {
+		t.Fatalf("unexpected interactive stream: %+v", stream3)
+	}
+	_ = binary.BigEndian
+}
+
+func TestLiveMissAVDirectAndHeadlessSniff(t *testing.T) {
+	if os.Getenv("OMNIVIDEORIP_LIVE_TESTS") != "1" {
+		t.Skip("set OMNIVIDEORIP_LIVE_TESTS=1 to run live MissAV/CDP verification")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+
+	target := "https://missav.live/fc2-ppv-4973824"
+	if meta, err := AnalyzeMissAV(ctx, target); err != nil {
+		t.Logf("Direct AnalyzeMissAV returned (may be TLS/CF gated): %v", err)
+	} else {
+		t.Logf("Direct AnalyzeMissAV OK: title=%q formats=%d", meta.Title, len(meta.Formats))
+	}
+
+	sniffed, err := SniffM3U8Headless(ctx, target, 18*time.Second)
+	if err != nil {
+		t.Logf("Headless CDP sniff returned: %v", err)
+		return
+	}
+	t.Logf("Headless CDP sniff OK: raw=%s ref=%s orig=%s title=%q", sniffed.RawURL, sniffed.Referer, sniffed.Origin, sniffed.Title)
+}

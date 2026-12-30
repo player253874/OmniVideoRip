@@ -4,6 +4,17 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v2.0.0 (2026-12-31)
+
+### Added
+- **Zero-F12 CDP Automatic `.m3u8` Stream Sniffer (`internal/extractors/cdp_sniffer.go`, `app.go`, `frontend/src/`)**: Built a zero-dependency pure-Go Chrome DevTools Protocol (CDP) network observer using the local Edge/Chrome browser. Supports both **Silent Background Capture** (attempts headless `.m3u8` sniffing and stops immediately if human verification is detected) and **Interactive Window Auto-Capture** (opens a dedicated window where passing verification or clicking Play automatically captures the `.m3u8` URL, `Referer`, `Origin`, and title, closes the window, and fills the app without manual F12 / Network filtering / Copy-Paste).
+- **Safe Queue Clearing with Confirmation (`app.go`, `internal/executor/executor.go`, `frontend/src/`)**: Scoped the "Clear Queue & Cache" button strictly to non-running queue items (`ClearQueueTasks`) so active downloads and their caches are never interrupted. When queued or paused (in-progress) tasks exist, a confirmation modal lets users choose between clearing only completed/failed items or clearing all non-running queue items and caches.
+
+### Fixed
+- **MissAV `c.surrit.com` Primary Host & `missav123.com` Mirror Support (`internal/extractors/missav.go`, `hls.go`, `router.go`, `internal/tasks/store.go`)**: Prioritized `c.surrit.com` over `surrit.com` (whose legacy origin returns HTTP 403 for variant playlists), added `missav123.com` mirror support, and ensured resolution confirmation submits the resolved stream URL (`state.currentMetaData.url`).
+
+---
+
 ## v1.9.0 (2026-12-28)
 
 ### Added

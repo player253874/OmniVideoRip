@@ -195,6 +195,79 @@ func TestClearAllTasksAndCaches(t *testing.T) {
 	}
 }
 
+func TestClearQueueTasksPreservesRunningAndRespectsIncludePending(t *testing.T) {
+	store := tasks.NewStore()
+	tempDir := t.TempDir()
+	taskExecutor := executor.New(log.New(io.Discard, "", 0), store, tempDir, "", "")
+	app := &App{
+		taskStore:    store,
+		taskExecutor: taskExecutor,
+		paths:        config.Paths{DownloadsDir: tempDir},
+	}
+
+	runningTask, _ := store.Create(tasks.CreateTaskRequest{URL: "https://missav.live/run-001", OutputDir: tempDir})
+	store.SetStatus(runningTask.ID, tasks.StatusRunning, "正在下载...")
+
+	pausedTask, _ := store.Create(tasks.CreateTaskRequest{URL: "https://missav.live/pause-002", OutputDir: tempDir})
+	store.SetStatus(pausedTask.ID, tasks.StatusPaused, "已暂停")
+
+	failedTask, _ := store.Create(tasks.CreateTaskRequest{URL: "https://missav.live/fail-003", OutputDir: tempDir})
+	store.Fail(failedTask.ID, "download_failed", "error")
+
+	completedTask, _ := store.Create(tasks.CreateTaskRequest{URL: "https://missav.live/done-004", OutputDir: tempDir})
+	store.Complete(completedTask.ID, filepath.Join(tempDir, "done.mp4"), "完成")
+
+	cRun := extractors.GetTaskResumeDir(tempDir, runningTask.Platform, runningTask.URL)
+	cPause := extractors.GetTaskResumeDir(tempDir, pausedTask.Platform, pausedTask.URL)
+	cFail := extractors.GetTaskResumeDir(tempDir, failedTask.Platform, failedTask.URL)
+	for _, dir := range []string{cRun, cPause, cFail} {
+		_ = os.MkdirAll(dir, 0755)
+	}
+
+	// 1. Clear completed/failed only: running and paused tasks + their caches must remain untouched.
+	if err := app.ClearQueueTasks(false); err != nil {
+		t.Fatalf("ClearQueueTasks(false) failed: %v", err)
+	}
+	if _, ok := store.Get(runningTask.ID); !ok {
+		t.Fatalf("running task was unexpectedly deleted by ClearQueueTasks(false)")
+	}
+	if _, ok := store.Get(pausedTask.ID); !ok {
+		t.Fatalf("paused task was unexpectedly deleted by ClearQueueTasks(false)")
+	}
+	if _, ok := store.Get(failedTask.ID); ok {
+		t.Fatalf("failed task should have been cleared")
+	}
+	if _, ok := store.Get(completedTask.ID); ok {
+		t.Fatalf("completed task should have been cleared")
+	}
+	if _, err := os.Stat(cRun); err != nil {
+		t.Fatalf("running task cache was unexpectedly removed")
+	}
+	if _, err := os.Stat(cPause); err != nil {
+		t.Fatalf("paused task cache was unexpectedly removed")
+	}
+	if _, err := os.Stat(cFail); !os.IsNotExist(err) {
+		t.Fatalf("failed task cache should have been cleaned")
+	}
+
+	// 2. Clear including pending/paused: paused task + cache cleared, running task + cache STILL preserved.
+	if err := app.ClearQueueTasks(true); err != nil {
+		t.Fatalf("ClearQueueTasks(true) failed: %v", err)
+	}
+	if _, ok := store.Get(runningTask.ID); !ok {
+		t.Fatalf("running task was unexpectedly deleted by ClearQueueTasks(true)")
+	}
+	if _, ok := store.Get(pausedTask.ID); ok {
+		t.Fatalf("paused task should have been cleared by ClearQueueTasks(true)")
+	}
+	if _, err := os.Stat(cRun); err != nil {
+		t.Fatalf("running task cache was unexpectedly removed by ClearQueueTasks(true)")
+	}
+	if _, err := os.Stat(cPause); !os.IsNotExist(err) {
+		t.Fatalf("paused task cache should have been cleaned by ClearQueueTasks(true)")
+	}
+}
+
 func TestGetSystemLocale(t *testing.T) {
 	app := &App{}
 	locale := app.GetSystemLocale()

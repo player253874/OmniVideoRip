@@ -360,7 +360,7 @@ func detectPlatform(host string) (string, bool) {
 		return "bilibili", true
 	case matchesHost(normalizedHost, "ggjav.com"), matchesHost(normalizedHost, "ggjav.tv"):
 		return "ggjav", true
-	case matchesHost(normalizedHost, "missav.ws"), matchesHost(normalizedHost, "missav.live"), matchesHost(normalizedHost, "missav.ai"), matchesHost(normalizedHost, "missav.com"):
+	case matchesHost(normalizedHost, "missav.ws"), matchesHost(normalizedHost, "missav.live"), matchesHost(normalizedHost, "missav123.com"), matchesHost(normalizedHost, "missav.ai"), matchesHost(normalizedHost, "missav.com"):
 		return "missav", true
 	case matchesHost(normalizedHost, "rou.video"):
 		return "rouvideo", true

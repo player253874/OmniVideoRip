@@ -628,6 +628,27 @@ body {
   color: #fbbf24;
 }
 
+.clear-queue-modal-dialog {
+  max-width: 520px;
+}
+
+.clear-queue-modal-footer {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.supjav-status-text.status-loading {
+  color: #38bdf8;
+}
+
+.supjav-status-text.status-error {
+  color: #fbbf24;
+}
+
+.supjav-status-text.status-success {
+  color: #34d399;
+}
+
 .batch-quality-group {
   display: flex;
   align-items: center;

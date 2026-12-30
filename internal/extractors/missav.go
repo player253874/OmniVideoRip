@@ -27,7 +27,7 @@ func fetchMissAVPageWithFallback(ctx context.Context, client *http.Client, rawUR
 		return nil, rawURL, err
 	}
 
-	domains := []string{"missav.live", "missav.ws", "missav.ai", "missav.com"}
+	domains := []string{"missav.live", "missav123.com", "missav.ws", "missav.ai", "missav.com"}
 	// Put requested domain first
 	reqHost := strings.ToLower(parsed.Host)
 	var orderedDomains []string
@@ -72,7 +72,7 @@ func fetchMissAVPageWithFallback(ctx context.Context, client *http.Client, rawUR
 		}
 	}
 
-	return nil, rawURL, fmt.Errorf("无法获取 MissAV 视频页面 (已尝试全部镜像域名与路径): %w", lastErr)
+	return nil, rawURL, fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 无法获取 MissAV 视频页面 (已尝试全部镜像域名与路径): %w", lastErr)
 }
 
 func AnalyzeMissAV(ctx context.Context, pageURL string) (VideoMetaData, error) {
@@ -103,36 +103,44 @@ func AnalyzeMissAV(ctx context.Context, pageURL string) (VideoMetaData, error) {
 		{FormatID: "best", Resolution: "最佳画质 (自动匹配最高分辨率)", Extension: "mp4", Note: "原生多线程并发直下 (推荐)"},
 	}
 
+	surritHosts := []string{"c.surrit.com", "surrit.com"}
 	seen := make(map[string]bool)
 	refOrigin := originFromURL(finalURL)
 	refHeader := finalURL
 	if refOrigin != "" {
 		refHeader = refOrigin + "/"
 	}
+	foundMaster := false
 	for _, uid := range uuidPattern.FindAllString(html, -1) {
 		if seen[uid] {
 			continue
 		}
 		seen[uid] = true
-		masterURL := fmt.Sprintf("https://surrit.com/%s/playlist.m3u8", uid)
-		master, fetchErr := fetchHLSBytes(ctx, client, masterURL, refHeader, refOrigin, maxPlaylistBytes)
-		if fetchErr != nil {
-			continue
+		for _, surritHost := range surritHosts {
+			masterURL := fmt.Sprintf("https://%s/%s/playlist.m3u8", surritHost, uid)
+			master, fetchErr := fetchHLSBytes(ctx, client, masterURL, refHeader, refOrigin, maxPlaylistBytes)
+			if fetchErr != nil {
+				continue
+			}
+			masterText := string(master)
+			if strings.Contains(masterText, "#EXTM3U") {
+				if strings.Contains(masterText, "1920x1080") || strings.Contains(masterText, "1080p") {
+					formats = append(formats, VideoFormatOption{FormatID: "1080p", Resolution: "1080P 全高清", Extension: "mp4", Note: "1920x1080 原画"})
+				}
+				if strings.Contains(masterText, "1280x720") || strings.Contains(masterText, "720p") {
+					formats = append(formats, VideoFormatOption{FormatID: "720p", Resolution: "720P 高清", Extension: "mp4", Note: "1280x720 高清"})
+				}
+				if strings.Contains(masterText, "854x480") || strings.Contains(masterText, "842x480") || strings.Contains(masterText, "480p") {
+					formats = append(formats, VideoFormatOption{FormatID: "480p", Resolution: "480P 标清", Extension: "mp4", Note: "854x480 标清"})
+				}
+				if strings.Contains(masterText, "640x360") || strings.Contains(masterText, "360p") {
+					formats = append(formats, VideoFormatOption{FormatID: "360p", Resolution: "360P 流畅", Extension: "mp4", Note: "640x360 流畅"})
+				}
+				foundMaster = true
+				break
+			}
 		}
-		masterText := string(master)
-		if strings.Contains(masterText, "#EXTM3U") {
-			if strings.Contains(masterText, "1920x1080") || strings.Contains(masterText, "1080p") {
-				formats = append(formats, VideoFormatOption{FormatID: "1080p", Resolution: "1080P 全高清", Extension: "mp4", Note: "1920x1080 原画"})
-			}
-			if strings.Contains(masterText, "1280x720") || strings.Contains(masterText, "720p") {
-				formats = append(formats, VideoFormatOption{FormatID: "720p", Resolution: "720P 高清", Extension: "mp4", Note: "1280x720 高清"})
-			}
-			if strings.Contains(masterText, "842x480") || strings.Contains(masterText, "480p") {
-				formats = append(formats, VideoFormatOption{FormatID: "480p", Resolution: "480P 标清", Extension: "mp4", Note: "842x480 标清"})
-			}
-			if strings.Contains(masterText, "640x360") || strings.Contains(masterText, "360p") {
-				formats = append(formats, VideoFormatOption{FormatID: "360p", Resolution: "360P 流畅", Extension: "mp4", Note: "640x360 流畅"})
-			}
+		if foundMaster {
 			break
 		}
 	}
@@ -184,37 +192,45 @@ func DownloadMissAVWithFormat(ctx context.Context, pageURL, outDir, ffmpegPath, 
 		return "", fmt.Errorf("未在页面中找到有效的 HLS 视频切片 ID")
 	}
 
+	surritHosts := []string{"c.surrit.com", "surrit.com"}
 	var mediaPlaylistURL string
+	var playlistBytes []byte
 	refOrigin := originFromURL(finalURL)
 	refHeader := finalURL
 	if refOrigin != "" {
 		refHeader = refOrigin + "/"
 	}
 	for _, id := range uniqueUUIDs {
-		masterURL := fmt.Sprintf("https://surrit.com/%s/playlist.m3u8", id)
-		master, fetchErr := fetchHLSBytes(ctx, client, masterURL, refHeader, refOrigin, maxPlaylistBytes)
-		if fetchErr != nil || !strings.Contains(string(master), "#EXTM3U") {
-			continue
+		for _, surritHost := range surritHosts {
+			masterURL := fmt.Sprintf("https://%s/%s/playlist.m3u8", surritHost, id)
+			master, fetchErr := fetchHLSBytes(ctx, client, masterURL, refHeader, refOrigin, maxPlaylistBytes)
+			if fetchErr != nil || !strings.Contains(string(master), "#EXTM3U") {
+				continue
+			}
+			qualityPath := parseQualityM3U8(string(master), formatID)
+			if qualityPath == "" {
+				continue
+			}
+			candidateMediaURL, resolveErr := resolveURL(masterURL, qualityPath)
+			if resolveErr != nil {
+				continue
+			}
+			if progressCb != nil {
+				progressCb(15, "正在获取视频切片索引...")
+			}
+			plBytes, plErr := fetchHLSBytes(ctx, client, candidateMediaURL, refHeader, refOrigin, maxPlaylistBytes)
+			if plErr == nil && strings.Contains(string(plBytes), "#EXTM3U") {
+				mediaPlaylistURL = candidateMediaURL
+				playlistBytes = plBytes
+				break
+			}
 		}
-		qualityPath := parseQualityM3U8(string(master), formatID)
-		if qualityPath == "" {
-			continue
-		}
-		mediaPlaylistURL, err = resolveURL(masterURL, qualityPath)
-		if err == nil {
+		if mediaPlaylistURL != "" {
 			break
 		}
 	}
-	if mediaPlaylistURL == "" {
+	if mediaPlaylistURL == "" || len(playlistBytes) == 0 {
 		return "", fmt.Errorf("无法解析 Surrit HLS 播放切片")
-	}
-
-	if progressCb != nil {
-		progressCb(15, "正在获取视频切片索引...")
-	}
-	playlistBytes, err := fetchHLSBytes(ctx, client, mediaPlaylistURL, refHeader, refOrigin, maxPlaylistBytes)
-	if err != nil {
-		return "", fmt.Errorf("获取切片清单失败: %w", err)
 	}
 	segmentURLs, err := parseSegmentURLs(mediaPlaylistURL, string(playlistBytes))
 	if err != nil {

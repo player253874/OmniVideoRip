@@ -23,7 +23,7 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
-const appVersion = "1.9.0"
+const appVersion = "2.0.0"
 
 type AppConfig struct {
 	DownloadDir              string `json:"downloadDir"`
@@ -61,8 +61,10 @@ type App struct {
 	normalizeMixedRes bool
 	updatedExePath    string
 
-	verMu      sync.RWMutex
-	cachedInfo *VersionInfo
+	verMu       sync.RWMutex
+	cachedInfo  *VersionInfo
+	sniffMu     sync.Mutex
+	sniffCancel context.CancelFunc
 }
 
 func NewApp() *App {
@@ -522,6 +524,50 @@ func (a *App) OpenSupJavVerificationWindow(rawURL string) error {
 	return nil
 }
 
+// AutoSniffStream launches an isolated Chromium/Edge CDP session to automatically capture the .m3u8 URL
+// and Referer/Origin headers. mode="headless" runs silently in the background (stopping immediately if
+// anti-bot verification is encountered); mode="window" opens a visible window so the user can pass any
+// check or click play without opening DevTools (F12).
+func (a *App) AutoSniffStream(rawURL, mode string) (extractors.SniffedStream, error) {
+	if a.ctx == nil {
+		return extractors.SniffedStream{}, fmt.Errorf("application not ready")
+	}
+	if err := extractors.ValidateHTTPURL(rawURL); err != nil {
+		return extractors.SniffedStream{}, err
+	}
+
+	a.sniffMu.Lock()
+	if a.sniffCancel != nil {
+		a.sniffCancel()
+	}
+	sniffCtx, cancel := context.WithCancel(a.ctx)
+	a.sniffCancel = cancel
+	a.sniffMu.Unlock()
+
+	defer func() {
+		cancel()
+		a.sniffMu.Lock()
+		a.sniffCancel = nil
+		a.sniffMu.Unlock()
+	}()
+
+	if strings.EqualFold(strings.TrimSpace(mode), "headless") {
+		return extractors.SniffM3U8Headless(sniffCtx, rawURL, 16*time.Second)
+	}
+	return extractors.SniffM3U8InteractiveWindow(sniffCtx, rawURL, 180*time.Second)
+}
+
+// CancelAutoSniff cancels any active CDP stream sniffing session and closes its browser window.
+func (a *App) CancelAutoSniff() {
+	a.sniffMu.Lock()
+	cancel := a.sniffCancel
+	a.sniffCancel = nil
+	a.sniffMu.Unlock()
+	if cancel != nil {
+		cancel()
+	}
+}
+
 func (a *App) OpenURLInBrowser(rawURL string) error {
 	if a.ctx == nil {
 		return fmt.Errorf("application not ready")
@@ -766,6 +812,80 @@ func (a *App) DeleteTask(taskId string) (bool, error) {
 	return true, nil
 }
 
+// ClearQueueTasks clears non-running queue items while keeping all actively downloading tasks untouched.
+// When includePending is false, only completed and failed tasks are removed (queued/paused tasks are preserved).
+// When includePending is true, queued/paused tasks and their unfinished resume caches are also cleared.
+func (a *App) ClearQueueTasks(includePending bool) error {
+	a.taskMu.Lock()
+	defer a.taskMu.Unlock()
+	if a.taskStore == nil {
+		return fmt.Errorf("application is not ready")
+	}
+
+	isRunningStatus := func(status tasks.Status) bool {
+		return status == tasks.StatusRunning || status == "downloading" || status == "merging"
+	}
+	isPendingStatus := func(status tasks.Status) bool {
+		return status == tasks.StatusQueued ||
+			status == "pending" ||
+			status == tasks.StatusPaused ||
+			status == tasks.StatusCheckingDependencies ||
+			status == tasks.StatusWaitingForSidecars
+	}
+
+	allTasks := a.taskStore.List()
+	activeCacheKeys := make(map[string]bool)
+	var targets []tasks.Task
+	targetIDs := make(map[string]bool)
+
+	for _, t := range allTasks {
+		active := isRunningStatus(t.Status) || (a.taskExecutor != nil && a.taskExecutor.IsTaskActive(t.ID))
+		if active {
+			outDir := t.OutputDir
+			if outDir == "" {
+				outDir = a.paths.DownloadsDir
+			}
+			activeCacheKeys[strings.ToLower(filepath.Clean(outDir))+"\n"+t.URL] = true
+			continue
+		}
+		if !includePending && isPendingStatus(t.Status) {
+			continue
+		}
+		targets = append(targets, t)
+		targetIDs[t.ID] = true
+	}
+
+	if len(targets) == 0 {
+		return nil
+	}
+
+	if a.taskExecutor != nil {
+		a.taskExecutor.RemovePendingTasks(targetIDs)
+	}
+
+	for _, t := range targets {
+		if t.Status != tasks.StatusCompleted {
+			outDir := t.OutputDir
+			if outDir == "" {
+				outDir = a.paths.DownloadsDir
+			}
+			cacheKey := strings.ToLower(filepath.Clean(outDir)) + "\n" + t.URL
+			if !activeCacheKeys[cacheKey] {
+				if err := extractors.CleanupTaskResumeCache(outDir, t.Platform, t.URL); err != nil && a.logger != nil {
+					a.logger.Printf("Warning: resume cache cleanup for cleared task %s failed: %v", t.ID, err)
+				}
+			}
+		}
+		if _, err := a.taskStore.DeleteWithError(t.ID); err != nil {
+			return fmt.Errorf("delete cleared task %s: %w", t.ID, err)
+		}
+		if a.ctx != nil {
+			runtime.EventsEmit(a.ctx, "task:deleted", t.ID)
+		}
+	}
+	return nil
+}
+
 func (a *App) ClearAllTasksAndCaches() error {
 	a.taskMu.Lock()
 	defer a.taskMu.Unlock()
@@ -813,6 +933,7 @@ func (a *App) ClearTasks() error {
 }
 
 func (a *App) OnShutdown(ctx context.Context) {
+	a.CancelAutoSniff()
 	a.taskMu.Lock()
 	defer a.taskMu.Unlock()
 	if a.taskExecutor != nil {

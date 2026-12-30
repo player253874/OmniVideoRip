@@ -146,7 +146,17 @@ func (r *ExtractorRouter) Analyze(ctx context.Context, pageURL string) (VideoMet
 	platform := detectPlatform(pageURL)
 
 	if platform == "missav" {
-		return AnalyzeMissAV(ctx, pageURL)
+		meta, err := AnalyzeMissAV(ctx, pageURL)
+		if err == nil {
+			return meta, nil
+		}
+		// Fallback to silent headless CDP network observation (stops immediately if anti-bot CAPTCHA is present).
+		if sniffed, sniffErr := SniffM3U8Headless(ctx, pageURL, 14*time.Second); sniffErr == nil && sniffed.StreamURL != "" {
+			res := analyzeDirectM3U8(sniffed.StreamURL, sniffed.Title)
+			res.Platform = "missav"
+			return res, nil
+		}
+		return VideoMetaData{}, err
 	}
 	if platform == "ggjav" {
 		return AnalyzeGGJav(ctx, pageURL)
@@ -664,7 +674,7 @@ func detectPlatform(rawURL string) string {
 	host := strings.ToLower(parsed.Hostname())
 
 	switch {
-	case matchesDomain(host, "missav.ws"), matchesDomain(host, "missav.live"), matchesDomain(host, "missav.ai"), matchesDomain(host, "missav.com"):
+	case matchesDomain(host, "missav.ws"), matchesDomain(host, "missav.live"), matchesDomain(host, "missav123.com"), matchesDomain(host, "missav.ai"), matchesDomain(host, "missav.com"):
 		return "missav"
 	case matchesDomain(host, "ggjav.com"), matchesDomain(host, "ggjav.tv"):
 		return "ggjav"
