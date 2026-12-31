@@ -154,6 +154,156 @@ func isHLSMimeType(mimeType string) bool {
 		strings.Contains(lower, "x-mpegurl")
 }
 
+func shouldSkipAutoPlayTarget(targetURL string) bool {
+	lower := strings.ToLower(strings.TrimSpace(targetURL))
+	if lower == "" || strings.HasPrefix(lower, "about:") || strings.HasPrefix(lower, "chrome:") || strings.HasPrefix(lower, "edge:") || strings.HasPrefix(lower, "devtools:") {
+		return true
+	}
+	if isAntiBotChallengeURL(lower) {
+		return true
+	}
+	for _, adToken := range []string{
+		"doubleclick.net",
+		"googlesyndication.com",
+		"googletagmanager.com",
+		"wheelroot.com",
+		"exoclick.com",
+		"juicyads.com",
+		"popads.net",
+		"adsterra.com",
+		"trafficjunky",
+	} {
+		if strings.Contains(lower, adToken) {
+			return true
+		}
+	}
+	return false
+}
+
+// autoPlayMediaJS safely scrolls to the video player and triggers muted playback via standard
+// HTML5/JWPlayer/Plyr/Video.js APIs. It strictly aborts without touching anything if any
+// anti-bot/CAPTCHA/Turnstile challenge is present on the page.
+const autoPlayMediaJS = `(function() {
+  try {
+    var title = (document.title || '').toLowerCase();
+    if (title.indexOf('just a moment') !== -1 || title.indexOf('one moment') !== -1 ||
+        title.indexOf('attention required') !== -1 || title.indexOf('verify you are human') !== -1 ||
+        title.indexOf('请稍候') !== -1 || title.indexOf('請稍候') !== -1 ||
+        title.indexOf('しばらくお待ちください') !== -1) {
+      return 'challenge_present';
+    }
+    if (document.querySelector('iframe[src*="challenges.cloudflare.com"], iframe[src*="recaptcha"], iframe[src*="hcaptcha"], .cf-turnstile, #challenge-form, #cf-wrapper')) {
+      return 'challenge_present';
+    }
+
+    // 1. Scroll lazy-loaded player iframe or video container into view.
+    var playerFrames = document.querySelectorAll('iframe[src], video');
+    for (var i = 0; i < playerFrames.length; i++) {
+      var el = playerFrames[i];
+      var src = (el.getAttribute('src') || '').toLowerCase();
+      if (src.indexOf('challenge') !== -1 || src.indexOf('captcha') !== -1 || src.indexOf('ads') !== -1) {
+        continue;
+      }
+      var rect = el.getBoundingClientRect();
+      if (rect.width >= 260 && rect.height >= 150) {
+        el.scrollIntoView({ behavior: 'instant', block: 'center' });
+        break;
+      }
+    }
+
+    // 2. Try standard JWPlayer API (used by FastStream / FstStream / StreamWish / TVLogy without triggering ad overlays).
+    if (typeof window.jwplayer === 'function') {
+      try {
+        var jw = window.jwplayer();
+        if (jw && typeof jw.play === 'function') {
+          if (typeof jw.setMute === 'function') jw.setMute(true);
+          jw.play(true);
+          return 'jwplayer_play';
+        }
+      } catch (e) {}
+    }
+
+    // 3. Try Plyr / global player instance.
+    if (window.player && typeof window.player.play === 'function') {
+      try {
+        window.player.muted = true;
+        window.player.play();
+        return 'window_player_play';
+      } catch (e) {}
+    }
+
+    // 4. Trigger muted HTML5 <video> playback directly.
+    var videos = document.querySelectorAll('video');
+    for (var v = 0; v < videos.length; v++) {
+      try {
+        videos[v].muted = true;
+        var p = videos[v].play();
+        if (p && typeof p.catch === 'function') p.catch(function(){});
+        return 'html5_video_play';
+      } catch (e) {}
+    }
+
+    // 5. Click well-known open-source player play buttons (strictly excluding ad/captcha nodes).
+    var selectors = [
+      '.jw-icon-display',
+      '.jw-display-icon-container',
+      '.vjs-big-play-button',
+      '.plyr__control--overlaid',
+      '.dplayer-play-icon',
+      '.art-icon-state',
+      'button.play-btn'
+    ];
+    for (var s = 0; s < selectors.length; s++) {
+      var btn = document.querySelector(selectors[s]);
+      if (!btn) continue;
+      var cls = String(btn.className || '').toLowerCase();
+      if (cls.indexOf('ad') !== -1 || cls.indexOf('captcha') !== -1 || cls.indexOf('turnstile') !== -1) continue;
+      var r = btn.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        btn.click();
+        return 'player_button_click:' + selectors[s];
+      }
+    }
+
+    // 6. On server-list pages (e.g. SupJav) with no loaded player iframe yet, select the first HLS-friendly server button once.
+    if (!window.__omniServerClicked) {
+      var servers = document.querySelectorAll('.btn-server');
+      if (servers.length > 0) {
+        var hasLoadedIframe = false;
+        var iframes = document.querySelectorAll('iframe');
+        for (var k = 0; k < iframes.length; k++) {
+          var isrc = (iframes[k].getAttribute('src') || '').toLowerCase();
+          if (isrc.indexOf('http') === 0 && isrc.indexOf('challenge') === -1 && isrc.indexOf('ads') === -1) {
+            var ir = iframes[k].getBoundingClientRect();
+            if (ir.width >= 260 && ir.height >= 150) {
+              hasLoadedIframe = true;
+              break;
+            }
+          }
+        }
+        if (!hasLoadedIframe) {
+          var chosen = servers[0];
+          for (var j = 0; j < servers.length; j++) {
+            var txt = (servers[j].textContent || '').trim().toUpperCase();
+            if (txt === 'FST' || txt === 'TV' || txt === 'SW' || txt === 'VOE') {
+              chosen = servers[j];
+              break;
+            }
+          }
+          window.__omniServerClicked = true;
+          chosen.scrollIntoView({ behavior: 'instant', block: 'center' });
+          chosen.click();
+          return 'server_button_click';
+        }
+      }
+    }
+
+    return 'noop';
+  } catch (err) {
+    return 'err';
+  }
+})()`
+
 func isSniffableHLSResponse(respURL, mimeType string) bool {
 	if isSniffableM3U8URL(respURL) {
 		return true
@@ -517,6 +667,9 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 		capturedTitle   string
 		titleCmdIDs     = make(map[int]bool)
 		attachedTargets = make(map[string]bool)
+		sessionURLs     = make(map[string]string)
+		autoPlayMu      sync.Mutex
+		autoPlayCounts  = make(map[string]int)
 		trackedReqs     = make(map[string]trackedReqMeta)
 		fallbackStream  *SniffedStream
 		fallbackTimer   *time.Timer
@@ -528,6 +681,34 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 		}
 	}
 	defer stopFallbackTimer()
+
+	scheduleAutoPlay := func(sessionID, targetURL string, delay time.Duration) {
+		if targetURL != "" && shouldSkipAutoPlayTarget(targetURL) {
+			return
+		}
+		autoPlayMu.Lock()
+		if autoPlayCounts[sessionID] >= 3 {
+			autoPlayMu.Unlock()
+			return
+		}
+		autoPlayCounts[sessionID]++
+		autoPlayMu.Unlock()
+
+		go func() {
+			timer := time.NewTimer(delay)
+			defer timer.Stop()
+			select {
+			case <-ctx.Done():
+				return
+			case <-timer.C:
+				_, _ = sendCmd(sessionID, "Runtime.evaluate", map[string]interface{}{
+					"expression":    autoPlayMediaJS,
+					"userGesture":   true,
+					"returnByValue": true,
+				})
+			}
+		}()
+	}
 
 	requestTitleFromSession := func(sessionID string) {
 		id, err := sendCmd(sessionID, "Runtime.evaluate", map[string]interface{}{
@@ -706,8 +887,12 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 					if attached.TargetInfo.TargetID != "" {
 						attachedTargets[attached.TargetInfo.TargetID] = true
 					}
+					sessionURLs[attached.SessionID] = attached.TargetInfo.URL
 					// Recursively attach to all nested cross-origin iframes and newly opened pages.
 					_ = enableSessionObservation(attached.SessionID)
+					if attached.TargetInfo.Type == "page" || attached.TargetInfo.Type == "iframe" {
+						scheduleAutoPlay(attached.SessionID, attached.TargetInfo.URL, 1400*time.Millisecond)
+					}
 					if attached.TargetInfo.Type == "page" && strings.TrimSpace(attached.TargetInfo.Title) != "" {
 						if !interactive && isAntiBotChallengeTitle(attached.TargetInfo.Title) {
 							return SniffedStream{}, fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 检测到站点开启了人机验证（%s），无法后台静默抓取，请使用可见窗口手动完成验证后自动抓流", strings.TrimSpace(attached.TargetInfo.Title))
@@ -717,6 +902,9 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 						}
 					}
 				}
+
+			case "Page.loadEventFired":
+				scheduleAutoPlay(env.SessionID, sessionURLs[env.SessionID], 1000*time.Millisecond)
 
 			case "Target.targetInfoChanged":
 				var changed struct {

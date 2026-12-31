@@ -4,6 +4,13 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v2.3.0 (2026-12-31)
+
+### Added
+- **Safe Automatic Scroll-to-Player & Muted Auto-Play for CDP Sniffing (`internal/extractors/cdp_sniffer.go`, `frontend/src/i18n.js`)**: After the video page or embedded player iframe loads (strictly aborting without interaction whenever any anti-bot/CAPTCHA/Turnstile challenge or ad frame is detected), OmniVideoRip automatically scrolls lazy-loaded players into view, triggers standard player APIs (`jwplayer().play(true)`, `window.player.play()`, muted `<video>.play()`) with `userGesture: true` to avoid ad overlays, clicks standard open-source play buttons if needed, and selects an HLS-friendly `.btn-server` line on SupJav when no player iframe has loaded yet.
+
+---
+
 ## v2.2.3 (2026-12-31)
 
 ### Fixed

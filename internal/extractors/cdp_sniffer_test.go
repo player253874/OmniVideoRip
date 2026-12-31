@@ -34,6 +34,12 @@ func TestCDPSnifferURLAndChallengeGuards(t *testing.T) {
 	if !isAntiBotChallengeTitle("Just a moment...") || !isAntiBotChallengeTitle("请稍候...") || !isAntiBotChallengeTitle("請稍候...") {
 		t.Fatalf("expected localized Cloudflare interstitial titles to be detected")
 	}
+	if !shouldSkipAutoPlayTarget("https://challenges.cloudflare.com/turnstile/v0/api.js") || !shouldSkipAutoPlayTarget("https://googleads.g.doubleclick.net/pagead") || !shouldSkipAutoPlayTarget("about:blank") {
+		t.Fatalf("expected anti-bot, ad, and blank targets to be skipped by auto-play")
+	}
+	if shouldSkipAutoPlayTarget("https://faststream.to/e/xyz123") || shouldSkipAutoPlayTarget("https://supjav.com/zh/12345.html") {
+		t.Fatalf("expected valid video/player targets to allow auto-play")
+	}
 	if got := cleanSniffedTitle("请稍候...", "https://missav.live/ja/waaa-722"); got != "MissAV_WAAA-722" {
 		t.Fatalf("cleanSniffedTitle('请稍候...') = %q; want MissAV_WAAA-722", got)
 	}
