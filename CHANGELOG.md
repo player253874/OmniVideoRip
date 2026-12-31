@@ -4,6 +4,13 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v2.3.1 (2026-12-31)
+
+### Fixed
+- **Fragmented `yt-dlp` Download Progress Calculation (`internal/extractors/router.go`, `direct_m3u8.go`, `internal/executor/executor.go`)**: Parsed `(frag X/Y)` fragment counts as the primary progress metric for HLS/DASH streams instead of volatile `~ size` byte estimates, removed the bogus `50%` jump on non-percentage `[download]` status lines, reset progress cleanly when falling back from native HLS to `yt-dlp`, and stopped locking the progress bar permanently at transient high percentages.
+
+---
+
 ## v2.3.0 (2026-12-31)
 
 ### Added

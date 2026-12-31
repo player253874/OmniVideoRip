@@ -451,7 +451,10 @@ func (e *Executor) processTask(taskCtx context.Context, taskID, formatID string)
 				return
 			}
 			item.Status = tasks.StatusRunning
-			if percent > item.Progress {
+			if percent >= 0 {
+				if percent > 100 {
+					percent = 100
+				}
 				item.Progress = percent
 			}
 			item.Message = msg

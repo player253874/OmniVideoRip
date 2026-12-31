@@ -120,6 +120,27 @@ func TestParseYTDLPOutputPath(t *testing.T) {
 	}
 }
 
+func TestParseYTDLPProgress(t *testing.T) {
+	// Fragment ratio must override volatile byte-size estimates (e.g. 92% glitch at frag 4/704).
+	if pct, ok := parseYTDLPProgress("[download] 92.3% of ~ 6.03GiB at 254.51KiB/s ETA 09:40:22 (frag 4/704)"); !ok || pct != 1 {
+		t.Fatalf("frag 4/704 progress = (%d, %v); want (1, true)", pct, ok)
+	}
+	if pct, ok := parseYTDLPProgress("[download] 50.0% of ~ 2.00GiB at 5.00MiB/s (frag 352/704)"); !ok || pct != 49 {
+		t.Fatalf("frag 352/704 progress = (%d, %v); want (49, true)", pct, ok)
+	}
+	// Non-percentage [download] lines must not jump the bar to 50%.
+	if pct, ok := parseYTDLPProgress("[download] Destination: D:\\Downloads\\video.mp4"); !ok || pct != -1 {
+		t.Fatalf("Destination line progress = (%d, %v); want (-1, true)", pct, ok)
+	}
+	// Regular single-file download caps at 99 until merge completes.
+	if pct, ok := parseYTDLPProgress("[download] 100% of 100.00MiB in 00:10"); !ok || pct != 99 {
+		t.Fatalf("100%% line progress = (%d, %v); want (99, true)", pct, ok)
+	}
+	if pct, ok := parseYTDLPProgress("[download]  42.8% of 100.00MiB at 5.00MiB/s"); !ok || pct != 42 {
+		t.Fatalf("42.8%% line progress = (%d, %v); want (42, true)", pct, ok)
+	}
+}
+
 func TestParseBestQualityM3U8(t *testing.T) {
 	playlist := `#EXTM3U
 #EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360

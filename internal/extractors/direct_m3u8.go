@@ -214,6 +214,9 @@ func (r *ExtractorRouter) downloadDirectM3U8(ctx context.Context, playlistURL, r
 		if ctx.Err() != nil {
 			return "", ctx.Err()
 		}
+		if progressCb != nil {
+			progressCb(0, "正在切换兼容下载引擎 (yt-dlp)...")
+		}
 		out, err := r.runYTDLPWithHeaders(ctx, ytPath, ffPath, playlistURL, outDir, formatID, "", pair.Referer, pair.Origin, title, progressCb)
 		if err == nil {
 			return out, nil

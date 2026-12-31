@@ -442,7 +442,50 @@ func (r *ExtractorRouter) DownloadWithFormat(ctx context.Context, pageURL, custo
 	}
 }
 
-var pctRegex = regexp.MustCompile(`\[download\]\s+([0-9\.]+)%`)
+var (
+	pctRegex  = regexp.MustCompile(`\[download\]\s+([0-9\.]+)%`)
+	fragRegex = regexp.MustCompile(`\(frag\s+(\d+)/(\d+)\)`)
+)
+
+// parseYTDLPProgress extracts a stable 0..99 progress percentage from a yt-dlp [download] line.
+// For fragmented HLS/DASH downloads containing "(frag X/Y)", fragment ratio is used instead of
+// yt-dlp's volatile "~ size" byte estimate. Non-percentage status lines return -1 so the caller
+// updates only the message without jumping the progress bar.
+func parseYTDLPProgress(line string) (int, bool) {
+	if !strings.Contains(line, "[download]") {
+		return 0, false
+	}
+	if fm := fragRegex.FindStringSubmatch(line); len(fm) == 3 {
+		cur, err1 := strconv.Atoi(fm[1])
+		total, err2 := strconv.Atoi(fm[2])
+		if err1 == nil && err2 == nil && total > 0 {
+			if cur < 0 {
+				cur = 0
+			}
+			if cur > total {
+				cur = total
+			}
+			pct := (cur * 99) / total
+			if cur > 0 && pct == 0 {
+				pct = 1
+			}
+			return pct, true
+		}
+	}
+	if matches := pctRegex.FindStringSubmatch(line); len(matches) > 1 {
+		if val, err := strconv.ParseFloat(matches[1], 64); err == nil {
+			pct := int(val)
+			if pct < 0 {
+				pct = 0
+			}
+			if pct > 99 {
+				pct = 99
+			}
+			return pct, true
+		}
+	}
+	return -1, true
+}
 
 func getJSRuntimeArgs() []string {
 	if _, err := exec.LookPath("node"); err == nil {
@@ -652,18 +695,8 @@ func (r *ExtractorRouter) runYTDLPWithHeaders(ctx context.Context, ytPath, ffPat
 			continue
 		}
 
-		if strings.Contains(line, "[download]") {
-			matches := pctRegex.FindStringSubmatch(line)
-			if len(matches) > 1 {
-				if val, parseErr := strconv.ParseFloat(matches[1], 64); parseErr == nil {
-					pct := int(val)
-					if progressCb != nil {
-						progressCb(pct, strings.TrimSpace(line))
-					}
-				}
-			} else if progressCb != nil {
-				progressCb(50, strings.TrimSpace(line))
-			}
+		if pct, ok := parseYTDLPProgress(line); ok && progressCb != nil {
+			progressCb(pct, strings.TrimSpace(line))
 		}
 
 		if strings.Contains(line, "Destination: ") {
