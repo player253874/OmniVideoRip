@@ -2245,19 +2245,47 @@ body {
 
 /* SupJav Tutorial & Verification Modal */
 .supjav-modal-dialog {
+  width: 100%;
   max-width: 780px !important;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
   background: #101524 !important;
-  border: 1px solid rgba(245, 158, 11, 0.3) !important;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(245, 158, 11, 0.12) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 32px rgba(99, 102, 241, 0.14) !important;
+  animation: modalScaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .supjav-modal-body {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  max-height: 78vh;
+  gap: 16px;
   overflow-y: auto;
-  padding-right: 4px;
+  padding: 18px 24px 20px;
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+
+.supjav-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.supjav-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.supjav-modal-body::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+
+.supjav-modal-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.48);
 }
 
 .supjav-alert-banner {
@@ -2475,13 +2503,15 @@ body {
 }
 
 .supjav-modal-footer {
+  flex-shrink: 0;
   display: flex;
   justify-content: flex-end;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  padding-top: 16px;
-  margin-top: 4px;
+  padding: 14px 24px;
+  margin-top: 0;
+  background: rgba(10, 14, 26, 0.78);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 

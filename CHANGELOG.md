@@ -4,6 +4,13 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v2.2.2 (2026-12-31)
+
+### Fixed
+- **Auto-Sniff & Cookie Guide Modal Shell Polish (`frontend/src/index.html`, `frontend/src/styles.css`)**: Added missing rounded corners (`16px`), flex header/body/footer layout, proper symmetric inner padding (`18px 24px`), a fixed bottom action footer detached from the scrolling content, and a sleek dark thin scrollbar (replacing the bright native Windows scrollbar) so footer buttons never collide with modal borders.
+
+---
+
 ## v2.2.1 (2026-12-31)
 
 ### Fixed
