@@ -1144,7 +1144,9 @@ function closeSupJavTutorialModal() {
 }
 
 function decorateSupJavStreamUrl(streamUrl) {
-  if (!streamUrl || !streamUrl.toLowerCase().includes(".m3u8")) return streamUrl;
+  if (!streamUrl) return streamUrl;
+  const lower = streamUrl.toLowerCase();
+  if (!lower.includes(".m3u8") && !lower.includes("omni_hls=1")) return streamUrl;
   const hasRef = streamUrl.includes("omni_referer=");
   const hasTitle = streamUrl.includes("omni_title=");
   if (hasRef && hasTitle) return streamUrl;
@@ -1438,7 +1440,7 @@ function detectPlatformKey(rawUrl) {
   try {
     const u = new URL(rawUrl);
     const hostname = u.hostname.toLowerCase().replace(/^www\./, "");
-    if (u.pathname.toLowerCase().includes(".m3u8") || u.search.toLowerCase().includes(".m3u8")) {
+    if (u.pathname.toLowerCase().includes(".m3u8") || u.search.toLowerCase().includes(".m3u8") || u.hash.toLowerCase().includes("omni_hls=1")) {
       return "m3u8";
     }
 

@@ -17,6 +17,7 @@ const (
 	fragmentRefererKey = "omni_referer"
 	fragmentOriginKey  = "omni_origin"
 	fragmentTitleKey   = "omni_title"
+	fragmentHLSKey     = "omni_hls"
 )
 
 type hlsHeaderPair struct {
@@ -45,13 +46,16 @@ func parseDirectM3U8WithOrigin(rawURL string) (cleanURL, referer, origin, title 
 	}
 	lowerPath := strings.ToLower(u.Path)
 	lowerQuery := strings.ToLower(u.RawQuery)
-	if !strings.HasSuffix(lowerPath, ".m3u8") && !strings.Contains(lowerPath, ".m3u8/") && !strings.Contains(lowerQuery, ".m3u8") {
-		return "", "", "", "", false
-	}
+	hasM3U8URL := strings.HasSuffix(lowerPath, ".m3u8") || strings.Contains(lowerPath, ".m3u8/") || strings.Contains(lowerQuery, ".m3u8")
+	var explicitHLS bool
 	if hints, err := url.ParseQuery(u.Fragment); err == nil {
 		referer = strings.TrimSpace(hints.Get(fragmentRefererKey))
 		origin = strings.TrimSpace(hints.Get(fragmentOriginKey))
 		title = strings.TrimSpace(hints.Get(fragmentTitleKey))
+		explicitHLS = hints.Get(fragmentHLSKey) == "1"
+	}
+	if !hasM3U8URL && !explicitHLS {
+		return "", "", "", "", false
 	}
 	if referer != "" && validateHTTPURL(referer) != nil {
 		referer = ""

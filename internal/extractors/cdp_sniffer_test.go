@@ -234,6 +234,81 @@ func TestObserveCDPForM3U8CapturesMasterAndStopsOnHeadlessChallenge(t *testing.T
 	if stream3.RawURL != "https://c.surrit.com/1d335a00/720p/video.m3u8" || stream3.Mode != "window" {
 		t.Fatalf("unexpected interactive stream: %+v", stream3)
 	}
+
+	// 4. Nested iframe + non-.m3u8 HLS MIME type (e.g. SupJav master.txt with application/vnd.apple.mpegurl)
+	//    + live Target.targetInfoChanged title update.
+	nestedURL := startMockCDPServer(t, func(_ net.Conn, send func(v interface{})) {
+		time.Sleep(30 * time.Millisecond)
+		send(map[string]interface{}{
+			"method": "Target.targetInfoChanged",
+			"params": map[string]interface{}{
+				"targetInfo": map[string]interface{}{
+					"type":  "page",
+					"title": "[无码破解]IDPC-042 演示视频 - SupJav",
+					"url":   "https://supjav.com/zh/12345.html",
+				},
+			},
+		})
+		send(map[string]interface{}{
+			"method": "Target.attachedToTarget",
+			"params": map[string]interface{}{
+				"sessionId": "S1",
+				"targetInfo": map[string]interface{}{
+					"targetId": "iframe-1",
+					"type":     "iframe",
+					"url":      "https://lk1.supremejav.com/embed/abc",
+				},
+			},
+		})
+		time.Sleep(30 * time.Millisecond)
+		send(map[string]interface{}{
+			"sessionId": "S2",
+			"method":    "Network.requestWillBeSent",
+			"params": map[string]interface{}{
+				"requestId":   "req-42",
+				"documentURL": "https://faststream.to/e/xyz",
+				"request": map[string]interface{}{
+					"url": "https://cdn.faststream.to/hls/master.txt?token=abc",
+					"headers": map[string]string{
+						"Referer": "https://faststream.to/",
+						"Origin":  "https://faststream.to",
+					},
+				},
+			},
+		})
+		send(map[string]interface{}{
+			"sessionId": "S2",
+			"method":    "Network.responseReceived",
+			"params": map[string]interface{}{
+				"requestId": "req-42",
+				"response": map[string]interface{}{
+					"url":      "https://cdn.faststream.to/hls/master.txt?token=abc",
+					"status":   200,
+					"mimeType": "application/vnd.apple.mpegurl",
+				},
+			},
+		})
+	})
+	ws4, err := dialCDPWebSocket(ctx, nestedURL)
+	if err != nil {
+		t.Fatalf("dialCDPWebSocket(4) failed: %v", err)
+	}
+	defer ws4.Close()
+
+	stream4, err := observeCDPForM3U8(ctx, ws4, "https://supjav.com/zh/12345.html", true)
+	if err != nil {
+		t.Fatalf("observeCDPForM3U8 nested/MIME failed: %v", err)
+	}
+	if stream4.RawURL != "https://cdn.faststream.to/hls/master.txt?token=abc" {
+		t.Fatalf("unexpected MIME stream RawURL: %q", stream4.RawURL)
+	}
+	if !strings.Contains(stream4.StreamURL, "omni_hls=1") {
+		t.Fatalf("expected non-.m3u8 HLS stream to carry omni_hls=1, got %q", stream4.StreamURL)
+	}
+	clean4, ref4, orig4, title4, ok4 := parseDirectM3U8WithOrigin(stream4.StreamURL)
+	if !ok4 || clean4 != stream4.RawURL || ref4 != "https://faststream.to/" || orig4 != "https://faststream.to" || !strings.Contains(title4, "IDPC-042") {
+		t.Fatalf("parseDirectM3U8WithOrigin failed for MIME stream: ok=%v clean=%q ref=%q orig=%q title=%q", ok4, clean4, ref4, orig4, title4)
+	}
 	_ = binary.BigEndian
 }
 

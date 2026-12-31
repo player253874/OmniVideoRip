@@ -4,6 +4,16 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v2.2.1 (2026-12-31)
+
+### Fixed
+- **SupJav Multi-Layer Cross-Origin `<iframe>` & Non-`.m3u8` HLS Auto-Sniffing (`internal/extractors/cdp_sniffer.go`, `direct_m3u8.go`, `frontend/src/`)**:
+  - Switched CDP attachment to the browser-level WebSocket endpoint (`/json/version`) with `Target.getTargets` bootstrap and recursive `Target.setAutoAttach` across every attached iframe/tab session, fixing missed stream requests inside 2nd/3rd-level embedded players (such as SupJav → relay iframe → FastStream / StreamWish / TVLogy).
+  - Added `Network.responseReceived` HLS MIME-type detection (`application/vnd.apple.mpegurl`, `application/x-mpegurl`) with `#omni_hls=1` hint support so disguised playlists (e.g., `master.txt` or extensionless HLS URLs) are captured and routed directly to the 16-thread HLS downloader.
+  - Tracked live page titles via `Target.targetInfoChanged` and updated the capture prompt to remind users to scroll down to the player and click Play on pages with large top banners.
+
+---
+
 ## v2.2.0 (2026-12-31)
 
 ### Changed

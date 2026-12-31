@@ -143,7 +143,36 @@ func isPreferredMasterPlaylist(rawURL string) bool {
 	lower := strings.ToLower(rawURL)
 	return strings.Contains(lower, "playlist.m3u8") ||
 		strings.Contains(lower, "master.m3u8") ||
-		strings.Contains(lower, "index.m3u8")
+		strings.Contains(lower, "index.m3u8") ||
+		strings.Contains(lower, "master.txt")
+}
+
+func isHLSMimeType(mimeType string) bool {
+	lower := strings.ToLower(strings.TrimSpace(mimeType))
+	return strings.Contains(lower, "mpegurl") ||
+		strings.Contains(lower, "vnd.apple.mpegurl") ||
+		strings.Contains(lower, "x-mpegurl")
+}
+
+func isSniffableHLSResponse(respURL, mimeType string) bool {
+	if isSniffableM3U8URL(respURL) {
+		return true
+	}
+	if !isHLSMimeType(mimeType) {
+		return false
+	}
+	trimmed := strings.TrimSpace(respURL)
+	if trimmed == "" || (!strings.HasPrefix(trimmed, "http://") && !strings.HasPrefix(trimmed, "https://")) {
+		return false
+	}
+	if validateHTTPURL(trimmed) != nil {
+		return false
+	}
+	lowerFull := strings.ToLower(trimmed)
+	if strings.Contains(lowerFull, "/preview/") || strings.Contains(lowerFull, "preview.") {
+		return false
+	}
+	return true
 }
 
 func cleanSniffedTitle(pageTitle, pageURL string) string {
@@ -177,6 +206,9 @@ func buildDecoratedSniffedURL(rawStreamURL, referer, origin, title string) strin
 		cleanStream = cleanStream[:idx]
 	}
 	var parts []string
+	if !strings.Contains(strings.ToLower(cleanStream), ".m3u8") {
+		parts = append(parts, fragmentHLSKey+"=1")
+	}
 	if strings.TrimSpace(referer) != "" && validateHTTPURL(referer) == nil {
 		parts = append(parts, fragmentRefererKey+"="+url.QueryEscape(strings.TrimSpace(referer)))
 	}
@@ -286,7 +318,7 @@ func sniffM3U8WithCDP(parentCtx context.Context, pageURL string, interactive boo
 		}
 	}()
 
-	wsURL, err := waitForCDPPageWebSocket(ctx, port, procDone)
+	wsURL, err := waitForCDPWebSocket(ctx, port, procDone)
 	if err != nil {
 		return SniffedStream{}, err
 	}
@@ -352,7 +384,14 @@ type cdpTargetInfo struct {
 	WebSocketDebuggerURL string `json:"webSocketDebuggerUrl"`
 }
 
-func waitForCDPPageWebSocket(ctx context.Context, port int, procDone <-chan error) (string, error) {
+type cdpVersionInfo struct {
+	WebSocketDebuggerURL string `json:"webSocketDebuggerUrl"`
+}
+
+// waitForCDPWebSocket prefers the browser-level CDP endpoint so nested cross-origin iframes
+// (e.g. SupJav -> player relay -> stream host) and newly opened tabs are all observed recursively.
+func waitForCDPWebSocket(ctx context.Context, port int, procDone <-chan error) (string, error) {
+	versionURL := fmt.Sprintf("http://127.0.0.1:%d/json/version", port)
 	listURL := fmt.Sprintf("http://127.0.0.1:%d/json/list", port)
 	client := &http.Client{Timeout: 2 * time.Second}
 	deadline := time.Now().Add(10 * time.Second)
@@ -367,6 +406,19 @@ func waitForCDPPageWebSocket(ctx context.Context, port int, procDone <-chan erro
 			}
 			return "", fmt.Errorf("抓流浏览器窗口已关闭")
 		default:
+		}
+
+		// Prefer browser-level target to observe all pages, tabs, and nested OOPIFs.
+		vReq, _ := http.NewRequestWithContext(ctx, http.MethodGet, versionURL, nil)
+		if vResp, err := client.Do(vReq); err == nil {
+			vBody, readErr := io.ReadAll(io.LimitReader(vResp.Body, 128*1024))
+			vResp.Body.Close()
+			if readErr == nil && vResp.StatusCode == http.StatusOK {
+				var ver cdpVersionInfo
+				if json.Unmarshal(vBody, &ver) == nil && ver.WebSocketDebuggerURL != "" {
+					return ver.WebSocketDebuggerURL, nil
+				}
+			}
 		}
 
 		req, _ := http.NewRequestWithContext(ctx, http.MethodGet, listURL, nil)
@@ -423,27 +475,52 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 		return id, ws.WriteText(raw)
 	}
 
-	if _, err := sendCmd("", "Network.enable", map[string]interface{}{}); err != nil {
+	enableSessionObservation := func(sessionID string) error {
+		if _, err := sendCmd(sessionID, "Network.enable", map[string]interface{}{}); err != nil {
+			return err
+		}
+		_, _ = sendCmd(sessionID, "Page.enable", map[string]interface{}{})
+		_, _ = sendCmd(sessionID, "Target.setAutoAttach", map[string]interface{}{
+			"autoAttach":             true,
+			"waitForDebuggerOnStart": false,
+			"flatten":                true,
+		})
+		return nil
+	}
+
+	// Enable recursive auto-attach at root (works for both browser-level and page-level endpoints).
+	if _, err := sendCmd("", "Target.setDiscoverTargets", map[string]interface{}{"discover": true}); err != nil {
 		return SniffedStream{}, err
 	}
-	_, _ = sendCmd("", "Page.enable", map[string]interface{}{})
 	_, _ = sendCmd("", "Target.setAutoAttach", map[string]interface{}{
 		"autoAttach":             true,
 		"waitForDebuggerOnStart": false,
 		"flatten":                true,
 	})
+	getTargetsCmdID, _ := sendCmd("", "Target.getTargets", map[string]interface{}{})
+	// Also enable Network/Page on root in case we connected directly to a page target.
+	_, _ = sendCmd("", "Network.enable", map[string]interface{}{})
+	_, _ = sendCmd("", "Page.enable", map[string]interface{}{})
 
 	modeStr := "headless"
 	if interactive {
 		modeStr = "window"
 	}
 
+	type trackedReqMeta struct {
+		Referer     string
+		Origin      string
+		DocumentURL string
+	}
+
 	var (
-		capturedTitle  string
-		titleCmdID     int
-		fallbackStream *SniffedStream
-		fallbackTimer  *time.Timer
-		fallbackReady  = make(chan struct{}, 1)
+		capturedTitle   string
+		titleCmdIDs     = make(map[int]bool)
+		attachedTargets = make(map[string]bool)
+		trackedReqs     = make(map[string]trackedReqMeta)
+		fallbackStream  *SniffedStream
+		fallbackTimer   *time.Timer
+		fallbackReady   = make(chan struct{}, 1)
 	)
 	stopFallbackTimer := func() {
 		if fallbackTimer != nil {
@@ -452,7 +529,19 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 	}
 	defer stopFallbackTimer()
 
-	// Ask for document.title shortly after start (and re-check in headless mode to detect anti-bot gates).
+	requestTitleFromSession := func(sessionID string) {
+		id, err := sendCmd(sessionID, "Runtime.evaluate", map[string]interface{}{
+			"expression":    "document.title || ''",
+			"returnByValue": true,
+		})
+		if err == nil {
+			writeMu.Lock()
+			titleCmdIDs[id] = true
+			writeMu.Unlock()
+		}
+	}
+
+	// Ask root session for document.title shortly after start (for page-level connections / headless check).
 	go func() {
 		timer := time.NewTimer(1800 * time.Millisecond)
 		defer timer.Stop()
@@ -460,19 +549,48 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 		case <-ctx.Done():
 			return
 		case <-timer.C:
-			id, err := sendCmd("", "Runtime.evaluate", map[string]interface{}{
-				"expression":    "document.title || ''",
-				"returnByValue": true,
-			})
-			if err == nil {
-				writeMu.Lock()
-				titleCmdID = id
-				writeMu.Unlock()
-			}
+			requestTitleFromSession("")
 		}
 	}()
 
-	msgCh := make(chan []byte, 32)
+	emitCandidateStream := func(reqURL, ref, orig, docURL string) (SniffedStream, bool) {
+		if ref == "" {
+			if strings.HasPrefix(docURL, "http") {
+				ref = docURL
+			} else {
+				ref = pageURL
+			}
+		}
+		if orig == "" {
+			orig = originFromURL(ref)
+		}
+		title := cleanSniffedTitle(capturedTitle, pageURL)
+		stream := SniffedStream{
+			StreamURL: buildDecoratedSniffedURL(reqURL, ref, orig, title),
+			RawURL:    reqURL,
+			Referer:   ref,
+			Origin:    orig,
+			Title:     title,
+			Mode:      modeStr,
+		}
+		if isPreferredMasterPlaylist(reqURL) {
+			return stream, true
+		}
+		// Variant or non-.m3u8 HLS playlist detected; wait briefly in case a master playlist arrives right after.
+		if fallbackStream == nil {
+			copied := stream
+			fallbackStream = &copied
+			fallbackTimer = time.AfterFunc(450*time.Millisecond, func() {
+				select {
+				case fallbackReady <- struct{}{}:
+				default:
+				}
+			})
+		}
+		return SniffedStream{}, false
+	}
+
+	msgCh := make(chan []byte, 64)
 	errCh := make(chan error, 1)
 	go func() {
 		for {
@@ -497,7 +615,7 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 			}
 			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
 				if interactive {
-					return SniffedStream{}, fmt.Errorf("自动抓流超时：尚未检测到 .m3u8 播放请求，请确认已在窗口中点击播放视频")
+					return SniffedStream{}, fmt.Errorf("自动抓流超时：尚未检测到视频播放流，请向下滚动页面点击播放按钮或切换播放线路后重试")
 				}
 				return SniffedStream{}, fmt.Errorf("后台静默抓流超时：未检测到自动加载的 .m3u8 播放流")
 			}
@@ -523,20 +641,51 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 				continue
 			}
 
+			if env.ID != 0 && env.ID == getTargetsCmdID && len(env.Result) > 0 {
+				var targetList struct {
+					TargetInfos []struct {
+						TargetID string `json:"targetId"`
+						Type     string `json:"type"`
+						Title    string `json:"title"`
+						Attached bool   `json:"attached"`
+					} `json:"targetInfos"`
+				}
+				if json.Unmarshal(env.Result, &targetList) == nil {
+					for _, ti := range targetList.TargetInfos {
+						if (ti.Type == "page" || ti.Type == "iframe") && ti.TargetID != "" && !ti.Attached && !attachedTargets[ti.TargetID] {
+							attachedTargets[ti.TargetID] = true
+							_, _ = sendCmd("", "Target.attachToTarget", map[string]interface{}{
+								"targetId": ti.TargetID,
+								"flatten":  true,
+							})
+						}
+						if ti.Type == "page" && strings.TrimSpace(ti.Title) != "" && !isAntiBotChallengeTitle(ti.Title) {
+							capturedTitle = ti.Title
+						}
+					}
+				}
+				continue
+			}
+
 			// Capture document.title response
 			writeMu.Lock()
-			tID := titleCmdID
+			isTitleResp := env.ID != 0 && titleCmdIDs[env.ID]
+			if isTitleResp {
+				delete(titleCmdIDs, env.ID)
+			}
 			writeMu.Unlock()
-			if env.ID != 0 && env.ID == tID && len(env.Result) > 0 {
+			if isTitleResp && len(env.Result) > 0 {
 				var evalRes struct {
 					Result struct {
 						Value string `json:"value"`
 					} `json:"result"`
 				}
 				if json.Unmarshal(env.Result, &evalRes) == nil && evalRes.Result.Value != "" {
-					capturedTitle = evalRes.Result.Value
-					if !interactive && isAntiBotChallengeTitle(capturedTitle) {
-						return SniffedStream{}, fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 检测到站点开启了人机验证（%s），无法后台静默抓取，请使用可见窗口手动完成验证后自动抓流", strings.TrimSpace(capturedTitle))
+					if !interactive && isAntiBotChallengeTitle(evalRes.Result.Value) {
+						return SniffedStream{}, fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 检测到站点开启了人机验证（%s），无法后台静默抓取，请使用可见窗口手动完成验证后自动抓流", strings.TrimSpace(evalRes.Result.Value))
+					}
+					if !isAntiBotChallengeTitle(evalRes.Result.Value) {
+						capturedTitle = evalRes.Result.Value
 					}
 				}
 				continue
@@ -545,14 +694,50 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 			switch env.Method {
 			case "Target.attachedToTarget":
 				var attached struct {
-					SessionID string `json:"sessionId"`
+					SessionID  string `json:"sessionId"`
+					TargetInfo struct {
+						TargetID string `json:"targetId"`
+						Type     string `json:"type"`
+						Title    string `json:"title"`
+						URL      string `json:"url"`
+					} `json:"targetInfo"`
 				}
 				if json.Unmarshal(env.Params, &attached) == nil && attached.SessionID != "" {
-					_, _ = sendCmd(attached.SessionID, "Network.enable", map[string]interface{}{})
+					if attached.TargetInfo.TargetID != "" {
+						attachedTargets[attached.TargetInfo.TargetID] = true
+					}
+					// Recursively attach to all nested cross-origin iframes and newly opened pages.
+					_ = enableSessionObservation(attached.SessionID)
+					if attached.TargetInfo.Type == "page" && strings.TrimSpace(attached.TargetInfo.Title) != "" {
+						if !interactive && isAntiBotChallengeTitle(attached.TargetInfo.Title) {
+							return SniffedStream{}, fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 检测到站点开启了人机验证（%s），无法后台静默抓取，请使用可见窗口手动完成验证后自动抓流", strings.TrimSpace(attached.TargetInfo.Title))
+						}
+						if !isAntiBotChallengeTitle(attached.TargetInfo.Title) {
+							capturedTitle = attached.TargetInfo.Title
+						}
+					}
+				}
+
+			case "Target.targetInfoChanged":
+				var changed struct {
+					TargetInfo struct {
+						Type  string `json:"type"`
+						Title string `json:"title"`
+						URL   string `json:"url"`
+					} `json:"targetInfo"`
+				}
+				if json.Unmarshal(env.Params, &changed) == nil && changed.TargetInfo.Type == "page" && strings.TrimSpace(changed.TargetInfo.Title) != "" {
+					if !interactive && isAntiBotChallengeTitle(changed.TargetInfo.Title) {
+						return SniffedStream{}, fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 检测到站点开启了人机验证（%s），无法后台静默抓取，请使用可见窗口手动完成验证后自动抓流", strings.TrimSpace(changed.TargetInfo.Title))
+					}
+					if !isAntiBotChallengeTitle(changed.TargetInfo.Title) {
+						capturedTitle = changed.TargetInfo.Title
+					}
 				}
 
 			case "Network.requestWillBeSent":
 				var reqEvent struct {
+					RequestID   string `json:"requestId"`
 					DocumentURL string `json:"documentURL"`
 					Request     struct {
 						URL     string            `json:"url"`
@@ -566,44 +751,52 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 				if !interactive && isAntiBotChallengeURL(reqURL) {
 					return SniffedStream{}, fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 检测到站点开启了人机验证，无法后台静默抓取，请使用可见窗口手动完成验证后自动抓流")
 				}
+				ref := headerCaseInsensitive(reqEvent.Request.Headers, "Referer")
+				orig := headerCaseInsensitive(reqEvent.Request.Headers, "Origin")
+				if reqEvent.RequestID != "" {
+					if len(trackedReqs) > 600 {
+						trackedReqs = make(map[string]trackedReqMeta)
+					}
+					trackedReqs[env.SessionID+":"+reqEvent.RequestID] = trackedReqMeta{
+						Referer:     ref,
+						Origin:      orig,
+						DocumentURL: reqEvent.DocumentURL,
+					}
+				}
 				if !isSniffableM3U8URL(reqURL) {
 					continue
 				}
-
-				ref := headerCaseInsensitive(reqEvent.Request.Headers, "Referer")
-				orig := headerCaseInsensitive(reqEvent.Request.Headers, "Origin")
-				if ref == "" {
-					if strings.HasPrefix(reqEvent.DocumentURL, "http") {
-						ref = reqEvent.DocumentURL
-					} else {
-						ref = pageURL
-					}
-				}
-				if orig == "" {
-					orig = originFromURL(ref)
-				}
-				title := cleanSniffedTitle(capturedTitle, pageURL)
-				stream := SniffedStream{
-					StreamURL: buildDecoratedSniffedURL(reqURL, ref, orig, title),
-					RawURL:    reqURL,
-					Referer:   ref,
-					Origin:    orig,
-					Title:     title,
-					Mode:      modeStr,
-				}
-				if isPreferredMasterPlaylist(reqURL) {
+				if stream, ready := emitCandidateStream(reqURL, ref, orig, reqEvent.DocumentURL); ready {
 					return stream, nil
 				}
-				// Variant playlist detected (e.g. 720p/video.m3u8); wait briefly in case a master playlist arrives right after.
-				if fallbackStream == nil {
-					copied := stream
-					fallbackStream = &copied
-					fallbackTimer = time.AfterFunc(450*time.Millisecond, func() {
-						select {
-						case fallbackReady <- struct{}{}:
-						default:
-						}
-					})
+
+			case "Network.responseReceived":
+				var respEvent struct {
+					RequestID string `json:"requestId"`
+					Response  struct {
+						URL      string            `json:"url"`
+						Status   int               `json:"status"`
+						MimeType string            `json:"mimeType"`
+						Headers  map[string]string `json:"headers"`
+					} `json:"response"`
+				}
+				if json.Unmarshal(env.Params, &respEvent) != nil {
+					continue
+				}
+				if respEvent.Response.Status >= 400 {
+					continue
+				}
+				mimeType := respEvent.Response.MimeType
+				if mimeType == "" {
+					mimeType = headerCaseInsensitive(respEvent.Response.Headers, "Content-Type")
+				}
+				respURL := strings.TrimSpace(respEvent.Response.URL)
+				if !isSniffableHLSResponse(respURL, mimeType) {
+					continue
+				}
+				meta := trackedReqs[env.SessionID+":"+respEvent.RequestID]
+				if stream, ready := emitCandidateStream(respURL, meta.Referer, meta.Origin, meta.DocumentURL); ready {
+					return stream, nil
 				}
 			}
 		}
