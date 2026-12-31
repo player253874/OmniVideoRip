@@ -31,8 +31,11 @@ func TestCDPSnifferURLAndChallengeGuards(t *testing.T) {
 	if !isAntiBotChallengeURL("https://challenges.cloudflare.com/turnstile/v0/api.js") {
 		t.Fatalf("expected cloudflare turnstile URL to be detected as anti-bot challenge")
 	}
-	if !isAntiBotChallengeTitle("Just a moment...") {
-		t.Fatalf("expected 'Just a moment...' to be detected as anti-bot challenge title")
+	if !isAntiBotChallengeTitle("Just a moment...") || !isAntiBotChallengeTitle("请稍候...") || !isAntiBotChallengeTitle("請稍候...") {
+		t.Fatalf("expected localized Cloudflare interstitial titles to be detected")
+	}
+	if got := cleanSniffedTitle("请稍候...", "https://missav.live/ja/waaa-722"); got != "MissAV_WAAA-722" {
+		t.Fatalf("cleanSniffedTitle('请稍候...') = %q; want MissAV_WAAA-722", got)
 	}
 
 	// Verify universal fallback policy: enabled for generic/HLS sites, blocked for YouTube/network/private errors.

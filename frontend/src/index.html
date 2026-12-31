@@ -32,7 +32,7 @@
           <div class="brand-text">
             <div class="brand-title-row">
               <h1 class="brand-title">OmniVideoRip</h1>
-              <span class="version-badge">v2.1.0</span>
+              <span class="version-badge">v2.2.0</span>
             </div>
             <p class="brand-tagline" data-i18n="brand.tagline">全网视频极速抓取平台</p>
           </div>
@@ -93,13 +93,10 @@
                 autocomplete="off"
               />
               <div class="input-actions">
-                <button type="button" id="supjav-guide-btn" class="action-btn supjav-guide-badge hidden" data-i18n-title="supjav.guide.title" title="打开免 F12 自动抓流窗口，自动捕获任意网页的 .m3u8 视频流">
-                  <span data-i18n="supjav.guide.badge">🎯 自动抓流</span>
-                </button>
                 <button type="button" id="paste-btn" class="action-btn" data-i18n-title="input.paste.title" title="一键粘贴剪贴板">
                   <span data-i18n="input.paste">📋 粘贴</span>
                 </button>
-                <button type="button" id="clear-btn" class="action-btn hidden" title="清空">
+                <button type="button" id="clear-btn" class="action-btn action-btn-clear hidden" title="清空">
                   ✕
                 </button>
               </div>
@@ -140,10 +137,10 @@
               </div>
             </div>
 
-            <!-- SECONDARY VISUAL ELEMENT: Compact Output Path Settings -->
-            <div class="secondary-path-bar">
-              <div class="path-meta-info">
-                <span class="path-meta-label" data-i18n="path.label">📁 下载保存位置:</span>
+            <!-- Compact Unified Workspace Toolbar (Replaces 3 stacked full-width bars) -->
+            <div class="workspace-toolbar">
+              <div class="toolbar-pill toolbar-path-pill">
+                <span class="toolbar-icon" aria-hidden="true">📁</span>
                 <input
                   type="text"
                   id="single-output-dir-input"
@@ -152,55 +149,57 @@
                   data-i18n-placeholder="path.placeholder"
                   placeholder="选择或输入视频保存路径"
                 />
+                <button type="button" id="single-browse-btn" class="toolbar-inline-btn" data-i18n="path.browse.short">
+                  更改
+                </button>
               </div>
-              <button type="button" id="single-browse-btn" class="button button-subtle-browse" data-i18n="path.browse">
-                更改目录 📁
-              </button>
-            </div>
 
-            <!-- Compact Cookies File Import Bar (For YouTube Bot Verification & Auth) -->
-            <div class="secondary-path-bar secondary-cookie-bar" id="cookie-settings-bar">
-              <div class="path-meta-info cookie-meta-info">
-                <span class="path-meta-label" data-i18n="cookie.label">🍪 登录态 Cookies:</span>
-                <span id="cookie-status-badge" class="compact-cookie-status" data-i18n="cookie.status.none">未导入 cookies.txt (仅 YouTube 风控拦截时需要)</span>
-              </div>
-              <div class="cookie-bar-actions">
-                <button type="button" id="cookie-help-btn" class="button button-subtle-browse button-cookie-help" data-i18n="cookie.help.btn">
-                  ❓ 如何导出
+              <div class="toolbar-controls-group">
+                <button type="button" id="supjav-guide-btn" class="toolbar-pill toolbar-action-pill hidden" data-i18n-title="supjav.guide.title" title="打开免 F12 自动抓流窗口，自动捕获任意网页的 .m3u8 视频流">
+                  <span data-i18n="supjav.guide.badge">🎯 自动抓流</span>
                 </button>
-                <button type="button" id="cookie-clear-btn" class="button button-subtle-browse hidden" data-i18n="cookie.clear.btn">
-                  清除
-                </button>
-                <button type="button" id="cookie-file-browse-btn" class="button button-subtle-browse" data-i18n="cookie.browse">
-                  导入 cookies.txt 📄
-                </button>
-              </div>
-            </div>
 
-            <!-- Compact HLS Mixed-Resolution Re-encode Toggle Bar -->
-            <div class="secondary-path-bar secondary-hls-bar" id="hls-normalize-bar">
-              <div class="path-meta-info hls-meta-info">
-                <span class="path-meta-label" data-i18n="hls.normalize.label">🎞️ 变分辨率 HLS 切片:</span>
-                <span id="hls-normalize-status" class="compact-cookie-status" data-i18n="hls.normalize.desc.off">检测到画质混杂时仅提示，保持秒级无损合并</span>
+                <div class="toolbar-pill toolbar-cookie-pill" id="cookie-settings-bar" data-i18n-title="cookie.status.none" title="未导入 cookies.txt (仅 YouTube 风控拦截时需要)">
+                  <span class="toolbar-icon" aria-hidden="true">🍪</span>
+                  <span id="cookie-status-badge" class="toolbar-pill-status" data-i18n="cookie.status.short.none">Cookies</span>
+                  <button type="button" id="cookie-file-browse-btn" class="toolbar-inline-btn" data-i18n="cookie.browse.short">
+                    导入
+                  </button>
+                  <button type="button" id="cookie-clear-btn" class="toolbar-icon-btn hidden" data-i18n-title="cookie.clear.btn" title="清除">
+                    ✕
+                  </button>
+                  <button type="button" id="cookie-help-btn" class="toolbar-icon-btn toolbar-help-btn" data-i18n-title="cookie.help.btn" title="如何导出">
+                    ?
+                  </button>
+                </div>
+
+                <div class="toolbar-pill toolbar-hls-pill" id="hls-normalize-bar" data-i18n-title="hls.normalize.title" title="当 HLS 源站切片混杂不同分辨率（如 720p 中混入 480p）时，自动调用 FFmpeg（优先显卡硬编）统一重编码为恒定最高分辨率；正常视频仍秒级无损合并">
+                  <label class="toolbar-toggle-label">
+                    <input type="checkbox" id="hls-normalize-checkbox" />
+                    <span data-i18n="hls.normalize.toggle.short">统一变分辨率</span>
+                  </label>
+                  <span id="hls-normalize-status" class="sr-only" data-i18n="hls.normalize.desc.off">检测到画质混杂时仅提示，保持秒级无损合并</span>
+                </div>
               </div>
-              <label class="hls-normalize-toggle" data-i18n-title="hls.normalize.title" title="当 HLS 源站切片混杂不同分辨率（如 720p 中混入 480p）时，自动调用 FFmpeg（优先显卡硬编）统一重编码为恒定最高分辨率；正常视频仍秒级无损合并">
-                <input type="checkbox" id="hls-normalize-checkbox" />
-                <span data-i18n="hls.normalize.toggle">自动统一分辨率重编码</span>
-              </label>
             </div>
           </form>
 
-          <!-- RESOLUTION / FORMAT SELECTOR CARD (Appears after Analyzing Link) -->
+          <!-- RESOLUTION / FORMAT SELECTOR CARD (Seamlessly integrated below toolbar) -->
           <div id="resolution-selector-card" class="resolution-card hidden">
             <div class="res-card-header">
               <div class="res-video-info">
                 <img id="res-video-thumb" src="" alt="Thumbnail" class="res-thumb hidden" />
-                <div>
+                <div class="res-video-text">
                   <h3 id="res-video-title" class="res-title" data-i18n="res.loading.title">正在读取视频标题...</h3>
                   <span id="res-video-meta" class="res-meta">平台: YouTube · 时长: --:--</span>
                 </div>
               </div>
-              <button type="button" id="res-close-btn" class="action-btn" data-i18n="res.close">✕ 关闭</button>
+              <div class="res-header-actions">
+                <button type="button" id="res-confirm-download-btn" class="button button-submit res-download-cta" data-i18n="res.confirm">
+                  开始下载
+                </button>
+                <button type="button" id="res-close-btn" class="res-close-icon-btn" data-i18n-title="res.close" title="关闭">✕</button>
+              </div>
             </div>
 
             <div class="res-options-group">
@@ -209,45 +208,42 @@
                 <!-- Resolution options dynamically injected -->
               </div>
             </div>
-
-            <div class="res-card-footer">
-              <button type="button" id="res-confirm-download-btn" class="button button-submit" data-i18n="res.confirm">
-                开始下载
-              </button>
-            </div>
           </div>
 
-          <!-- ACTIVE RUNNING DOWNLOADS SECTION (Above Queue Panel) -->
-          <div id="active-downloads-section" class="active-downloads-section hidden">
-            <div class="active-downloads-header">
-              <div class="section-title-wrap">
-                <span class="pulse-indicator"></span>
-                <h3 data-i18n="active.title">⚡ 正在下载</h3>
-                <span id="active-running-badge" class="badge badge-status">0 个进行中</span>
+          <!-- UNIFIED DOWNLOADS HUB (Active Downloads + Queue in one cohesive panel) -->
+          <div id="downloads-hub" class="downloads-hub hidden">
+            <!-- ACTIVE RUNNING DOWNLOADS SECTION -->
+            <div id="active-downloads-section" class="hub-section active-downloads-section hidden">
+              <div class="hub-section-header active-downloads-header">
+                <div class="section-title-wrap">
+                  <span class="pulse-indicator"></span>
+                  <h3 data-i18n="active.title">⚡ 正在下载</h3>
+                  <span id="active-running-badge" class="badge badge-status">0 个进行中</span>
+                </div>
               </div>
-            </div>
-            <div id="active-downloads-list" class="active-downloads-list">
-              <!-- Active downloading task cards dynamically injected here -->
-            </div>
-          </div>
-
-          <!-- CURRENT QUEUE PANEL (Non-running tasks: Queued -> Failed -> Completed) -->
-          <div id="queue-panel" class="queue-panel hidden">
-            <div class="queue-header">
-              <div class="queue-title-group">
-                <h3 data-i18n="queue.title">当前队列</h3>
-                <span id="queue-count-badge" class="badge badge-status">0 个任务</span>
-              </div>
-              <div class="queue-stats">
-                <span id="queue-waiting-count">⏳ 等待中: 0</span>
-                <span id="queue-failed-count">❌ 失败: 0</span>
-                <span id="queue-done-count">✅ 已完成: 0</span>
-                <button type="button" id="clear-queue-btn" class="button button-small button-text" style="padding: 2px 8px; font-size: 11px;" data-i18n="queue.clear">清空队列与缓存 🧹</button>
+              <div id="active-downloads-list" class="active-downloads-list">
+                <!-- Active downloading task cards dynamically injected here -->
               </div>
             </div>
 
-            <div class="queue-list" id="queue-tasks-list">
-              <!-- Queue items dynamically appended -->
+            <!-- CURRENT QUEUE PANEL -->
+            <div id="queue-panel" class="hub-section queue-panel hidden">
+              <div class="hub-section-header queue-header">
+                <div class="queue-title-group">
+                  <h3 data-i18n="queue.title">当前队列</h3>
+                  <span id="queue-count-badge" class="badge badge-status">0 个任务</span>
+                </div>
+                <div class="queue-stats">
+                  <span id="queue-waiting-count">⏳ 等待中: 0</span>
+                  <span id="queue-failed-count">❌ 失败: 0</span>
+                  <span id="queue-done-count">✅ 已完成: 0</span>
+                  <button type="button" id="clear-queue-btn" class="button button-small button-text clear-queue-inline-btn" data-i18n="queue.clear">清空队列与缓存 🧹</button>
+                </div>
+              </div>
+
+              <div class="queue-list" id="queue-tasks-list">
+                <!-- Queue items dynamically appended -->
+              </div>
             </div>
           </div>
 
@@ -278,7 +274,7 @@
 
           <div id="version-info-bar" class="version-bar">
             <div class="version-item">
-              <span data-i18n="ver.app.label">主程序</span> <span id="ver-app">v2.1.0</span>
+              <span data-i18n="ver.app.label">主程序</span> <span id="ver-app">v2.2.0</span>
               <button type="button" id="btn-update-app" class="version-update-btn" data-i18n-title="update.app.btn.title" title="检查并一键更新主程序（应用内更新不再触发 SmartScreen 警告）">
                 <span data-i18n="update.app.btn">🔄 检查更新</span>
               </button>

@@ -101,7 +101,8 @@ const elements = {
   resChipsContainer: document.getElementById("res-chips-container"),
   resConfirmDownloadBtn: document.getElementById("res-confirm-download-btn"),
 
-  // Active Downloads Section (Above Current Queue)
+  // Unified Downloads Hub (Active Downloads + Queue)
+  downloadsHub: document.getElementById("downloads-hub"),
   activeDownloadsSection: document.getElementById("active-downloads-section"),
   activeDownloadsList: document.getElementById("active-downloads-list"),
   activeRunningBadge: document.getElementById("active-running-badge"),
@@ -574,6 +575,7 @@ function bindEvents() {
       renderHistory();
       syncCookieUI(state.cookieConfig);
       syncHlsNormalizeUI(state.normalizeMixedResolution);
+      updatePlatformBadge(elements.urlInput?.value?.trim() || "");
       if (_lastVersionInfo) {
         renderVersionInfo(_lastVersionInfo);
       } else {
@@ -1399,20 +1401,31 @@ function initSupJavModal() {
 }
 
 function updatePlatformBadge(rawUrl) {
-  if (!rawUrl) {
-    elements.detectedPlatformBadge.classList.add("hidden");
+  const trimmed = (rawUrl || "").trim();
+  if (elements.clearBtn) {
+    elements.clearBtn.classList.toggle("hidden", !trimmed);
+  }
+  if (!trimmed) {
+    if (elements.detectedPlatformBadge) {
+      elements.detectedPlatformBadge.classList.remove("hidden");
+      elements.detectedPlatformBadge.style.color = "";
+    }
+    if (elements.platformIcon) elements.platformIcon.textContent = "🔗";
+    if (elements.platformName) elements.platformName.textContent = t("input.detect.auto");
     elements.supjavGuideBtn?.classList.add("hidden");
     return;
   }
-  const key = detectPlatformKey(rawUrl);
+  const key = detectPlatformKey(trimmed);
   const pInfo = getPlatformInfo(key);
 
-  elements.detectedPlatformBadge.classList.remove("hidden");
-  elements.platformIcon.textContent = pInfo.icon;
-  elements.platformName.textContent = pInfo.name;
-  elements.detectedPlatformBadge.style.color = pInfo.color;
+  if (elements.detectedPlatformBadge) {
+    elements.detectedPlatformBadge.classList.remove("hidden");
+    elements.detectedPlatformBadge.style.color = pInfo.color;
+  }
+  if (elements.platformIcon) elements.platformIcon.textContent = pInfo.icon;
+  if (elements.platformName) elements.platformName.textContent = pInfo.name;
 
-  const isHttpUrl = /^https?:\/\//i.test(rawUrl.trim());
+  const isHttpUrl = /^https?:\/\//i.test(trimmed);
   const hideAutoSniffShortcut = key === "m3u8" || key === "youtube" || key === "bilibili";
   if (isHttpUrl && !hideAutoSniffShortcut) {
     elements.supjavGuideBtn?.classList.remove("hidden");
@@ -1813,6 +1826,31 @@ function compareTasksDeterministic(a, b) {
   return String(a.id || "").localeCompare(String(b.id || ""));
 }
 
+function formatTaskDisplayTitle(task) {
+  const rawUrl = task?.url || "";
+  if (rawUrl.includes("omni_title=")) {
+    try {
+      const hashIdx = rawUrl.indexOf("#");
+      if (hashIdx >= 0) {
+        const params = new URLSearchParams(rawUrl.slice(hashIdx + 1));
+        const title = (params.get("omni_title") || "").trim();
+        if (title) return title;
+      }
+    } catch (_) {}
+  }
+  if (task?.status === "completed" && task?.outputPath) {
+    return extractFileName(task.outputPath);
+  }
+  return rawUrl;
+}
+
+function syncDownloadsHubVisibility() {
+  if (!elements.downloadsHub) return;
+  const activeHidden = !elements.activeDownloadsSection || elements.activeDownloadsSection.classList.contains("hidden");
+  const queueHidden = !elements.queuePanel || elements.queuePanel.classList.contains("hidden");
+  elements.downloadsHub.classList.toggle("hidden", activeHidden && queueHidden);
+}
+
 function renderActiveDownloads() {
   if (!elements.activeDownloadsSection || !elements.activeDownloadsList) return;
 
@@ -1824,10 +1862,12 @@ function renderActiveDownloads() {
   if (runningTasks.length === 0) {
     elements.activeDownloadsSection.classList.add("hidden");
     elements.activeDownloadsList.innerHTML = "";
+    syncDownloadsHubVisibility();
     return;
   }
 
   elements.activeDownloadsSection.classList.remove("hidden");
+  syncDownloadsHubVisibility();
   if (elements.activeRunningBadge) {
     elements.activeRunningBadge.textContent = t("active.badge", { n: runningTasks.length });
   }
@@ -1859,6 +1899,7 @@ function renderActiveDownloads() {
       const msgEl = card.querySelector(".progress-msg-text");
       if (msgEl) msgEl.textContent = msg;
     } else {
+      const displayTitle = formatTaskDisplayTitle(task);
       const div = document.createElement("div");
       div.className = "active-task-card";
       div.id = cardId;
@@ -1866,9 +1907,9 @@ function renderActiveDownloads() {
         <div class="active-task-header">
           <div class="active-task-title-group">
             <span class="active-task-icon">${pInfo.icon}</span>
-            <div>
-              <div class="active-task-title">${escapeHtml(task.url || "")}</div>
-              <div style="font-size: 11px; color: var(--text-dim); font-family: var(--font-mono);">
+            <div class="active-task-title-meta">
+              <div class="active-task-title" title="${escapeHtml(task.url || "")}">${escapeHtml(displayTitle)}</div>
+              <div class="active-task-submeta">
                 ${pInfo.name.toUpperCase()} · ID: ${task.id}
               </div>
             </div>
@@ -1915,10 +1956,12 @@ function renderQueuePanel() {
 
   if (queueTasks.length === 0) {
     elements.queuePanel.classList.add("hidden");
+    syncDownloadsHubVisibility();
     return;
   }
 
   elements.queuePanel.classList.remove("hidden");
+  syncDownloadsHubVisibility();
 
   let waiting = 0;
   let failed = 0;
@@ -1969,7 +2012,7 @@ function renderQueuePanel() {
       return `
         <div class="queue-item" style="${isFailed ? "border-color: rgba(239,68,68,0.35);" : isCompleted ? "border-color: rgba(16,185,129,0.25);" : ""}">
           <div class="queue-item-top">
-            <div class="queue-item-url">${pInfo.icon} ${escapeHtml(task.url)}</div>
+            <div class="queue-item-url" title="${escapeHtml(task.url || "")}">${pInfo.icon} ${escapeHtml(formatTaskDisplayTitle(task))}</div>
             <div class="queue-item-controls">
               ${statusBadgeHtml}
               ${isPaused || isFailed ? `<button type="button" class="queue-action-btn" style="color: #34d399;" onclick="window.resumeTaskFromQueue('${task.id}')">${t("queue.resume")}</button>` : ""}
@@ -2077,14 +2120,17 @@ function syncCookieUI(cfg) {
   if (elements.cookieStatusBadge) {
     if (isFile) {
       const baseName = normalized.file.split(/[/\\]/).pop() || normalized.file;
-      elements.cookieStatusBadge.textContent = t("cookie.status.loaded", { file: baseName });
+      elements.cookieStatusBadge.textContent = baseName;
       elements.cookieStatusBadge.title = normalized.file;
       elements.cookieStatusBadge.classList.add("cookie-loaded");
     } else {
-      elements.cookieStatusBadge.textContent = t("cookie.status.none");
-      elements.cookieStatusBadge.title = "";
+      elements.cookieStatusBadge.textContent = t("cookie.status.short.none");
+      elements.cookieStatusBadge.title = t("cookie.status.none");
       elements.cookieStatusBadge.classList.remove("cookie-loaded");
     }
+  }
+  if (elements.cookieSettingsBar) {
+    elements.cookieSettingsBar.title = isFile ? t("cookie.status.loaded", { file: normalized.file }) : t("cookie.status.none");
   }
 
   if (elements.cookieClearBtn) {
@@ -2096,6 +2142,9 @@ function syncHlsNormalizeUI(enabled) {
   state.normalizeMixedResolution = !!enabled;
   if (elements.hlsNormalizeCheckbox) {
     elements.hlsNormalizeCheckbox.checked = state.normalizeMixedResolution;
+  }
+  if (elements.hlsNormalizeBar) {
+    elements.hlsNormalizeBar.classList.toggle("is-active", state.normalizeMixedResolution);
   }
   if (elements.hlsNormalizeStatus) {
     elements.hlsNormalizeStatus.textContent = state.normalizeMixedResolution

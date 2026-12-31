@@ -4,6 +4,21 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v2.2.0 (2026-12-31)
+
+### Changed
+- **Unified Main Workspace Layout Redesign (`frontend/src/index.html`, `styles.css`, `app.js`, `i18n.js`)**:
+  - Replaced three stacked full-width settings rows (Download Path, Cookies, Mixed-Resolution HLS) with a single compact, wrap-friendly **Workspace Toolbar** right beneath the URL input, freeing ~130px of vertical focus.
+  - Moved the **Auto-Sniff** button out of the crowded URL input into the unified toolbar with restrained styling, keeping the URL input focused on link entry and "Analyze Quality".
+  - Streamlined the **Resolution Selector** into a compact embedded drawer with the "Start Download" CTA and close button aligned in the header and a crisp 4-column selectable quality grid.
+  - Merged **Active Downloads** and **Current Queue** into one cohesive **Downloads Hub** panel with consistent typography, unified cards, subtle dividers, and human-readable titles decoded from `omni_title` / filenames instead of raw encoded stream URLs.
+
+### Fixed
+- **Localized Cloudflare Interstitial Title Filtering (`internal/extractors/cdp_sniffer.go`)**: Filtered Chinese/Japanese interstitial titles (`请稍候`, `請稍候`, `しばらくお待ちください`, `one moment`) so auto-sniffed videos fall back cleanly to their video ID/title instead of displaying `请稍候...`.
+- **Platform Badge Sync on Language Change (`frontend/src/app.js`)**: Kept the URL platform indicator synced with the current input across locale changes and toggled the input clear button reliably.
+
+---
+
 ## v2.1.0 (2026-12-31)
 
 ### Added

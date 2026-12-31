@@ -105,9 +105,13 @@ func isAntiBotChallengeURL(rawURL string) bool {
 func isAntiBotChallengeTitle(title string) bool {
 	lower := strings.ToLower(strings.TrimSpace(title))
 	return strings.Contains(lower, "just a moment") ||
+		strings.Contains(lower, "one moment") ||
 		strings.Contains(lower, "attention required") ||
 		strings.Contains(lower, "verify you are human") ||
-		strings.Contains(lower, "checking your browser")
+		strings.Contains(lower, "checking your browser") ||
+		strings.Contains(lower, "请稍候") ||
+		strings.Contains(lower, "請稍候") ||
+		strings.Contains(lower, "しばらくお待ちください")
 }
 
 func isSniffableM3U8URL(rawURL string) bool {
