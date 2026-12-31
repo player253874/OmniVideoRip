@@ -274,4 +274,7 @@ test('frontend-backend contract audit: HTML IDs, 4-locale i18n keys, and Go Wail
  for (const cls of buttonClasses) {
   assert.ok(css.includes('.' + cls), `missing CSS definition for .${cls}`);
  }
+ for (const requiredCls of ['badge', 'badge-status', 'queue-action-btn']) {
+  assert.ok(new RegExp(`\\.${requiredCls}\\b`).test(css), `missing CSS definition for .${requiredCls}`);
+ }
 });

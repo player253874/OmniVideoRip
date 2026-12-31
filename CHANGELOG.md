@@ -4,6 +4,13 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v2.2.3 (2026-12-31)
+
+### Fixed
+- **Missing `.badge` & `.badge-status` Typography & Pill Styles (`frontend/src/styles.css`, `frontend/task-snapshots.test.cjs`)**: Added the missing `.badge` and `.badge-status` CSS definitions and aligned `.queue-action-btn` height, pill radius, and font size (`11.5px`) so queue status tags (`已暂停`, `排队中`, `已完成`, `失败`) and section count badges match neighboring controls seamlessly; added contract-test coverage for `.badge` and `.badge-status`.
+
+---
+
 ## v2.2.2 (2026-12-31)
 
 ### Fixed
