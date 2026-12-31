@@ -4,6 +4,14 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v2.1.0 (2026-12-31)
+
+### Added
+- **Universal Site-Wide Auto-Sniff Fallback & Quick Trigger (`internal/extractors/router.go`, `frontend/src/`)**: Extended silent headless CDP `.m3u8` fallback and automatic interactive sniffer prompting (`AUTO_SNIFF_RECOMMENDED`) from MissAV-only to SupJav, GGJav, RouVideo, HuangGuo, and any generic video website where standard extraction fails (excluding YouTube/Bilibili/TikTok/X/Instagram, network errors, and private/deleted videos).
+- **One-Click Auto-Sniff Shortcut for Any Webpage (`frontend/src/app.js`, `index.html`, `i18n.js`)**: Upgraded the URL input bar badge into a `🎯 Auto-Sniff` shortcut available for any non-direct HTTP(S) webpage (except YouTube/Bilibili) and added tailored 4-locale copy for generic sites vs. Cloudflare-gated sites.
+
+---
+
 ## v2.0.0 (2026-12-31)
 
 ### Added

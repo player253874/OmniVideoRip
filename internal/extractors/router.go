@@ -150,25 +150,35 @@ func (r *ExtractorRouter) Analyze(ctx context.Context, pageURL string) (VideoMet
 		if err == nil {
 			return meta, nil
 		}
-		// Fallback to silent headless CDP network observation (stops immediately if anti-bot CAPTCHA is present).
-		if sniffed, sniffErr := SniffM3U8Headless(ctx, pageURL, 14*time.Second); sniffErr == nil && sniffed.StreamURL != "" {
-			res := analyzeDirectM3U8(sniffed.StreamURL, sniffed.Title)
-			res.Platform = "missav"
-			return res, nil
-		}
-		return VideoMetaData{}, err
+		return trySilentM3U8Fallback(ctx, pageURL, platform, err)
 	}
 	if platform == "ggjav" {
-		return AnalyzeGGJav(ctx, pageURL)
+		meta, err := AnalyzeGGJav(ctx, pageURL)
+		if err == nil {
+			return meta, nil
+		}
+		return trySilentM3U8Fallback(ctx, pageURL, platform, err)
 	}
 	if platform == "rouvideo" {
-		return AnalyzeRouVideo(ctx, pageURL)
+		meta, err := AnalyzeRouVideo(ctx, pageURL)
+		if err == nil {
+			return meta, nil
+		}
+		return trySilentM3U8Fallback(ctx, pageURL, platform, err)
 	}
 	if platform == "supjav" {
-		return AnalyzeSupJav(ctx, pageURL)
+		meta, err := AnalyzeSupJav(ctx, pageURL)
+		if err == nil {
+			return meta, nil
+		}
+		return trySilentM3U8Fallback(ctx, pageURL, platform, err)
 	}
 	if platform == "huangguo" {
-		return AnalyzeHuangGuo(ctx, pageURL)
+		meta, err := AnalyzeHuangGuo(ctx, pageURL)
+		if err == nil {
+			return meta, nil
+		}
+		return trySilentM3U8Fallback(ctx, pageURL, platform, err)
 	}
 
 	if platform == "x" {
@@ -204,6 +214,9 @@ func (r *ExtractorRouter) Analyze(ctx context.Context, pageURL string) (VideoMet
 	if lastErr != nil {
 		if botCheckErr != nil {
 			return VideoMetaData{}, botCheckErr
+		}
+		if shouldFallbackToM3U8Sniffer(platform, lastErr) {
+			return trySilentM3U8Fallback(ctx, pageURL, platform, lastErr)
 		}
 		return VideoMetaData{}, lastErr
 	}
@@ -271,6 +284,69 @@ func shouldRetryYouTubeFallback(err error) bool {
 		}
 	}
 	return true
+}
+
+// shouldFallbackToM3U8Sniffer reports whether a failed analysis should fall back to
+// silent headless CDP .m3u8 observation and recommend interactive auto-sniffing if needed.
+func shouldFallbackToM3U8Sniffer(platform string, err error) bool {
+	if err == nil {
+		return false
+	}
+	msg := err.Error()
+	if strings.HasPrefix(msg, "YOUTUBE_BOT_CHECK:") ||
+		strings.HasPrefix(msg, "COOKIE_DB_LOCKED:") ||
+		strings.Contains(msg, "网络 / DNS 连接失败") ||
+		strings.Contains(msg, "invalid video URL") {
+		return false
+	}
+	switch strings.ToLower(strings.TrimSpace(platform)) {
+	case "youtube", "bilibili", "tiktok", "x", "instagram":
+		return false
+	case "missav", "supjav", "ggjav", "rouvideo", "huangguo":
+		return true
+	}
+	lower := strings.ToLower(msg)
+	for _, nonSniffable := range []string{
+		"private video",
+		"has been removed",
+		"been terminated",
+		"members-only",
+		"join this channel",
+		"not a valid url",
+		"copyright claim",
+	} {
+		if strings.Contains(lower, nonSniffable) {
+			return false
+		}
+	}
+	return true
+}
+
+// trySilentM3U8Fallback attempts silent headless CDP sniffing once (stopping immediately on any
+// anti-bot CAPTCHA) and otherwise wraps the error so the frontend can offer interactive auto-capture.
+func trySilentM3U8Fallback(ctx context.Context, pageURL, platform string, origErr error) (VideoMetaData, error) {
+	if ctx.Err() != nil {
+		return VideoMetaData{}, origErr
+	}
+	sniffed, sniffErr := SniffM3U8Headless(ctx, pageURL, 14*time.Second)
+	if sniffErr == nil && sniffed.StreamURL != "" {
+		res := analyzeDirectM3U8(sniffed.StreamURL, sniffed.Title)
+		if platform != "" {
+			res.Platform = platform
+		}
+		return res, nil
+	}
+	if sniffErr != nil && strings.Contains(sniffErr.Error(), "CLOUDFLARE_CHALLENGE_DETECTED") {
+		return VideoMetaData{}, sniffErr
+	}
+	if origErr != nil {
+		msg := origErr.Error()
+		if strings.Contains(msg, "CLOUDFLARE_CHALLENGE_DETECTED") || strings.Contains(msg, "AUTO_SNIFF_RECOMMENDED") {
+			return VideoMetaData{}, origErr
+		}
+		return VideoMetaData{}, fmt.Errorf("AUTO_SNIFF_RECOMMENDED: %s", msg)
+	}
+	return VideoMetaData{}, fmt.Errorf("AUTO_SNIFF_RECOMMENDED: %v", sniffErr)
 }
 
 func (r *ExtractorRouter) runYTDLPAnalyze(ctx context.Context, ytPath, pageURL, clientOverride string) ([]byte, error) {

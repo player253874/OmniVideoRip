@@ -173,6 +173,10 @@ test('Cloudflare F12 modal adapts to MissAV without ReferenceError and decorates
 
  vm.runInContext('openSupJavTutorialModal("https://supjav.com/12345.html")', ctx);
  assert.match(els['supjav-modal-title'].textContent, /SupJav/);
+
+ vm.runInContext('openSupJavTutorialModal("https://movies.example.com/watch/ep1", "generic")', ctx);
+ assert.match(els['supjav-modal-title'].textContent, /movies\.example\.com/);
+ assert.match(els['supjav-modal-title'].textContent, /自动抓流/);
 });
 
 test('analyzeSingleVideo guards against re-entrancy and restores localized button label', async () => {

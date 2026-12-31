@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/binary"
 	"encoding/json"
+	"errors"
 	"io"
 	"net"
 	"os"
@@ -32,6 +33,29 @@ func TestCDPSnifferURLAndChallengeGuards(t *testing.T) {
 	}
 	if !isAntiBotChallengeTitle("Just a moment...") {
 		t.Fatalf("expected 'Just a moment...' to be detected as anti-bot challenge title")
+	}
+
+	// Verify universal fallback policy: enabled for generic/HLS sites, blocked for YouTube/network/private errors.
+	if !shouldFallbackToM3U8Sniffer("missav", errors.New("403 forbidden")) {
+		t.Fatalf("expected missav 403 to allow silent M3U8 fallback")
+	}
+	if !shouldFallbackToM3U8Sniffer("supjav", errors.New("CLOUDFLARE_CHALLENGE_DETECTED")) {
+		t.Fatalf("expected supjav to allow silent M3U8 fallback")
+	}
+	if !shouldFallbackToM3U8Sniffer("example-movie.com", errors.New("Unsupported URL")) {
+		t.Fatalf("expected generic site Unsupported URL to allow silent M3U8 fallback")
+	}
+	if shouldFallbackToM3U8Sniffer("youtube", errors.New("YOUTUBE_BOT_CHECK: confirm")) {
+		t.Fatalf("youtube must not fall back to browser M3U8 sniffer")
+	}
+	if shouldFallbackToM3U8Sniffer("bilibili", errors.New("HTTP Error 412")) {
+		t.Fatalf("bilibili must not fall back to browser M3U8 sniffer")
+	}
+	if shouldFallbackToM3U8Sniffer("example-movie.com", errors.New("网络 / DNS 连接失败")) {
+		t.Fatalf("network failure must not fall back to browser M3U8 sniffer")
+	}
+	if shouldFallbackToM3U8Sniffer("example-movie.com", errors.New("Private video")) {
+		t.Fatalf("private video must not fall back to browser M3U8 sniffer")
 	}
 
 	decorated := buildDecoratedSniffedURL(
