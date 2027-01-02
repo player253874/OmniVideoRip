@@ -109,9 +109,45 @@ func isAntiBotChallengeTitle(title string) bool {
 		strings.Contains(lower, "attention required") ||
 		strings.Contains(lower, "verify you are human") ||
 		strings.Contains(lower, "checking your browser") ||
+		strings.Contains(lower, "security check") ||
+		strings.Contains(lower, "ddos-guard") ||
 		strings.Contains(lower, "请稍候") ||
 		strings.Contains(lower, "請稍候") ||
 		strings.Contains(lower, "しばらくお待ちください")
+}
+
+// isRealPageTitle returns true only when a page title represents an actual loaded content document
+// rather than an empty/blank placeholder, raw URL, or anti-bot interstitial title.
+func isRealPageTitle(title, pageURL string) bool {
+	trimmed := strings.TrimSpace(title)
+	if trimmed == "" || isAntiBotChallengeTitle(trimmed) {
+		return false
+	}
+	lower := strings.ToLower(trimmed)
+	if lower == "about:blank" || lower == "untitled" || lower == "loading..." || lower == "正在加载" || lower == "正在加载..." {
+		return false
+	}
+	if strings.HasPrefix(lower, "http://") || strings.HasPrefix(lower, "https://") {
+		return false
+	}
+	if u, err := url.Parse(strings.TrimSpace(pageURL)); err == nil && u.Host != "" {
+		hostAndPath := strings.ToLower(strings.TrimRight(u.Host+u.Path, "/"))
+		normTitle := strings.TrimRight(lower, "/")
+		if normTitle == strings.ToLower(u.Host) || normTitle == hostAndPath {
+			return false
+		}
+	}
+	return true
+}
+
+// shouldAttachIframeTarget returns true only for legitimate third-party HTTP(S) iframes,
+// strictly excluding anti-bot/CAPTCHA frames, ad networks, and blank/internal frames.
+func shouldAttachIframeTarget(targetURL string) bool {
+	trimmed := strings.TrimSpace(targetURL)
+	if !strings.HasPrefix(trimmed, "http://") && !strings.HasPrefix(trimmed, "https://") {
+		return false
+	}
+	return !shouldSkipAutoPlayTarget(trimmed)
 }
 
 func isSniffableM3U8URL(rawURL string) bool {
@@ -625,32 +661,23 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 		return id, ws.WriteText(raw)
 	}
 
-	enableSessionObservation := func(sessionID string) error {
-		if _, err := sendCmd(sessionID, "Network.enable", map[string]interface{}{}); err != nil {
-			return err
-		}
-		_, _ = sendCmd(sessionID, "Page.enable", map[string]interface{}{})
-		_, _ = sendCmd(sessionID, "Target.setAutoAttach", map[string]interface{}{
-			"autoAttach":             true,
-			"waitForDebuggerOnStart": false,
-			"flatten":                true,
-		})
-		return nil
+	// Passively discover pages and cross-origin OOPIFs without root Target.setAutoAttach so
+	// anti-bot/Turnstile iframes (challenges.cloudflare.com) are NEVER attached or touched by CDP.
+	targetFilter := []map[string]interface{}{
+		{"type": "page"},
+		{"type": "iframe"},
 	}
-
-	// Enable recursive auto-attach at root (works for both browser-level and page-level endpoints).
-	if _, err := sendCmd("", "Target.setDiscoverTargets", map[string]interface{}{"discover": true}); err != nil {
+	if _, err := sendCmd("", "Target.setDiscoverTargets", map[string]interface{}{
+		"discover": true,
+		"filter":   targetFilter,
+	}); err != nil {
 		return SniffedStream{}, err
 	}
-	_, _ = sendCmd("", "Target.setAutoAttach", map[string]interface{}{
-		"autoAttach":             true,
-		"waitForDebuggerOnStart": false,
-		"flatten":                true,
+	getTargetsCmdID, _ := sendCmd("", "Target.getTargets", map[string]interface{}{
+		"filter": targetFilter,
 	})
-	getTargetsCmdID, _ := sendCmd("", "Target.getTargets", map[string]interface{}{})
-	// Also enable Network/Page on root in case we connected directly to a page target.
+	// Also enable Network on root for page-level fallback / mock CDP connections (ignored by browser target).
 	_, _ = sendCmd("", "Network.enable", map[string]interface{}{})
-	_, _ = sendCmd("", "Page.enable", map[string]interface{}{})
 
 	modeStr := "headless"
 	if interactive {
@@ -663,17 +690,24 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 		DocumentURL string
 	}
 
+	const challengeCooldown = 2500 * time.Millisecond
+
 	var (
-		capturedTitle   string
-		titleCmdIDs     = make(map[int]bool)
-		attachedTargets = make(map[string]bool)
-		sessionURLs     = make(map[string]string)
-		autoPlayMu      sync.Mutex
-		autoPlayCounts  = make(map[string]int)
-		trackedReqs     = make(map[string]trackedReqMeta)
-		fallbackStream  *SniffedStream
-		fallbackTimer   *time.Timer
-		fallbackReady   = make(chan struct{}, 1)
+		stateMu          sync.Mutex
+		capturedTitle    string
+		pageHasRealTitle bool
+		lastChallengeAt  time.Time
+		attachedTargets  = make(map[string]bool)
+		challengeTargets = make(map[string]bool)
+		pendingIframes   = make(map[string]string)
+		targetToSession  = make(map[string]string)
+		sessionURLs      = make(map[string]string)
+		sessionTypes     = make(map[string]string)
+		autoPlayCounts   = make(map[string]int)
+		trackedReqs      = make(map[string]trackedReqMeta)
+		fallbackStream   *SniffedStream
+		fallbackTimer    *time.Timer
+		fallbackReady    = make(chan struct{}, 1)
 	)
 	stopFallbackTimer := func() {
 		if fallbackTimer != nil {
@@ -682,17 +716,42 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 	}
 	defer stopFallbackTimer()
 
-	scheduleAutoPlay := func(sessionID, targetURL string, delay time.Duration) {
-		if targetURL != "" && shouldSkipAutoPlayTarget(targetURL) {
+	isChallengeBlockingLocked := func() bool {
+		if len(challengeTargets) > 0 {
+			return true
+		}
+		if !lastChallengeAt.IsZero() && time.Since(lastChallengeAt) < challengeCooldown {
+			return true
+		}
+		return false
+	}
+
+	canEvaluateAutoPlayLocked := func(sessionID string) bool {
+		if isChallengeBlockingLocked() || !pageHasRealTitle {
+			return false
+		}
+		targetURL := sessionURLs[sessionID]
+		if targetURL == "" || shouldSkipAutoPlayTarget(targetURL) {
+			return false
+		}
+		return true
+	}
+
+	// Never send Runtime.evaluate while any anti-bot/Turnstile challenge is active or before a real
+	// content page title is observed; re-check live state right before firing to avoid race windows.
+	scheduleAutoPlay := func(sessionID string, delay time.Duration) {
+		stateMu.Lock()
+		if autoPlayCounts[sessionID] >= 3 {
+			stateMu.Unlock()
 			return
 		}
-		autoPlayMu.Lock()
-		if autoPlayCounts[sessionID] >= 3 {
-			autoPlayMu.Unlock()
+		targetURL := sessionURLs[sessionID]
+		if targetURL != "" && shouldSkipAutoPlayTarget(targetURL) {
+			stateMu.Unlock()
 			return
 		}
 		autoPlayCounts[sessionID]++
-		autoPlayMu.Unlock()
+		stateMu.Unlock()
 
 		go func() {
 			timer := time.NewTimer(delay)
@@ -701,6 +760,12 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 			case <-ctx.Done():
 				return
 			case <-timer.C:
+				stateMu.Lock()
+				allowed := canEvaluateAutoPlayLocked(sessionID)
+				stateMu.Unlock()
+				if !allowed {
+					return
+				}
 				_, _ = sendCmd(sessionID, "Runtime.evaluate", map[string]interface{}{
 					"expression":    autoPlayMediaJS,
 					"userGesture":   true,
@@ -710,29 +775,132 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 		}()
 	}
 
-	requestTitleFromSession := func(sessionID string) {
-		id, err := sendCmd(sessionID, "Runtime.evaluate", map[string]interface{}{
-			"expression":    "document.title || ''",
-			"returnByValue": true,
-		})
-		if err == nil {
-			writeMu.Lock()
-			titleCmdIDs[id] = true
-			writeMu.Unlock()
+	attachPendingSafeIframes := func() {
+		stateMu.Lock()
+		if isChallengeBlockingLocked() || !pageHasRealTitle {
+			stateMu.Unlock()
+			return
+		}
+		var toAttach []string
+		for tid, turl := range pendingIframes {
+			if !attachedTargets[tid] && shouldAttachIframeTarget(turl) {
+				attachedTargets[tid] = true
+				toAttach = append(toAttach, tid)
+			}
+			delete(pendingIframes, tid)
+		}
+		stateMu.Unlock()
+		for _, tid := range toAttach {
+			_, _ = sendCmd("", "Target.attachToTarget", map[string]interface{}{
+				"targetId": tid,
+				"flatten":  true,
+			})
 		}
 	}
 
-	// Ask root session for document.title shortly after start (for page-level connections / headless check).
-	go func() {
-		timer := time.NewTimer(1800 * time.Millisecond)
-		defer timer.Stop()
-		select {
-		case <-ctx.Done():
-			return
-		case <-timer.C:
-			requestTitleFromSession("")
+	handleDiscoveredTarget := func(targetID, targetType, title, targetURL string, alreadyAttached bool) error {
+		if isAntiBotChallengeURL(targetURL) {
+			if !interactive {
+				return fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 检测到站点开启了人机验证，无法后台静默抓取，请使用可见窗口手动完成验证后自动抓流")
+			}
+			var detachSID string
+			stateMu.Lock()
+			if targetID != "" {
+				challengeTargets[targetID] = true
+				delete(pendingIframes, targetID)
+				if sid := targetToSession[targetID]; sid != "" {
+					detachSID = sid
+					delete(targetToSession, targetID)
+					delete(sessionURLs, sid)
+					delete(sessionTypes, sid)
+				}
+			}
+			lastChallengeAt = time.Now()
+			stateMu.Unlock()
+			if detachSID != "" {
+				_, _ = sendCmd("", "Target.detachFromTarget", map[string]interface{}{
+					"sessionId": detachSID,
+				})
+			}
+			return nil
 		}
-	}()
+
+		if targetType == "page" && strings.TrimSpace(title) != "" {
+			if isAntiBotChallengeTitle(title) {
+				if !interactive {
+					return fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 检测到站点开启了人机验证（%s），无法后台静默抓取，请使用可见窗口手动完成验证后自动抓流", strings.TrimSpace(title))
+				}
+				stateMu.Lock()
+				pageHasRealTitle = false
+				lastChallengeAt = time.Now()
+				stateMu.Unlock()
+			} else if isRealPageTitle(title, targetURL) {
+				var pageSID string
+				stateMu.Lock()
+				capturedTitle = title
+				wasReal := pageHasRealTitle
+				pageHasRealTitle = true
+				if targetID != "" {
+					pageSID = targetToSession[targetID]
+				}
+				stateMu.Unlock()
+				attachPendingSafeIframes()
+				// On pages that don't auto-play after loading (e.g. SupJav), schedule a delayed check
+				// after any challenge cooldown so auto-playing sites (e.g. MissAV) capture cleanly with zero JS.
+				if !wasReal && pageSID != "" {
+					scheduleAutoPlay(pageSID, 2800*time.Millisecond)
+				}
+			}
+		}
+
+		if targetID == "" {
+			return nil
+		}
+
+		stateMu.Lock()
+		if sid := targetToSession[targetID]; sid != "" && targetURL != "" {
+			sessionURLs[sid] = targetURL
+		}
+		if alreadyAttached || attachedTargets[targetID] {
+			stateMu.Unlock()
+			return nil
+		}
+
+		switch targetType {
+		case "page":
+			lowerURL := strings.ToLower(strings.TrimSpace(targetURL))
+			if strings.HasPrefix(lowerURL, "edge://") || strings.HasPrefix(lowerURL, "chrome://") ||
+				strings.HasPrefix(lowerURL, "chrome-extension://") || strings.HasPrefix(lowerURL, "devtools://") {
+				stateMu.Unlock()
+				return nil
+			}
+			attachedTargets[targetID] = true
+			stateMu.Unlock()
+			_, _ = sendCmd("", "Target.attachToTarget", map[string]interface{}{
+				"targetId": targetID,
+				"flatten":  true,
+			})
+		case "iframe":
+			if !shouldAttachIframeTarget(targetURL) {
+				stateMu.Unlock()
+				return nil
+			}
+			if isChallengeBlockingLocked() {
+				pendingIframes[targetID] = targetURL
+				stateMu.Unlock()
+				return nil
+			}
+			attachedTargets[targetID] = true
+			stateMu.Unlock()
+			_, _ = sendCmd("", "Target.attachToTarget", map[string]interface{}{
+				"targetId": targetID,
+				"flatten":  true,
+			})
+		default:
+			stateMu.Unlock()
+		}
+		return nil
+	}
 
 	emitCandidateStream := func(reqURL, ref, orig, docURL string) (SniffedStream, bool) {
 		if ref == "" {
@@ -745,7 +913,10 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 		if orig == "" {
 			orig = originFromURL(ref)
 		}
-		title := cleanSniffedTitle(capturedTitle, pageURL)
+		stateMu.Lock()
+		currentTitle := capturedTitle
+		stateMu.Unlock()
+		title := cleanSniffedTitle(currentTitle, pageURL)
 		stream := SniffedStream{
 			StreamURL: buildDecoratedSniffedURL(reqURL, ref, orig, title),
 			RawURL:    reqURL,
@@ -828,51 +999,58 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 						TargetID string `json:"targetId"`
 						Type     string `json:"type"`
 						Title    string `json:"title"`
+						URL      string `json:"url"`
 						Attached bool   `json:"attached"`
 					} `json:"targetInfos"`
 				}
 				if json.Unmarshal(env.Result, &targetList) == nil {
 					for _, ti := range targetList.TargetInfos {
-						if (ti.Type == "page" || ti.Type == "iframe") && ti.TargetID != "" && !ti.Attached && !attachedTargets[ti.TargetID] {
-							attachedTargets[ti.TargetID] = true
-							_, _ = sendCmd("", "Target.attachToTarget", map[string]interface{}{
-								"targetId": ti.TargetID,
-								"flatten":  true,
-							})
+						if err := handleDiscoveredTarget(ti.TargetID, ti.Type, ti.Title, ti.URL, ti.Attached); err != nil {
+							return SniffedStream{}, err
 						}
-						if ti.Type == "page" && strings.TrimSpace(ti.Title) != "" && !isAntiBotChallengeTitle(ti.Title) {
-							capturedTitle = ti.Title
-						}
-					}
-				}
-				continue
-			}
-
-			// Capture document.title response
-			writeMu.Lock()
-			isTitleResp := env.ID != 0 && titleCmdIDs[env.ID]
-			if isTitleResp {
-				delete(titleCmdIDs, env.ID)
-			}
-			writeMu.Unlock()
-			if isTitleResp && len(env.Result) > 0 {
-				var evalRes struct {
-					Result struct {
-						Value string `json:"value"`
-					} `json:"result"`
-				}
-				if json.Unmarshal(env.Result, &evalRes) == nil && evalRes.Result.Value != "" {
-					if !interactive && isAntiBotChallengeTitle(evalRes.Result.Value) {
-						return SniffedStream{}, fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 检测到站点开启了人机验证（%s），无法后台静默抓取，请使用可见窗口手动完成验证后自动抓流", strings.TrimSpace(evalRes.Result.Value))
-					}
-					if !isAntiBotChallengeTitle(evalRes.Result.Value) {
-						capturedTitle = evalRes.Result.Value
 					}
 				}
 				continue
 			}
 
 			switch env.Method {
+			case "Target.targetCreated", "Target.targetInfoChanged":
+				var ev struct {
+					TargetInfo struct {
+						TargetID string `json:"targetId"`
+						Type     string `json:"type"`
+						Title    string `json:"title"`
+						URL      string `json:"url"`
+						Attached bool   `json:"attached"`
+					} `json:"targetInfo"`
+				}
+				if json.Unmarshal(env.Params, &ev) == nil {
+					if err := handleDiscoveredTarget(ev.TargetInfo.TargetID, ev.TargetInfo.Type, ev.TargetInfo.Title, ev.TargetInfo.URL, ev.TargetInfo.Attached); err != nil {
+						return SniffedStream{}, err
+					}
+				}
+
+			case "Target.targetDestroyed":
+				var destroyed struct {
+					TargetID string `json:"targetId"`
+				}
+				if json.Unmarshal(env.Params, &destroyed) == nil && destroyed.TargetID != "" {
+					stateMu.Lock()
+					wasChallenge := challengeTargets[destroyed.TargetID]
+					delete(challengeTargets, destroyed.TargetID)
+					delete(attachedTargets, destroyed.TargetID)
+					delete(pendingIframes, destroyed.TargetID)
+					if sid := targetToSession[destroyed.TargetID]; sid != "" {
+						delete(targetToSession, destroyed.TargetID)
+						delete(sessionURLs, sid)
+						delete(sessionTypes, sid)
+					}
+					stateMu.Unlock()
+					if wasChallenge {
+						attachPendingSafeIframes()
+					}
+				}
+
 			case "Target.attachedToTarget":
 				var attached struct {
 					SessionID  string `json:"sessionId"`
@@ -884,44 +1062,70 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 					} `json:"targetInfo"`
 				}
 				if json.Unmarshal(env.Params, &attached) == nil && attached.SessionID != "" {
+					if isAntiBotChallengeURL(attached.TargetInfo.URL) {
+						if !interactive {
+							return SniffedStream{}, fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 检测到站点开启了人机验证，无法后台静默抓取，请使用可见窗口手动完成验证后自动抓流")
+						}
+						stateMu.Lock()
+						if attached.TargetInfo.TargetID != "" {
+							challengeTargets[attached.TargetInfo.TargetID] = true
+						}
+						lastChallengeAt = time.Now()
+						stateMu.Unlock()
+						// Immediately detach without enabling any CDP domain inside anti-bot frames.
+						_, _ = sendCmd("", "Target.detachFromTarget", map[string]interface{}{
+							"sessionId": attached.SessionID,
+						})
+						continue
+					}
+
+					stateMu.Lock()
 					if attached.TargetInfo.TargetID != "" {
 						attachedTargets[attached.TargetInfo.TargetID] = true
+						targetToSession[attached.TargetInfo.TargetID] = attached.SessionID
 					}
 					sessionURLs[attached.SessionID] = attached.TargetInfo.URL
-					// Recursively attach to all nested cross-origin iframes and newly opened pages.
-					_ = enableSessionObservation(attached.SessionID)
-					if attached.TargetInfo.Type == "page" || attached.TargetInfo.Type == "iframe" {
-						scheduleAutoPlay(attached.SessionID, attached.TargetInfo.URL, 1400*time.Millisecond)
-					}
-					if attached.TargetInfo.Type == "page" && strings.TrimSpace(attached.TargetInfo.Title) != "" {
-						if !interactive && isAntiBotChallengeTitle(attached.TargetInfo.Title) {
-							return SniffedStream{}, fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 检测到站点开启了人机验证（%s），无法后台静默抓取，请使用可见窗口手动完成验证后自动抓流", strings.TrimSpace(attached.TargetInfo.Title))
+					sessionTypes[attached.SessionID] = attached.TargetInfo.Type
+					blocking := isChallengeBlockingLocked()
+					stateMu.Unlock()
+
+					// Main pages only enable passive Network observation (no Page.enable, no Target.setAutoAttach)
+					// so Cloudflare Turnstile challenges run with zero CDP/Runtime interference.
+					_, _ = sendCmd(attached.SessionID, "Network.enable", map[string]interface{}{})
+
+					if attached.TargetInfo.Type == "iframe" && shouldAttachIframeTarget(attached.TargetInfo.URL) {
+						_, _ = sendCmd(attached.SessionID, "Page.enable", map[string]interface{}{})
+						if !blocking {
+							_, _ = sendCmd(attached.SessionID, "Target.setAutoAttach", map[string]interface{}{
+								"autoAttach":             true,
+								"waitForDebuggerOnStart": false,
+								"flatten":                true,
+							})
+							scheduleAutoPlay(attached.SessionID, 1500*time.Millisecond)
 						}
-						if !isAntiBotChallengeTitle(attached.TargetInfo.Title) {
+					} else if attached.TargetInfo.Type == "page" && strings.TrimSpace(attached.TargetInfo.Title) != "" {
+						if isAntiBotChallengeTitle(attached.TargetInfo.Title) {
+							if !interactive {
+								return SniffedStream{}, fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 检测到站点开启了人机验证（%s），无法后台静默抓取，请使用可见窗口手动完成验证后自动抓流", strings.TrimSpace(attached.TargetInfo.Title))
+							}
+							stateMu.Lock()
+							pageHasRealTitle = false
+							lastChallengeAt = time.Now()
+							stateMu.Unlock()
+						} else if isRealPageTitle(attached.TargetInfo.Title, attached.TargetInfo.URL) {
+							stateMu.Lock()
 							capturedTitle = attached.TargetInfo.Title
+							pageHasRealTitle = true
+							stateMu.Unlock()
+							attachPendingSafeIframes()
+							scheduleAutoPlay(attached.SessionID, 2800*time.Millisecond)
 						}
 					}
 				}
 
 			case "Page.loadEventFired":
-				scheduleAutoPlay(env.SessionID, sessionURLs[env.SessionID], 1000*time.Millisecond)
-
-			case "Target.targetInfoChanged":
-				var changed struct {
-					TargetInfo struct {
-						Type  string `json:"type"`
-						Title string `json:"title"`
-						URL   string `json:"url"`
-					} `json:"targetInfo"`
-				}
-				if json.Unmarshal(env.Params, &changed) == nil && changed.TargetInfo.Type == "page" && strings.TrimSpace(changed.TargetInfo.Title) != "" {
-					if !interactive && isAntiBotChallengeTitle(changed.TargetInfo.Title) {
-						return SniffedStream{}, fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 检测到站点开启了人机验证（%s），无法后台静默抓取，请使用可见窗口手动完成验证后自动抓流", strings.TrimSpace(changed.TargetInfo.Title))
-					}
-					if !isAntiBotChallengeTitle(changed.TargetInfo.Title) {
-						capturedTitle = changed.TargetInfo.Title
-					}
-				}
+				// Only iframes enable Page.loadEventFired; still strictly gated by canEvaluateAutoPlayLocked.
+				scheduleAutoPlay(env.SessionID, 1200*time.Millisecond)
 
 			case "Network.requestWillBeSent":
 				var reqEvent struct {
@@ -936,8 +1140,13 @@ func observeCDPForM3U8(ctx context.Context, ws *cdpWSConn, pageURL string, inter
 					continue
 				}
 				reqURL := strings.TrimSpace(reqEvent.Request.URL)
-				if !interactive && isAntiBotChallengeURL(reqURL) {
-					return SniffedStream{}, fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 检测到站点开启了人机验证，无法后台静默抓取，请使用可见窗口手动完成验证后自动抓流")
+				if isAntiBotChallengeURL(reqURL) {
+					if !interactive {
+						return SniffedStream{}, fmt.Errorf("CLOUDFLARE_CHALLENGE_DETECTED: 检测到站点开启了人机验证，无法后台静默抓取，请使用可见窗口手动完成验证后自动抓流")
+					}
+					stateMu.Lock()
+					lastChallengeAt = time.Now()
+					stateMu.Unlock()
 				}
 				ref := headerCaseInsensitive(reqEvent.Request.Headers, "Referer")
 				orig := headerCaseInsensitive(reqEvent.Request.Headers, "Origin")

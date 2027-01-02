@@ -4,6 +4,15 @@ All notable changes to **OmniVideoRip** are documented in this file.
 
 ---
 
+## v2.3.2 (2027-01-02)
+
+### Fixed
+- **Zero-Interference Cloudflare Turnstile Handling in Zero-F12 CDP Sniffer (`internal/extractors/cdp_sniffer.go`)**:
+  - Replaced root-level `Target.setAutoAttach` with passive `Target.setDiscoverTargets` (`page` + `iframe` filter) and selective `Target.attachToTarget`, ensuring Cloudflare Turnstile / CAPTCHA cross-origin iframes (`challenges.cloudflare.com`, `/cdn-cgi/challenge-platform/`) are never attached or sent CDP commands.
+  - Removed unconditional `Runtime.evaluate` calls during Cloudflare challenge interstitials and before a verified real content page title is observed, eliminating the DevTools/Runtime detection signal that caused MissAV Turnstile verification to loop endlessly while preserving selective multi-layer player iframe capture and auto-play for sites like SupJav.
+
+---
+
 ## v2.3.1 (2026-12-31)
 
 ### Fixed
